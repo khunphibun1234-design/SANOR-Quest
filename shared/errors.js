@@ -22,7 +22,7 @@ const readQ=()=>{try{const q=JSON.parse(localStorage.getItem(QKEY));return Array
 const writeQ=q=>{try{q.length?localStorage.setItem(QKEY,JSON.stringify(q.slice(-10))):localStorage.removeItem(QKEY);}catch{}};
 async function send(list){
  if(cfg.supabaseUrl&&cfg.supabaseAnonKey){const r=await fetch(cfg.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/report_error',{method:'POST',keepalive:true,
-   headers:{apikey:cfg.supabaseAnonKey,Authorization:'Bearer '+cfg.supabaseAnonKey,'Content-Type':'application/json'},body:JSON.stringify({p_errors:list})});if(!r.ok)throw Error('report_failed');return;}
+   headers:Object.assign({apikey:cfg.supabaseAnonKey,'Content-Type':'application/json'},/^eyJ/.test(cfg.supabaseAnonKey)?{Authorization:'Bearer '+cfg.supabaseAnonKey}:{}),body:JSON.stringify({p_errors:list})});if(!r.ok)throw Error('report_failed');return;}
  if(root.SQBackend&&root.SQBackend.reportErrors){await root.SQBackend.reportErrors(list);return;}
  throw Error('no_backend');}
 let flushing=null;

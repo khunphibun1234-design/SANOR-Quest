@@ -17,12 +17,12 @@ const PAGES=[['','SANOR'],['home/','SANOR'],['school/','SANOR'],['phibun/','SANO
  ['review/','SANOR'],['teacher/','SANOR'],['schools/','SANOR'],['content/content.js','SQContent'],['shared/sq-three.js','SQ3'],['sw.js','sq-shell-']];
 const LABEL='health-alert';
 
-function defaults(env){
+function defaults(env,configFile=path.join(ROOT,'shared/config.js')){
  let site=env.SITE_URL||'';
  if(!site){const cname=path.join(ROOT,'CNAME');if(fs.existsSync(cname))site='https://'+fs.readFileSync(cname,'utf8').trim()+'/';
   else if(env.GITHUB_REPOSITORY){const [o,r]=env.GITHUB_REPOSITORY.split('/');site=`https://${o.toLowerCase()}.github.io/${r}/`;}}
  let url=env.SUPABASE_URL||'',key=env.SUPABASE_ANON_KEY||'';
- if(!url||!key){try{const c=fs.readFileSync(path.join(ROOT,'shared/config.js'),'utf8');url=url||(/supabaseUrl:\s*'([^']*)'/.exec(c)||[])[1]||'';key=key||(/supabaseAnonKey:\s*'([^']*)'/.exec(c)||[])[1]||'';}catch{}}
+ if(!url||!key){try{const c=fs.readFileSync(configFile,'utf8');url=url||(/supabaseUrl:\s*'([^']*)'/.exec(c)||[])[1]||'';key=key||(/supabaseAnonKey:\s*'([^']*)'/.exec(c)||[])[1]||'';}catch{}}
  return{site:site&&(site.endsWith('/')?site:site+'/'),url:url.replace(/\/$/,''),key,hours:Math.min(168,Math.max(1,+env.HEALTH_HOURS||6)),healthKey:env.HEALTH_KEY||'',token:env.GITHUB_TOKEN||'',repo:env.GITHUB_REPOSITORY||''};}
 
 async function timed(fetch,url,opts={},ms=20000){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms),t0=Date.now();
@@ -30,8 +30,8 @@ async function timed(fetch,url,opts={},ms=20000){const ac=new AbortController(),
  catch(e){return{ok:false,status:0,body:'',error:e.name==='AbortError'?'timeout':e.message,ms:Date.now()-t0};}finally{clearTimeout(t);}}
 
 // Returns {problems:[...], notes:[...], report:'markdown', fingerprint}
-async function check({fetch=globalThis.fetch,env=process.env}={}){
- const o=defaults(env),problems=[],notes=[],lines=[];
+async function check({fetch=globalThis.fetch,env=process.env,configFile}={}){
+ const o=defaults(env,configFile),problems=[],notes=[],lines=[];
  if(!o.site)throw Error('No SITE_URL, CNAME or GITHUB_REPOSITORY: cannot tell where the site is.');
  lines.push(`**Site:** ${o.site}`,'','| Page | Result | Time |','|---|---|---|');
  for(const [p,marker] of PAGES){const r=await timed(fetch,o.site+p);const good=r.ok&&r.body.includes(marker);
@@ -40,7 +40,7 @@ async function check({fetch=globalThis.fetch,env=process.env}={}){
  lines.push('');
  if(!o.url||!o.key)notes.push('Supabase is not configured yet (demo mode): no classroom data to check.');
  else if(!o.healthKey)notes.push('HEALTH_KEY is not set: browser errors are not checked (see docs/LAUNCH.md).');
- else{const r=await timed(fetch,o.url+'/rest/v1/rpc/health_digest',{method:'POST',headers:{apikey:o.key,Authorization:'Bearer '+o.key,'Content-Type':'application/json'},body:JSON.stringify({p_key:o.healthKey,p_hours:o.hours})});
+ else{const r=await timed(fetch,o.url+'/rest/v1/rpc/health_digest',{method:'POST',headers:Object.assign({apikey:o.key,'Content-Type':'application/json'},/^eyJ/.test(o.key)?{Authorization:'Bearer '+o.key}:{}),body:JSON.stringify({p_key:o.healthKey,p_hours:o.hours})});
   let d=null;try{d=r.ok?JSON.parse(r.body):null;}catch{}
   if(!d)problems.push(`Supabase health_digest failed: ${r.error||'HTTP '+r.status} ${r.body.slice(0,120)}`);
   else{lines.push(`**Last ${o.hours} h:** ${d.activeStudents} students active · ${d.events} events · ${d.classes} classes`,'');

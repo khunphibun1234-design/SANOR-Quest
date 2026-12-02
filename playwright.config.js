@@ -1,4 +1,4 @@
-// End-to-end tests. Run: npm test   (starts a local static server on port 8091)
+// End-to-end tests. Run: npm test   (starts scripts/test-server.js on port 8092: demo mode, never the real database)
 const {defineConfig}=require('@playwright/test');
 module.exports=defineConfig({
   testDir:'tests',
@@ -6,7 +6,7 @@ module.exports=defineConfig({
   timeout:60_000,
   fullyParallel:true,
   reporter:process.env.CI?[['github'],['list']]:'list',
-  use:{baseURL:'http://localhost:8091',trace:'off',
+  use:{baseURL:'http://localhost:8092',trace:'off',
     launchOptions:{args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}},
-  webServer:{command:'python3 -m http.server 8091',url:'http://localhost:8091',reuseExistingServer:!process.env.CI,stderr:'ignore'}
+  webServer:{command:'node scripts/test-server.js 8092',url:'http://localhost:8092',reuseExistingServer:!process.env.CI,stderr:'ignore'}
 });

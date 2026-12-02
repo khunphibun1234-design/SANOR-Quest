@@ -32,7 +32,7 @@
 ## 4. ใส่ค่าการเชื่อมต่อในเกม
 1. ไปที่ **Project Settings → API** แล้วคัดลอกสองค่า
    - **Project URL** เช่น `https://abcdefgh.supabase.co`
-   - **anon public** key
+   - **Publishable key** (`sb_publishable_…`, Project Settings → API Keys) หรือ **anon public** key แบบเดิม (`eyJ…`, แท็บ Legacy API Keys) ใช้ได้ทั้งสองแบบ ห้ามใช้ Secret / service_role key
 2. เปิดไฟล์ `shared/config.js` แล้ววางทั้งสองค่า
    ```js
    window.SQ_CONFIG = {
@@ -42,7 +42,7 @@
    ```
 3. commit แล้ว push ขึ้น GitHub Pages
 
-> anon key ออกแบบมาให้เปิดเผยได้ สิ่งที่คุมสิทธิ์คือกฎในข้อ 2
+> Publishable / anon key ออกแบบมาให้เปิดเผยได้ สิ่งที่คุมสิทธิ์คือกฎในข้อ 2
 > **ห้ามใส่ `service_role` key ในเกมเด็ดขาด**
 
 ## 5. ทดลองใช้
