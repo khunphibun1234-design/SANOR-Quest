@@ -16,7 +16,9 @@ const fail=code=>{throw new Error(code);};
 
 // ---------------------------------------------------------------- Supabase (REST + RPC)
 function supabase(){const url=cfg.supabaseUrl.replace(/\/$/,''),key=cfg.supabaseAnonKey,SKEY='sanor-teacher-session-v1';
- async function call(path,body,token){let r;try{r=await fetch(url+path,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+(token||key),'Content-Type':'application/json'},body:JSON.stringify(body)});}catch{fail('offline');}
+ // new publishable keys (sb_publishable_…) go in apikey only; Authorization carries a teacher's login or a legacy anon JWT
+ const auth=t=>Object.assign({apikey:key,'Content-Type':'application/json'},t||/^eyJ/.test(key)?{Authorization:'Bearer '+(t||key)}:{});
+ async function call(path,body,token){let r;try{r=await fetch(url+path,{method:'POST',headers:auth(token),body:JSON.stringify(body)});}catch{fail('offline');}
   const text=await r.text(),data=text?JSON.parse(text):null;
   if(!r.ok){const msg=String(data?.message||data?.error_description||data?.msg||data?.error||r.status);fail(ERRORS.find(e=>msg.includes(e))||(/invalid login/i.test(msg)?'invalid_credentials':/already registered/i.test(msg)?'email_taken':/password/i.test(msg)?'weak_password':msg));}
   if(data&&data.error&&ERRORS.includes(data.error))fail(data.error);return data;}

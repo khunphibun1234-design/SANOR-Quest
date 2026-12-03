@@ -24,6 +24,9 @@ test('a page down or a browser error opens an issue; the same problems do not e-
 test('when everything is fine again the open issue is closed',async()=>{const n=net({issue:{number:7,body:'<!-- health:abc -->'}});
   expect(await H.notify(await H.check({fetch:n.fetch,env}),n)).toBe('closed #7');expect(n.calls.some(c=>c[0]==='PATCH'&&c[2].state==='closed')).toBe(true);});
 test('without Supabase or a key it still checks the pages and says what is missing',async()=>{
-  const n=net();const r=await H.check({fetch:n.fetch,env:{SITE_URL:'https://sq.example',SUPABASE_URL:'',SUPABASE_ANON_KEY:''}});
+  const n=net();const r=await H.check({fetch:n.fetch,env:{SITE_URL:'https://sq.example',SUPABASE_URL:'',SUPABASE_ANON_KEY:''},configFile:'/nonexistent/config.js'});
   expect(r.problems).toEqual([]);expect(r.notes.join(' ')).toMatch(/demo mode/);
   expect(H.defaults({GITHUB_REPOSITORY:'Khun/sanor-quest'}).site).toBe('https://khun.github.io/sanor-quest/');});
+test('a publishable key (sb_publishable_…) goes in apikey only; a legacy anon JWT also goes in Authorization',async()=>{
+  for(const [key,bearer] of [['sb_publishable_abc',false],['eyJhbGciOi.x.y',true]]){const n=net(),sent=[];const f=async(url,o={})=>{sent.push(o.headers||{});return n.fetch(url,o);};await H.check({fetch:f,env:{...env,SUPABASE_ANON_KEY:key}});
+    const h=sent.find(x=>x.apikey);expect(h.apikey).toBe(key);expect('Authorization' in h).toBe(bearer);}});
