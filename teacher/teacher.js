@@ -84,7 +84,7 @@ function overview() {
    + (n ? `<div class="table-wrap"><table><thead><tr><th>เลขที่</th><th>ชื่อเล่น</th><th>เข้าล่าสุด</th><th>XP</th><th>Map 01 (${m1} ภารกิจ)</th><th>Map 02 (${m2} ภารกิจ)</th><th>ถูกครั้งแรก</th><th>ใช้คำใบ้</th><th>พูดแล้ว</th><th></th></tr></thead><tbody>`
    + R.map(r => `<tr class="${r.ft !== null && r.ft < 50 ? 'help' : ''}"><td>${r.number}</td><td>${esc(r.nickname)}${r.locked ? ' 🔒' : ''}</td><td>${ago(r.lastSeen)}</td><td>${r.xp}</td><td>${r.m1} / ${m1}</td><td>${r.m2} / ${m2}</td><td>${r.ft === null ? '–' : `<span class="pill ${r.ft < 50 ? 'low' : r.ft >= 85 ? 'ok' : ''}">${r.ft}%</span>`} <small>(${r.firstTry}/${r.answers})</small></td><td>${r.hints}</td><td>${r.spoken}</td><td><button data-student="${esc(r.id)}">ดูรายละเอียด</button></td></tr>`).join('')
    + '</tbody></table></div><p class="hint">แถวที่มีแถบสีส้ม = ตอบถูกครั้งแรกต่ำกว่า 50% อาจต้องการความช่วยเหลือ (เรียงไว้ด้านบน)</p>'
-   : `<p class="empty">ยังไม่มีนักเรียนเข้าห้อง ให้นักเรียนเปิดเกม → My passport → Join my class แล้วใส่รหัส <b>${esc(report.class.code)}</b></p>`);
+   : `<p class="empty">ยังไม่มีนักเรียนเข้าห้อง ให้นักเรียนเปิด SANOR QUEST → Start → Create an account (ครั้งแรก) แล้วใส่รหัส <b>${esc(report.class.code)}</b></p>`);
   el('tab-overview').querySelectorAll('[data-student]').forEach(b => b.onclick = () => student(b.dataset.student));
 }
 function words() {
