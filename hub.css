@@ -137,3 +137,23 @@ body{background:#fbf6ee}
  .site-header nav{gap:8px}.passport-icon{width:22px;height:26px;margin-right:5px}.passport-icon svg{width:17px;height:17px}#passportBtn{font-size:11px;white-space:nowrap}
  #levelSlot .sq-level-text{display:none}#levelSlot .sq-level{width:40px;height:40px;padding:0;justify-content:center;border-radius:50%}}
 @media(max-width:360px){#passportBtn{font-size:0}.passport-icon{margin-right:0}}
+
+/* ---------- footer (design 2026-12) ---------- */
+.quest-footer{background:#08231a;color:#f3ead6;margin-top:34px;overflow:hidden}
+.qf-inner{max-width:1364px;margin:auto;padding:38px 34px 34px}
+.qf-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:10px;border-bottom:1.5px solid #c9a14e;padding-bottom:26px}
+.qf-mark{display:inline-flex;align-items:center;gap:18px;font:600 clamp(16px,2vw,22px) var(--serif);letter-spacing:.32em;color:#e0b65e}
+.qf-mark img{width:clamp(58px,7vw,84px);height:auto}
+.qf-title{font:600 clamp(38px,5.4vw,70px)/1.02 var(--serif);letter-spacing:-1px;color:#f6ecd6;margin:22px 0 12px}
+.qf-sub{font:500 clamp(16px,2vw,22px) var(--display);color:#f3ead6;margin:0}
+.qf-sub .th{display:block;font:500 13px var(--body);color:#b9c4ad;margin-top:4px}
+.qf-art{width:100%;height:auto;display:block}
+.qf-links{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:clamp(40px,14vw,240px);row-gap:6px;padding-top:22px}
+.qf-links a{display:flex;align-items:center;gap:22px;padding:8px 0;color:#f3ead6}
+.qf-links b{font:500 clamp(17px,2.2vw,24px) var(--display)}
+.qf-links small{display:block;font:500 12px var(--body);color:#a9b79e}
+.qf-links i{font-style:normal;color:#e0b65e;font-size:24px;transition:transform .2s}
+.qf-links a:hover b{color:#ffe3a3}.qf-links a:hover i{transform:translateX(4px)}
+.qf-links a:focus-visible,.qf-mark:focus-visible{outline:3px solid #e0b65e;outline-offset:4px;border-radius:6px}
+@media(max-width:700px){.qf-top{grid-template-columns:1fr}.qf-art{order:-1;margin:0 -16px -10px auto;width:calc(100% + 16px);max-width:520px}.qf-inner{padding:26px 20px 28px}}
+@media(max-width:480px){.qf-links{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row;row-gap:0}.qf-links a{justify-content:space-between;border-bottom:1px solid #ffffff14;padding:12px 0}}
