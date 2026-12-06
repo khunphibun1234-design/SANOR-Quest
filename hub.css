@@ -138,22 +138,24 @@ body{background:#fbf6ee}
  #levelSlot .sq-level-text{display:none}#levelSlot .sq-level{width:40px;height:40px;padding:0;justify-content:center;border-radius:50%}}
 @media(max-width:360px){#passportBtn{font-size:0}.passport-icon{margin-right:0}}
 
-/* ---------- footer (design 2026-12) ---------- */
-.quest-footer{background:#08231a;color:#f3ead6;margin-top:34px;overflow:hidden}
-.qf-inner{max-width:1364px;margin:auto;padding:38px 34px 34px}
-.qf-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:10px;border-bottom:1.5px solid #c9a14e;padding-bottom:26px}
-.qf-mark{display:inline-flex;align-items:center;gap:18px;font:600 clamp(16px,2vw,22px) var(--serif);letter-spacing:.32em;color:#e0b65e}
-.qf-mark img{width:clamp(58px,7vw,84px);height:auto}
-.qf-title{font:600 clamp(38px,5.4vw,70px)/1.02 var(--serif);letter-spacing:-1px;color:#f6ecd6;margin:22px 0 12px}
-.qf-sub{font:500 clamp(16px,2vw,22px) var(--display);color:#f3ead6;margin:0}
-.qf-sub .th{display:block;font:500 13px var(--body);color:#b9c4ad;margin-top:4px}
-.qf-art{width:100%;height:auto;display:block}
-.qf-links{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:clamp(40px,14vw,240px);row-gap:6px;padding-top:22px}
-.qf-links a{display:flex;align-items:center;gap:22px;padding:8px 0;color:#f3ead6}
-.qf-links b{font:500 clamp(17px,2.2vw,24px) var(--display)}
-.qf-links small{display:block;font:500 12px var(--body);color:#a9b79e}
-.qf-links i{font-style:normal;color:#e0b65e;font-size:24px;transition:transform .2s}
-.qf-links a:hover b{color:#ffe3a3}.qf-links a:hover i{transform:translateX(4px)}
-.qf-links a:focus-visible,.qf-mark:focus-visible{outline:3px solid #e0b65e;outline-offset:4px;border-radius:6px}
-@media(max-width:700px){.qf-top{grid-template-columns:1fr}.qf-art{order:-1;margin:0 -16px -10px auto;width:calc(100% + 16px);max-width:520px}.qf-inner{padding:26px 20px 28px}}
-@media(max-width:480px){.qf-links{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row;row-gap:0}.qf-links a{justify-content:space-between;border-bottom:1px solid #ffffff14;padding:12px 0}}
+/* ---------- footer (design 2026-12, compact) ---------- */
+.quest-footer{background:#08231a;color:#e9e1cc;margin-top:34px}
+.qf-inner{max-width:1364px;margin:auto;padding:30px 34px 22px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,300px);gap:28px 40px;align-items:center}
+.qf-mark{display:inline-flex;align-items:center;gap:12px;font:600 13px var(--serif);letter-spacing:.3em;color:#e0b65e}
+.qf-mark img{width:34px;height:auto}
+.qf-title{font:600 26px/1.15 var(--serif);letter-spacing:-.3px;color:#f6ecd6;margin:14px 0 6px}
+.qf-sub{font:500 14px var(--display);color:#cfc7b2;margin:0}
+.qf-sub .th{display:block;font:500 12px var(--body);color:#93a28a;margin-top:2px}
+.qf-heading{grid-column:1 / -1;font:600 11px var(--display);letter-spacing:.14em;text-transform:uppercase;color:#e0b65e;margin:0 0 4px}
+.qf-heading span{text-transform:none;letter-spacing:0;font-family:var(--body);color:#93a28a}
+.qf-links{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:2px 32px;align-content:center}
+.qf-links a{display:block;padding:5px 0;color:#efe7d2}
+.qf-links b{font:500 14px var(--display)}
+.qf-links small{display:block;font:500 11px var(--body);color:#8f9e87}
+.qf-links a:hover b{color:#ffe3a3;text-decoration:underline;text-underline-offset:3px}
+.qf-links a:focus-visible,.qf-mark:focus-visible{outline:2px solid #e0b65e;outline-offset:3px;border-radius:4px}
+.qf-art{width:100%;max-width:300px;height:auto;justify-self:end;display:block;opacity:.95}
+.qf-bottom{max-width:1364px;margin:auto;padding:12px 34px 16px;border-top:1px solid #c9a14e55;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 11px var(--display);color:#8f9e87}
+@media(max-width:900px){.qf-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.qf-art{display:none}}
+@media(max-width:560px){.qf-inner{grid-template-columns:1fr;padding:24px 20px 16px;gap:18px}.qf-title{font-size:22px}
+ .qf-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.qf-bottom{padding:12px 20px 16px;flex-direction:column;gap:4px}}
