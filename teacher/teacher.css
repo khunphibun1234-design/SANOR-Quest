@@ -51,3 +51,11 @@ dialog .close{float:right;min-height:0;border:0;background:none;font-size:1.6rem
 .comments{padding-left:1.1rem}.comments li{margin:.35rem 0}.comments small{color:var(--muted)}
 .note-form{display:grid;gap:.5rem;max-width:40rem}.note-form textarea{padding:.6rem;border:1px solid #c5cfc4;border-radius:var(--radius-s);font:inherit}.note-form button{justify-self:start}
 .comments small,.funnel small,.fstep small{text-transform:none;letter-spacing:0;font:500 .8rem var(--body);color:var(--muted)}
+
+/* role badge + admin link in the header; forgot-password forms */
+.role-badge{padding:.15rem .6rem;border-radius:99px;background:var(--tint);color:var(--green-dark);font-weight:700;font-size:.8rem;white-space:nowrap}
+#adminLink{font-weight:600;white-space:nowrap}
+.auth-form h2{margin:0;font-size:1.2rem}.auth-form p{margin:0}
+#forgotMsg{color:var(--green-dark)}#resetMsg{color:var(--danger)}#forgotMsg:empty,#resetMsg:empty{display:none}
+@media (max-width:640px){.bar{flex-wrap:wrap}.bar-tools{flex-wrap:wrap}}
+.auth-form[hidden]{display:none}

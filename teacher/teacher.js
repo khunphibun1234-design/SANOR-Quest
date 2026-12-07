@@ -13,6 +13,37 @@ let classes = [], current = null, report = null, signUp = false, tab = 'overview
 function showAuth() {
   el('auth').hidden = false; el('classesView').hidden = true; el('classView').hidden = true; el('signOut').hidden = true; el('who').textContent = '';
   el('demoNote').hidden = B.mode !== 'demo'; el('demoStart').hidden = B.mode !== 'demo'; el('authForm').hidden = B.mode === 'demo';
+  el('forgotForm').hidden = true; el('resetForm').hidden = true; el('role').hidden = true; el('adminLink').hidden = true;
+}
+// ---------------------------------------------------------------- forgot password
+// 1) "ลืมรหัสผ่าน?" e-mails a link (Supabase Auth). 2) The link opens this page with #access_token=…&type=recovery → set a new password.
+el('forgot').onclick = () => { el('authForm').hidden = true; el('forgotForm').hidden = false; el('forgotMsg').textContent = ''; el('forgotForm').email.value = el('authForm').email.value; el('forgotForm').email.focus(); };
+el('forgotBack').onclick = () => { el('forgotForm').hidden = true; el('authForm').hidden = false; };
+el('forgotForm').onsubmit = async e => {
+  e.preventDefault(); const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true;
+  try { await B.teacher.recover(e.target.email.value.trim(), location.origin + location.pathname);
+    el('forgotMsg').textContent = 'ถ้าอีเมลนี้มีบัญชี ระบบส่งลิงก์ไปแล้ว เปิดอีเมล (ดูในจดหมายขยะด้วย) แล้วกดลิงก์ภายใน 1 ชั่วโมง';
+  } catch (err) { el('forgotMsg').textContent = err.message === 'offline' ? ERR.offline : 'ส่งไม่สำเร็จ ลองใหม่ในอีกสักครู่ (ระบบจำกัดจำนวนอีเมลต่อชั่วโมง)'; }
+  btn.disabled = false;
+};
+function recoveryLink() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get('error_code') || h.get('error')) return { error: h.get('error_code') || h.get('error') };
+  return h.get('type') === 'recovery' && h.get('access_token') ? Object.fromEntries(h) : null;
+}
+function showReset(link) {
+  showAuth(); el('authForm').hidden = true; el('demoStart').hidden = true; el('resetForm').hidden = false;
+  el('resetForm').onsubmit = async e => {
+    e.preventDefault(); const f = e.target; el('resetMsg').textContent = '';
+    if (f.password.value !== f.confirm.value) { el('resetMsg').textContent = 'รหัสผ่านทั้งสองช่องไม่ตรงกัน'; return; }
+    try { await B.teacher.setPassword(link, f.password.value); history.replaceState(null, '', location.pathname); start(); }
+    catch (err) { el('resetMsg').textContent = err.message === 'weak_password' ? ERR.weak_password : err.message === 'offline' ? ERR.offline : 'ลิงก์หมดอายุหรือใช้ไปแล้ว กด “ลืมรหัสผ่าน?” เพื่อขอลิงก์ใหม่'; }
+  };
+}
+// ---------------------------------------------------------------- role: every account is a teacher; coordinators (admins) also see all schools
+async function showRole() {
+  let admin = false; try { admin = !!(await B.teacher.amCoordinator()); } catch {}
+  el('role').textContent = admin ? 'ครู · แอดมิน' : 'ครู'; el('role').hidden = false; el('adminLink').hidden = !admin;
 }
 el('toggleMode').onclick = () => { signUp = !signUp; el('signUpFields').hidden = !signUp; el('authSubmit').textContent = signUp ? 'สมัครใช้งาน' : 'เข้าสู่ระบบ'; el('toggleMode').textContent = signUp ? 'มีบัญชีแล้ว? เข้าสู่ระบบ' : 'ยังไม่มีบัญชี? สมัครใช้งาน'; };
 el('authForm').onsubmit = async e => {
@@ -30,6 +61,7 @@ el('signOut').onclick = () => { B.teacher.signOut(); clearInterval(timer); showA
 async function start() {
   el('auth').hidden = true; el('signOut').hidden = false; el('who').textContent = (B.teacher.session() || {}).email || '';
   el('demoNote').hidden = B.mode !== 'demo';
+  showRole();
   try { classes = await B.teacher.classes(); } catch (err) { if (err.message === 'not_signed_in') return showAuth(); alert(say(err)); return; }
   const want = new URLSearchParams(location.search).get('class');
   if (want && classes.some(c => c.id === want)) openClass(want); else listClasses();
@@ -140,4 +172,7 @@ el('csv').onclick = () => {
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 };
 
-if (B.teacher.session()) start(); else showAuth();
+const link = recoveryLink();
+if (link && link.error) { showAuth(); history.replaceState(null, '', location.pathname); el('authError').textContent = 'ลิงก์ตั้งรหัสผ่านหมดอายุหรือใช้ไปแล้ว กด “ลืมรหัสผ่าน?” เพื่อขอลิงก์ใหม่'; }
+else if (link) showReset(link);
+else if (B.teacher.session()) start(); else showAuth();

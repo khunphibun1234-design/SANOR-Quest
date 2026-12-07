@@ -14,8 +14,8 @@ async function start(){
   if(B.mode==='demo')return gate('<h1>ผลการทดลองทุกโรงเรียน</h1><p>ในโหมดทดลอง ข้อมูลมาจากห้องเรียนในเบราว์เซอร์นี้ ลองดูหน้าตาของรายงานได้ด้วยห้องเรียนตัวอย่าง</p><button id="demoIn" class="primary">เข้าสู่โหมดทดลอง →</button>'),$('demoIn').onclick=async()=>{await B.teacher.signIn('demo@teacher');start();};
   return gate('<h1>ผลการทดลองทุกโรงเรียน</h1><p>เข้าสู่ระบบที่ <a href="../teacher/">แดชบอร์ดครู</a> ก่อน (ใช้บัญชีเดียวกัน) แล้วกลับมาที่หน้านี้</p>');}
  let ok=false;try{ok=await B.teacher.amCoordinator();}catch{}
- if(!ok)return gate('<h1>หน้านี้สำหรับผู้ประสานงานโครงการ</h1><p>บัญชีนี้ยังไม่ได้เป็นผู้ประสานงาน ครูแต่ละท่านดูผลของห้องตัวเองได้ที่ <a href="../teacher/">แดชบอร์ดครู</a></p><p>เจ้าของโครงการเพิ่มผู้ประสานงานได้ใน Supabase ตามขั้นตอนใน docs/LAUNCH.md</p>');
- $('gate').hidden=true;$('report').hidden=false;await load();}
+ if(!ok)return gate('<h1>หน้านี้สำหรับผู้ประสานงานโครงการ</h1><p>บัญชีนี้ยังไม่ได้เป็นผู้ประสานงาน ครูแต่ละท่านดูผลของห้องตัวเองได้ที่ <a href="../teacher/">แดชบอร์ดครู</a> · <a href="../portal/">ดูว่าแต่ละบทบาทใช้หน้าไหน</a></p><p>เจ้าของโครงการเพิ่มผู้ประสานงานได้ใน Supabase ตามขั้นตอนใน docs/LAUNCH.md</p>');
+ $('gate').hidden=true;$('report').hidden=false;$('role').hidden=false;await load();}
 
 async function load(){$('overview').innerHTML='<p class="empty">กำลังโหลด…</p>';
  try{rows=await B.teacher.networkReport();}catch(e){$('overview').innerHTML='<p class="empty">โหลดไม่สำเร็จ: '+esc(e.message)+'</p>';return;}

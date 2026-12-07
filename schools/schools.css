@@ -66,6 +66,12 @@ dl{margin:0}dt{font-weight:700;margin-top:.6rem}dd{margin:.1rem 0 0;color:var(--
 .contact{margin-top:1.6rem;font-weight:600;font-size:1.05rem}
 .foot{max-width:72rem;margin:auto;padding:1.6rem 1rem 2.4rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;color:var(--muted);font-size:.9rem}
 .foot span{margin-right:auto}
+.grid.guides{grid-template-columns:repeat(auto-fit,minmax(min(100%,12.5rem),1fr))}
+.guide-card{display:flex;flex-direction:column;padding:1.2rem;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+.guide-card>b{font-size:1.6rem}.guide-card h3{margin:.4rem 0 0}.guide-card p{margin:.3rem 0 .8rem;color:var(--ink-soft);font-size:.95rem;flex:1}
+.guide-card span{color:var(--green);font-weight:700;font-size:.92rem}
+.guide-card:hover,.guide-card:focus-visible{border-color:var(--green);transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.guide-card{transition:none}.guide-card:hover{transform:none}}
 @media (max-width:960px){.grid.four{grid-template-columns:1fr 1fr}.worlds{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.hero,.split,.result-grid,.grid.two,.grid.three{grid-template-columns:1fr}.hero{gap:1.4rem}.facts{grid-template-columns:1fr 1fr}
  .grid.four,.worlds,.steps{grid-template-columns:1fr}.band,.hero{padding:2.2rem 16px}.top{padding:.8rem 16px}.top nav{gap:.8rem}

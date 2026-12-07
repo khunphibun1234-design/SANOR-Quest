@@ -1,0 +1,16 @@
+/* SANOR QUEST · manuals (guides/*.html) · extends shared/doc.css */
+.doc .who{display:inline-block;padding:.15rem .7rem;border-radius:99px;background:var(--tint);color:var(--green);font:700 .85rem/1.6 var(--thai)}
+.doc .toc{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0;padding:0;list-style:none}
+.doc .toc a{display:block;padding:.3rem .75rem;border:1px solid var(--line);border-radius:99px;color:var(--ink);text-decoration:none;font-size:.9rem}
+.doc .toc a:hover,.doc .toc a:focus-visible{border-color:var(--green);color:var(--green)}
+.doc h2{scroll-margin-top:1rem}
+.doc ol.steps{counter-reset:s;list-style:none;padding:0}
+.doc ol.steps>li{counter-increment:s;position:relative;padding-left:2.4rem;margin:.6rem 0}
+.doc ol.steps>li::before{content:counter(s);position:absolute;left:0;top:.15rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--green);color:#fff;font:700 .9rem/1.7rem var(--display);text-align:center}
+.doc .other{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.92rem}
+.doc .other a{margin-right:.9rem}
+.doc kbd{padding:0 .35rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;font-size:.85em}
+.doc .table-wrap{overflow-x:auto}
+@media print{.doc .toc,.doc .other{display:none}.doc table{font-size:9.5pt}.doc h2{break-after:avoid}.doc .box,.doc .warn,.doc table{break-inside:avoid}}
+.doc .lines .fill{display:block;height:1.9rem;min-width:0}
+.doc .sign div{overflow-wrap:anywhere;min-width:0}

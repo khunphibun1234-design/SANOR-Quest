@@ -1,0 +1,8 @@
+/* SANOR QUEST · parent page (parents/index.html). Extends shared/doc.css + guides/guides.css. */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.7rem;margin:1rem 0}
+.kpis div{padding:.8rem 1rem;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--card)}
+.kpis strong{display:block;font:800 1.6rem/1.2 var(--display);color:var(--green-dark)}.kpis span{font-size:.88rem;color:var(--muted)}
+.done{color:var(--green-dark);font-weight:700}.todo{color:var(--muted)}
+.empty-report{padding:1rem 1.2rem;border-radius:var(--radius-s);background:var(--tint)}
+.empty-report a.button{display:inline-block;margin-top:.5rem;padding:.5rem 1rem;border-radius:var(--radius-s);background:var(--green);color:#fff;text-decoration:none;font-weight:700}
+@media print{.kpis div{break-inside:avoid}}

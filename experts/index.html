@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f5ed"><meta name="robots" content="noindex">
+<title>ตรวจเนื้อหาสำหรับผู้เชี่ยวชาญ · SANOR QUEST</title>
+<meta name="description" content="เนื้อหาทุกภารกิจของ SANOR QUEST (บทสนทนา คำแปล ตัวเลือก เฉลย คำอธิบาย งานพูด งานเขียน) สำหรับผู้เชี่ยวชาญตรวจ พร้อมช่องบันทึกความเห็น พิมพ์ได้">
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../images/brand/favicon.png" type="image/png"><script src="../shared/pwa.js" defer></script>
+<link rel="stylesheet" href="../shared/tokens.css"><link rel="stylesheet" href="../shared/doc.css"><link rel="stylesheet" href="../guides/guides.css"><link rel="stylesheet" href="experts.css">
+<script src="../shared/config.js"></script><script src="../shared/errors.js"></script><script src="../shared/backend.js"></script><script src="../content/content.js"></script></head>
+<body class="sq-page">
+<div class="doc-bar"><a href="../portal/#experts">← เลือกบทบาท</a><button type="button" onclick="window.print()">🖨 พิมพ์ / บันทึกเป็น PDF</button></div>
+<main class="doc wide">
+<p class="who">สำหรับผู้เชี่ยวชาญตรวจนวัตกรรมและผู้เชี่ยวชาญด้านภาษา</p>
+<h1>ตรวจเนื้อหา SANOR QUEST</h1>
+<p class="meta">ข้อมูลในหน้านี้สร้างจากไฟล์เนื้อหาที่เกมใช้จริง (content/content.js) จึงตรงกับสิ่งที่นักเรียนเห็นเสมอ · ✓ = คำตอบที่ถูก · ช่อง “ความเห็น” ใช้เขียนเมื่อพิมพ์ · คู่มือ: <a href="../guides/expert-language.html">ผู้เชี่ยวชาญด้านภาษา</a> · <a href="../guides/expert-innovation.html">ผู้เชี่ยวชาญตรวจนวัตกรรม</a></p>
+<form class="picker noprint" id="picker"><label>เลือกส่วนที่จะตรวจ <select id="part"></select></label><label class="inline"><input type="checkbox" id="showTh" checked> แสดงคำแปลภาษาไทย</label></form>
+<div id="out" aria-live="polite"></div>
+<div class="sign"><div>ผู้ตรวจ (ลงนาม)</div><div>วันที่ตรวจ</div></div>
+</main>
+<script src="experts.js"></script>
+</body></html>

@@ -1,0 +1,22 @@
+/* SANOR QUEST · content review for experts (experts/index.html). Extends shared/doc.css + guides/guides.css. */
+.doc.wide{max-width:64rem}
+.picker{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:end;margin:1rem 0;padding:.9rem 1rem;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--card)}
+.picker label{display:grid;gap:.25rem;font-weight:600;font-size:.9rem}.picker label.inline{display:flex;align-items:center;gap:.4rem}
+.picker select{min-height:var(--tap);padding:.4rem .6rem;border:1px solid #c5cfc4;border-radius:var(--radius-s);font:500 1rem var(--thai);max-width:100%}
+.mission{margin-top:2rem}.mission h2{margin-bottom:.2rem}
+.mission .sum{color:var(--ink-soft);margin:.2rem 0 .6rem}
+.doc td.n{width:2.4rem;text-align:center;color:var(--muted)}
+.doc td.note{width:22%}
+.doc td .th{display:block;color:var(--muted);font-size:.9em}
+.hide-th .th{display:none!important}
+.doc ul.ch{margin:.2rem 0;padding-left:1.1rem}.doc ul.ch li{margin:0}
+.ok{color:var(--green-dark);font-weight:700}
+.doc .kind{display:inline-block;padding:0 .45rem;border-radius:99px;background:var(--tint);font-size:.78rem;font-weight:700;color:var(--green-dark)}
+.gate{padding:1rem 1.2rem;border-radius:var(--radius-s);background:var(--gold-soft);color:#4e3b10}
+.ioc th,.ioc td{text-align:center}.ioc td:nth-child(2),.ioc td:nth-child(3){text-align:left}
+@media print{.picker{display:none}.doc.wide{max-width:none}.doc table{font-size:9pt}.mission{break-before:auto}.doc tr{break-inside:avoid}}
+.doc-bar{max-width:64rem}
+.doc h2 .th,.doc h3 .th,.doc p .th,.doc .box .th{font-weight:400;font-size:.92em;color:var(--muted)}
+.doc h2 .th::before,.doc h3 .th::before,.doc p .th::before,.doc .box .th::before{content:' · '}
+.doc .box .th{display:block}.doc .box .th::before{content:''}
+.picker label{min-width:0;max-width:100%}.picker select{width:100%}
