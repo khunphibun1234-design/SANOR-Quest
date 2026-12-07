@@ -6,7 +6,7 @@ for(const [slug,id,title] of MAPS)test(`Map ${id} cover shows the world, its goa
   const card=page.locator('#intro .map-intro');
   await expect(card.locator('.map-no')).toHaveText(`Map ${id} / 06`);
   await expect(card.locator('#mapTitle')).toContainText(title);
-  await expect(card.locator('.map-hero img')).toHaveAttribute('src',`../images/worlds/${slug}.jpg`);
+  await expect(card.locator('.map-hero img')).toHaveAttribute('src',`../images/worlds/cards/${slug}.webp`);
   expect(await card.locator('.map-hero img').evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
   await expect(card.locator('.map-goal')).not.toBeEmpty();
   await expect(card.locator('.mission-option')).toHaveCount(3);
@@ -24,3 +24,13 @@ test('the arrow on the cover goes to the next map',async({page})=>{
 test('the start button stays in view on a phone',async({page})=>{
   await page.setViewportSize({width:390,height:844});await page.goto('/future/?quality=low');
   await expect(page.locator('#startBtn')).toBeInViewport();});
+test('the town page shows a painted card for each world and marks the chosen one',async({page})=>{
+  const errors=watch(page);await page.goto('/');
+  const cards=page.locator('#mapCards .art-card');await expect(cards).toHaveCount(6);
+  for(let i=0;i<6;i++){const img=cards.nth(i).locator('.card-art img');await img.scrollIntoViewIfNeeded();
+    await expect.poll(()=>img.evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);}
+  await expect(cards.nth(0).locator('.card-picked')).toBeVisible();await expect(cards.nth(1).locator('.card-picked')).toBeHidden();
+  await cards.nth(1).click();await expect(cards.nth(1)).toHaveAttribute('aria-pressed','true');
+  await expect(cards.nth(1).locator('.card-picked')).toBeVisible();await expect(cards.nth(0).locator('.card-picked')).toBeHidden();
+  await expect(page.locator('#detailArt img')).toHaveAttribute('src','images/worlds/cards/school.webp');
+  expect(errors).toEqual([]);});

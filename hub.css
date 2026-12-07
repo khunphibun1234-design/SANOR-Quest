@@ -159,3 +159,22 @@ body{background:#fbf6ee}
 @media(max-width:900px){.qf-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.qf-art{display:none}}
 @media(max-width:560px){.qf-inner{grid-template-columns:1fr;padding:24px 20px 16px;gap:18px}.qf-title{font-size:22px}
  .qf-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.qf-bottom{padding:12px 20px 16px;flex-direction:column;gap:4px}}
+/* world cards with painted art (images/worlds/cards): parchment card, gold MAP tag, serif title, "✓ Selected" on the chosen world */
+.map-cards .art-card{display:flex;flex-direction:column;padding:8px 8px 10px;text-align:center;background:linear-gradient(180deg,#fffaee,#f8f0dc);border:1px solid #e2cf9f;border-radius:16px;box-shadow:0 2px 6px #6b552414;overflow:hidden}
+.map-cards .art-card:hover{border-color:#c9a95e;transform:translateY(-3px)}
+.map-cards .art-card.selected{background:linear-gradient(180deg,#fffbf1,#f6eed8);border:2px solid #1f5a36;box-shadow:0 6px 16px #1f5a3622;padding:7px 7px 9px}
+.map-cards .art-card.selected:after{content:none}
+.art-card .card-art{display:block;aspect-ratio:484/258;border-radius:10px;overflow:hidden}
+.art-card .card-art img{display:block;width:100%;height:100%;object-fit:cover}
+.art-card .card-top{position:absolute;top:10px;left:10px;padding:3px 9px;border-radius:999px;background:linear-gradient(180deg,#fbeec6,#efd798);border:1px solid #cfae63;color:#2a3f2c;font:700 9.5px/1.3 Fraunces,Georgia,serif;letter-spacing:.06em;box-shadow:0 1px 2px #6b552433}
+.art-card .card-picked{position:absolute;top:10px;right:10px;display:none;padding:3px 9px;border-radius:999px;background:#1f5a36;color:#fff8e4;font:600 9.5px/1.3 Fraunces,Georgia,serif}
+.art-card.selected .card-picked{display:block}
+.map-cards .art-card h3{font:700 15px/1.15 Fraunces,Georgia,serif;color:#1f4d33;letter-spacing:-.2px;margin:8px 2px 2px;min-height:0}
+.map-cards .art-card p.th{min-height:0;font-size:10px;color:#6a6f58;margin:0 2px}
+.art-card .card-status{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:auto 4px 0;padding-top:7px;border-top:1px solid #dcc58c;text-align:left;font-size:10px;color:#3f5544!important}
+.art-card .card-status i{font-style:normal;font-size:16px;line-height:1;color:#9a7a33}
+.map-card .card-top+.card-picked~h3{margin-top:8px}
+@media(max-width:1100px){.map-cards .art-card h3{font-size:17px}}
+@media(max-width:800px){.map-cards .art-card h3{font-size:18px}.art-card .card-top,.art-card .card-picked{font-size:11px}.art-card .card-status{font-size:12px}}
+@media(max-width:480px){.map-cards .art-card{padding:6px 6px 8px;border-radius:14px}.map-cards .art-card.selected{padding:5px 5px 7px}.map-cards .art-card h3{font-size:15px}.art-card .card-top,.art-card .card-picked{top:8px;font-size:9.5px;padding:2px 7px}.art-card .card-top{left:8px}.art-card .card-picked{right:8px}.art-card .card-status{font-size:10.5px}}
+.map-detail .detail-art{height:auto;margin-bottom:8px}.detail-art img{display:block;width:100%;height:auto;aspect-ratio:484/258;object-fit:cover;border-radius:12px;box-shadow:0 0 0 1px #e2cf9f}
