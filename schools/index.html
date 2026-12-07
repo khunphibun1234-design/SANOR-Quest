@@ -9,7 +9,7 @@
 <body class="sq-page">
 <a class="skip" href="#main">ข้ามไปเนื้อหา</a>
 <header class="top"><a class="brand" href="../"><img src="../images/logo-192.png" width="40" height="40" alt=""><span>SANOR <b>QUEST</b></span></a>
- <nav aria-label="หัวข้อในหน้านี้"><a href="#what">แอปทำอะไรได้</a><a href="#teachers">สำหรับครู</a><a href="#results">ผลการทดลอง</a><a href="#start">วิธีเริ่มใช้</a></nav></header>
+ <nav aria-label="หัวข้อในหน้านี้"><a href="#what">แอปทำอะไรได้</a><a href="#teachers">สำหรับครู</a><a href="#results">ผลการทดลอง</a><a href="#start">วิธีเริ่มใช้</a><a href="#guides">คู่มือ</a></nav></header>
 <main id="main">
 <section class="hero">
  <div class="hero-text">
@@ -28,7 +28,7 @@
   <article><b aria-hidden="true">🗺️</b><h3>เรียนผ่านเรื่องราว</h3><p>ทุกภารกิจมีเป้าหมายในโลก 3D เช่น พาเพื่อนชมโรงเรียน ซื้อของในตลาด ถามทางที่สถานีรถไฟ คำตอบที่ถูกตั้งแต่ครั้งแรกทำให้โลกเปลี่ยน</p></article>
   <article><b aria-hidden="true">🗣️</b><h3>ครบ 4 ทักษะ</h3><p>ฟังเสียงตัวละคร (ปกติ/ช้า) เลือกและเรียงประโยค พูดออกเสียงโดยใช้ไมค์ตรวจหรืออัดแล้วฟังเอง และเขียนการ์ดสั้น ๆ ท้ายทุกภารกิจ</p></article>
   <article><b aria-hidden="true">🌱</b><h3>ช่วยด้วยภาษาไทย 3 ระดับ</h3><p>Starter มีคำแปลเต็ม · Explorer แปลเฉพาะคำใบ้ · Challenger ภาษาอังกฤษล้วน เกมแนะนำให้เลื่อนระดับเมื่อนักเรียนพร้อม และให้ตัวเลือกน้อยลงเมื่อนักเรียนพลาดหลายครั้ง</p></article>
-  <article><b aria-hidden="true">🔁</b><h3>ทบทวนทุกวัน 5 นาที</h3><p>ระบบทบทวนคำแบบเว้นระยะ เลือกคำที่นักเรียนแต่ละคนพลาดมาให้ทบทวนก่อน จึงจำคำได้นานขึ้นโดยไม่ต้องเล่นซ้ำทั้งภารกิจ</p></article>
+  <article><b aria-hidden="true">🔁</b><h3>ทบทวนทุกวัน 3 นาที</h3><p>ระบบทบทวนคำแบบเว้นระยะ เลือกคำที่นักเรียนแต่ละคนพลาดมาให้ทบทวนก่อน จึงจำคำได้นานขึ้นโดยไม่ต้องเล่นซ้ำทั้งภารกิจ</p></article>
  </div>
  <h3 class="sub">6 โลก · <span id="missionCount">18</span> ภารกิจ · จาก A1 ไต่ขึ้นถึง A2</h3>
  <ol class="worlds" id="worlds"></ol>
@@ -66,7 +66,7 @@
   <li><h3>ครูสมัครและสร้างห้อง</h3><p>ที่ <a href="../teacher/">แดชบอร์ดครู</a> ใช้อีเมลของครู ได้รหัสห้อง 6 ตัวต่อห้อง</p></li>
   <li><h3>นักเรียนเข้าห้อง</h3><p>เปิดเว็บนี้บนมือถือ กดเข้าห้อง ใส่รหัสห้อง เลขที่ ชื่อเล่น และ PIN 4 หลัก</p></li>
   <li><h3>ทดสอบก่อนเรียน</h3><p>ครูเปิดแบบทดสอบก่อนเรียนในแดชบอร์ด ใช้เวลาประมาณ <span id="testMinutes">15</span> นาที</p></li>
-  <li><h3>เล่นสัปดาห์ละ 2 คาบ</h3><p>ตาม <a href="../teacher/guide.html">คู่มือครู</a> ต้นคาบทบทวนคำที่ทั้งห้องพลาดบ่อย และให้ทบทวนประจำวันเป็นการบ้าน</p></li>
+  <li><h3>เล่นสัปดาห์ละ 2 คาบ</h3><p>ตาม <a href="../guides/teacher.html">คู่มือครู</a> ต้นคาบทบทวนคำที่ทั้งห้องพลาดบ่อย และให้ทบทวนประจำวันเป็นการบ้าน</p></li>
   <li><h3>ทดสอบหลังเรียนและดูผล</h3><p>เปิดแบบทดสอบหลังเรียน แล้วดูคะแนนที่เพิ่มขึ้นรายคนและทั้งห้องในแดชบอร์ด</p></li>
  </ol>
  <div class="grid two">
@@ -79,11 +79,22 @@
    <dt>นักเรียนต้องมีอีเมลไหม</dt><dd>ไม่ต้อง ใช้รหัสห้อง + เลขที่ + PIN เท่านั้น</dd>
    <dt>นักเรียนลืม PIN ทำอย่างไร</dt><dd>ครูตั้ง PIN ใหม่ให้ได้ในแดชบอร์ด ความก้าวหน้าไม่หาย</dd>
    <dt>มือถือรุ่นเก่าเล่นได้ไหม</dt><dd>ได้ เกมลดคุณภาพภาพเองเมื่อเครื่องช้า และ Map 01–02 มีแบบฝึก 2D สำรอง</dd>
-   <dt>ใช้นอกเวลาเรียนได้ไหม</dt><dd>ได้ ทบทวนประจำวันวันละ 5 นาทีเหมาะเป็นการบ้าน</dd></dl></article>
+   <dt>ใช้นอกเวลาเรียนได้ไหม</dt><dd>ได้ ทบทวนประจำวันวันละ 3 นาทีเหมาะเป็นการบ้าน</dd></dl></article>
  </div>
  <p class="contact" id="contact" hidden></p>
 </section>
 </main>
-<footer class="foot"><span>SANOR QUEST · English Adventures</span><button type="button" onclick="window.print()">🖨 พิมพ์หน้านี้เป็นเอกสารแนะนำ</button><a href="../teacher/guide.html">คู่มือครู</a><a href="../privacy/">ความเป็นส่วนตัว</a></footer>
+<section id="guides" class="band">
+ <h2>คู่มือการใช้งาน</h2>
+ <p class="lead">เลือกคู่มือตามบทบาทของคุณ ทุกฉบับเปิดอ่านบนมือถือได้ และพิมพ์หรือบันทึกเป็น PDF ได้</p>
+ <div class="grid four guides">
+  <a class="guide-card" href="../guides/teacher.html"><b aria-hidden="true">👩‍🏫</b><h3>คู่มือครู</h3><p>เตรียมห้อง แผน 6 สัปดาห์ แดชบอร์ด แบบทดสอบก่อน/หลังเรียน และการแก้ปัญหา</p><span>อ่านคู่มือ →</span></a>
+  <a class="guide-card" href="../guides/student.html"><b aria-hidden="true">🎒</b><h3>คู่มือนักเรียน</h3><p>เข้าห้องเรียน วิธีเล่น ตัวช่วยภาษาไทย ทบทวนวันละ 3 นาที และพาสปอร์ต</p><span>อ่านคู่มือ →</span></a>
+  <a class="guide-card" href="../guides/public.html"><b aria-hidden="true">👨‍👩‍👧</b><h3>คู่มือบุคคลทั่วไป</h3><p>สำหรับผู้ปกครองและผู้สนใจ ลองเล่นได้ทันที ความเป็นส่วนตัว และคำถามที่พบบ่อย</p><span>อ่านคู่มือ →</span></a>
+  <a class="guide-card" href="../guides/committee.html"><b aria-hidden="true">📋</b><h3>คู่มือคณะกรรมการตรวจผลงาน</h3><p>สรุปผลงาน ตรวจใน 20 นาที การออกแบบการเรียนรู้ การวัดผล และแบบบันทึกการตรวจ</p><span>อ่านคู่มือ →</span></a>
+ </div>
+</section>
+
+<footer class="foot"><span>SANOR QUEST · English Adventures</span><button type="button" onclick="window.print()">🖨 พิมพ์หน้านี้เป็นเอกสารแนะนำ</button><a href="../guides/teacher.html">คู่มือครู</a><a href="#guides">คู่มือทั้งหมด</a><a href="../privacy/">ความเป็นส่วนตัว</a></footer>
 <script src="schools.js"></script>
 </body></html>
