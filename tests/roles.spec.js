@@ -14,8 +14,8 @@ async function fakeSupabase(page,{admin=false}={}){const calls=[];
     return json(null);});
   return calls;}
 
-test('role chooser lists the five roles with their pages',async({page})=>{const errors=watch(page);await page.goto('/portal/');
-  for(const id of ['student','teacher','admin','parent','committee'])await expect(page.locator('#'+id+' .actions a.primary')).toBeVisible();
+test('role chooser lists the seven roles with their pages',async({page})=>{const errors=watch(page);await page.goto('/portal/');
+  for(const id of ['student','teacher','admin','parent','committee','experts','language'])await expect(page.locator('#'+id+' .actions a.primary')).toBeVisible();
   await expect(page.locator('#teacher a.primary')).toHaveAttribute('href','../teacher/');await expect(page.locator('#admin a.primary')).toHaveAttribute('href','../research/');
   await expect(page.locator('#parent a.primary')).toHaveAttribute('href','../parents/');expect(errors).toEqual([]);});
 
@@ -59,3 +59,13 @@ test('teacher: an expired link explains what to do; a plain teacher has no admin
   await expect(page.locator('#authError')).toContainText('หมดอายุ');
   await page.fill('#authForm input[name=email]','kru@example.test');await page.fill('#authForm input[name=password]','password1');await page.click('#authSubmit');
   await expect(page.locator('#role')).toHaveText('ครู');await expect(page.locator('#adminLink')).toBeHidden();});
+
+test('experts: every world renders with answers; the test key needs a teacher sign-in',async({page})=>{const errors=watch(page);
+  await page.goto('/experts/');
+  for(const w of ['01','02','03','04','05','06']){await page.selectOption('#part',w);await expect(page.locator('#out h2').first()).toContainText('Map '+w);
+    expect(await page.locator('#out .ok').count()).toBeGreaterThan(10);expect(await page.locator('#out').innerText()).not.toMatch(/undefined|\[object/);}
+  await page.selectOption('#part','words');expect(await page.locator('#out tbody tr').count()).toBeGreaterThan(50);
+  await page.selectOption('#part','tests');await expect(page.locator('.gate')).toBeVisible();await expect(page.locator('#out table')).toHaveCount(0);
+  await page.goto('/teacher/');await page.click('#demoStart');await page.goto('/experts/#tests');
+  await expect(page.locator('table.ioc')).toHaveCount(8);expect(await page.locator('table.ioc tbody tr').count()).toBe(60);
+  expect(await page.locator('table.ioc .ok').count()).toBe(60);expect(errors).toEqual([]);});

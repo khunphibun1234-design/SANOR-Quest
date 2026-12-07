@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f5ed">
 <title>เข้าใช้งานตามบทบาท · SANOR QUEST</title>
-<meta name="description" content="เลือกบทบาทของคุณ: นักเรียน ครู แอดมิน ผู้ปกครอง หรือคณะกรรมการตรวจผลงาน แล้วไปยังหน้าที่ใช้งานได้ทันที">
+<meta name="description" content="เลือกบทบาทของคุณ: นักเรียน ครู แอดมิน ผู้ปกครอง คณะกรรมการตรวจผลงาน ผู้เชี่ยวชาญตรวจนวัตกรรม หรือผู้เชี่ยวชาญด้านภาษา แล้วไปยังหน้าที่ใช้งานได้ทันที">
 <link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../images/brand/favicon.png" type="image/png"><link rel="apple-touch-icon" href="../images/brand/apple-touch-icon.png"><script src="../shared/pwa.js" defer></script>
 <link rel="stylesheet" href="../shared/tokens.css"><link rel="stylesheet" href="portal.css"></head>
 <body class="sq-page">
@@ -10,7 +10,7 @@
  <nav aria-label="ลิงก์อื่น"><a href="../schools/">สำหรับโรงเรียน</a><a href="../schools/#guides">คู่มือ</a></nav></header>
 <main id="main">
 <h1>คุณคือใคร?</h1>
-<p class="lead">SANOR QUEST มีผู้ใช้ 5 บทบาท แต่ละบทบาทเข้าใช้คนละหน้าและเห็นข้อมูลไม่เท่ากัน เลือกบทบาทของคุณเพื่อไปยังหน้าที่ใช้งาน</p>
+<p class="lead">SANOR QUEST มีผู้ใช้ 7 บทบาท แต่ละบทบาทเข้าใช้คนละหน้าและเห็นข้อมูลไม่เท่ากัน เลือกบทบาทของคุณเพื่อไปยังหน้าที่ใช้งาน</p>
 <ul class="roles">
  <li class="role" id="student"><div class="role-head"><b aria-hidden="true">🎒</b><div><h2>นักเรียน</h2><small>Student</small></div></div>
   <dl><dt>เข้าใช้ด้วย</dt><dd>รหัสห้อง 6 ตัวจากครู + เลขที่ + PIN 4 หลัก (ไม่ต้องใช้อีเมล)</dd>
@@ -37,20 +37,33 @@
    <dt>ทำอะไรได้</dt><dd>ลองเล่นแบบนักเรียน · ลองแดชบอร์ดครูด้วยห้องตัวอย่าง · อ่านสรุปผลงานและหลักฐาน · พิมพ์แบบบันทึกการตรวจ</dd>
    <dt>เห็นข้อมูล</dt><dd>ข้อมูลสมมติในโหมดทดลอง และผลการทดลองที่เผยแพร่แบบไม่ระบุตัวตน</dd></dl>
   <div class="actions"><a class="primary" href="../guides/committee.html">คู่มือกรรมการ →</a><a href="../schools/#results">ผลการทดลอง</a></div></li>
+ <li class="role" id="experts"><div class="role-head"><b aria-hidden="true">🔬</b><div><h2>ผู้เชี่ยวชาญตรวจนวัตกรรม</h2><small>Innovation expert</small></div></div>
+  <dl><dt>เข้าใช้ด้วย</dt><dd>ไม่ต้องมีบัญชี ใช้โหมดทดลองของเกมและแดชบอร์ดครู</dd>
+   <dt>ทำอะไรได้</dt><dd>ทดลองใช้ทั้งระบบในมุมนักเรียนและครู · ตรวจเนื้อหาทุกภารกิจ · ประเมินคุณภาพนวัตกรรม 5 ด้าน (มาตราส่วน 5 ระดับ) พร้อมลงนาม</dd>
+   <dt>เห็นข้อมูล</dt><dd>เนื้อหาเกมทั้งหมดและข้อมูลสมมติ ไม่เห็นข้อมูลนักเรียนจริง</dd></dl>
+  <div class="actions"><a class="primary" href="../guides/expert-innovation.html">คู่มือและแบบประเมิน →</a><a href="../experts/">ตรวจเนื้อหา</a></div></li>
+ <li class="role" id="language"><div class="role-head"><b aria-hidden="true">🔤</b><div><h2>ผู้เชี่ยวชาญตรวจด้านภาษา</h2><small>Language expert</small></div></div>
+  <dl><dt>เข้าใช้ด้วย</dt><dd>ไม่ต้องมีบัญชี · ข้อสอบ (มีเฉลย) ได้รับเป็น PDF จากครูหรือแอดมิน</dd>
+   <dt>ทำอะไรได้</dt><dd>ตรวจบทสนทนา คำแปล ตัวเลือก เฉลย เสียง และคำศัพท์ทุกภารกิจ · ประเมินข้อสอบด้วย IOC · ประเมินคุณภาพด้านภาษา พร้อมลงนาม</dd>
+   <dt>เห็นข้อมูล</dt><dd>เนื้อหาเกมทั้งหมด และข้อสอบผ่าน PDF ไม่เห็นข้อมูลนักเรียนจริง</dd></dl>
+  <div class="actions"><a class="primary" href="../experts/">ตรวจเนื้อหา →</a><a href="../guides/expert-language.html">คู่มือและแบบประเมิน</a></div></li>
 </ul>
 
 <h2 class="section">ใครเห็นและทำอะไรได้บ้าง</h2>
 <p class="note">✓ = ทำได้ · – = ทำไม่ได้ · ระบบตรวจสิทธิ์ที่ฐานข้อมูล (Row Level Security) ไม่ใช่แค่ซ่อนปุ่ม</p>
 <div class="table-wrap"><table>
-<thead><tr><th scope="col">สิ่งที่ทำ</th><th scope="col">นักเรียน</th><th scope="col">ครู</th><th scope="col">แอดมิน</th><th scope="col">ผู้ปกครอง</th><th scope="col">กรรมการ</th></tr></thead>
+<thead><tr><th scope="col">สิ่งที่ทำ</th><th scope="col">นักเรียน</th><th scope="col">ครู</th><th scope="col">แอดมิน</th><th scope="col">ผู้ปกครอง</th><th scope="col">กรรมการ</th><th scope="col">ผู้เชี่ยวชาญนวัตกรรม</th><th scope="col">ผู้เชี่ยวชาญภาษา</th></tr></thead>
 <tbody>
-<tr><th scope="row">เล่นเกม ทำภารกิจ แบบทดสอบ</th><td class="yes">✓</td><td class="yes">✓ ลองเล่น</td><td class="yes">✓ ลองเล่น</td><td class="yes">✓ ลองเล่น</td><td class="yes">✓ ลองเล่น</td></tr>
-<tr><th scope="row">ดูความก้าวหน้าของตัวเอง / ของลูก</th><td class="yes">✓</td><td class="no">–</td><td class="no">–</td><td class="yes">✓ ในเครื่องของลูก</td><td class="no">–</td></tr>
-<tr><th scope="row">สร้างห้อง ตั้งค่า เปิดแบบทดสอบ</th><td class="no">–</td><td class="yes">✓ ห้องของตัวเอง</td><td class="yes">✓ ห้องของตัวเอง</td><td class="no">–</td><td class="yes">✓ โหมดทดลอง</td></tr>
-<tr><th scope="row">ดูผลรายคน (เลขที่ + ชื่อเล่น) ตั้ง PIN ใหม่</th><td class="no">–</td><td class="yes">✓ ห้องของตัวเอง</td><td class="yes">✓ ห้องของตัวเอง</td><td class="no">–</td><td class="yes">✓ ข้อมูลสมมติ</td></tr>
-<tr><th scope="row">ผลรวมทุกโรงเรียน (ไม่ระบุตัวตน)</th><td class="no">–</td><td class="no">–</td><td class="yes">✓</td><td class="no">–</td><td class="yes">✓ เฉพาะที่เผยแพร่</td></tr>
-<tr><th scope="row">ข้อผิดพลาดของระบบ · ส่งออกผลสำหรับเว็บ</th><td class="no">–</td><td class="no">–</td><td class="yes">✓</td><td class="no">–</td><td class="no">–</td></tr>
-<tr><th scope="row">ลบข้อมูล</th><td class="yes">✓ ของตัวเอง</td><td class="yes">✓ นักเรียน/ห้องของตัวเอง</td><td class="yes">✓ ห้องของตัวเอง</td><td class="yes">✓ ผ่านลูก</td><td class="no">–</td></tr>
+<tr><th scope="row">เล่นเกม ทำภารกิจ</th><td class="yes">✓</td><td class="yes">✓ ลองเล่น</td><td class="yes">✓ ลองเล่น</td><td class="yes">✓ ลองเล่น</td><td class="yes">✓ ลองเล่น</td><td class="yes">✓ ลองเล่น</td><td class="yes">✓ ลองเล่น</td></tr>
+<tr><th scope="row">ดูความก้าวหน้าของตัวเอง / ของลูก</th><td class="yes">✓</td><td class="no">–</td><td class="no">–</td><td class="yes">✓ ในเครื่องของลูก</td><td class="no">–</td><td class="no">–</td><td class="no">–</td></tr>
+<tr><th scope="row">สร้างห้อง ตั้งค่า เปิดแบบทดสอบ</th><td class="no">–</td><td class="yes">✓ ห้องของตัวเอง</td><td class="yes">✓ ห้องของตัวเอง</td><td class="no">–</td><td class="yes">✓ โหมดทดลอง</td><td class="yes">✓ โหมดทดลอง</td><td class="no">–</td></tr>
+<tr><th scope="row">ดูผลรายคน (เลขที่ + ชื่อเล่น) ตั้ง PIN ใหม่</th><td class="no">–</td><td class="yes">✓ ห้องของตัวเอง</td><td class="yes">✓ ห้องของตัวเอง</td><td class="no">–</td><td class="yes">✓ ข้อมูลสมมติ</td><td class="yes">✓ ข้อมูลสมมติ</td><td class="no">–</td></tr>
+<tr><th scope="row">ตรวจเนื้อหาทุกภารกิจพร้อมเฉลย</th><td class="no">–</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">–</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+<tr><th scope="row">ข้อสอบก่อน/หลังเรียนพร้อมเฉลย (IOC)</th><td class="no">–</td><td class="yes">✓ เข้าสู่ระบบ</td><td class="yes">✓ เข้าสู่ระบบ</td><td class="no">–</td><td class="no">–</td><td class="yes">✓ PDF</td><td class="yes">✓ PDF</td></tr>
+<tr><th scope="row">ประเมินคุณภาพ / ลงนามรับรอง</th><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="yes">✓ แบบบันทึกการตรวจ</td><td class="yes">✓ คุณภาพนวัตกรรม</td><td class="yes">✓ IOC + คุณภาพภาษา</td></tr>
+<tr><th scope="row">ผลรวมทุกโรงเรียน (ไม่ระบุตัวตน)</th><td class="no">–</td><td class="no">–</td><td class="yes">✓</td><td class="no">–</td><td class="yes">✓ เฉพาะที่เผยแพร่</td><td class="yes">✓ เฉพาะที่เผยแพร่</td><td class="no">–</td></tr>
+<tr><th scope="row">ข้อผิดพลาดของระบบ · ส่งออกผลสำหรับเว็บ</th><td class="no">–</td><td class="no">–</td><td class="yes">✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td></tr>
+<tr><th scope="row">ลบข้อมูล</th><td class="yes">✓ ของตัวเอง</td><td class="yes">✓ นักเรียน/ห้องของตัวเอง</td><td class="yes">✓ ห้องของตัวเอง</td><td class="yes">✓ ผ่านลูก</td><td class="no">–</td><td class="no">–</td><td class="no">–</td></tr>
 </tbody></table></div>
 </main>
 <footer class="foot"><span>SANOR QUEST · English Adventures</span><a href="../privacy/">ความเป็นส่วนตัว</a><a href="../consent/">แบบขอความยินยอม</a></footer>

@@ -12,3 +12,5 @@
 .doc kbd{padding:0 .35rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;font-size:.85em}
 .doc .table-wrap{overflow-x:auto}
 @media print{.doc .toc,.doc .other{display:none}.doc table{font-size:9.5pt}.doc h2{break-after:avoid}.doc .box,.doc .warn,.doc table{break-inside:avoid}}
+.doc .lines .fill{display:block;height:1.9rem;min-width:0}
+.doc .sign div{overflow-wrap:anywhere;min-width:0}
