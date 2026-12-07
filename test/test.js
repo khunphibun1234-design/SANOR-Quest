@@ -4,7 +4,7 @@
 const P = window.SanorProfile, K = window.SanorClass, T = window.SQContent.tests, esc = P.esc, th = P.th;
 const el = id => document.getElementById(id);
 const kind = new URLSearchParams(location.search).get('kind') === 'post' ? 'post' : 'pre';
-// the pre-test everyone takes once before playing (sent here by the town map, the start screens and the worlds)
+// the pre-test every student in a class takes once before playing (sent here by the town map, the start screens and the worlds)
 const first = kind === 'pre' && (new URLSearchParams(location.search).has('first') || K.pretestDue());
 // answers are kept while the student works, so closing the app does not lose them
 const DRAFT = 'sanor-test-draft-v1';
@@ -27,6 +27,7 @@ function showResult(r) {
   el('resultNote').innerHTML = esc(K.info() ? 'Your result was saved and will be sent to your teacher.' : 'Your result is saved on this device.') + th(K.info() ? 'บันทึกผลแล้ว และจะส่งให้ครู' : 'บันทึกผลไว้ในเครื่องนี้แล้ว');
 }
 if (P.test(kind)) showResult(P.test(kind));
+else if (!K.info()) el('signin').hidden = false;   // tests are for logged-in students only
 else if (kind === 'post' ? !K.postReady() : !K.testOpen(kind)) {
   el('closed').hidden = false;
   if (kind === 'post') el('closed').querySelector('p').innerHTML = esc(P.test('pre') ? 'The post-test opens when you finish every mission in all six worlds (or when your teacher opens it).' : 'Do the pre-test first.') + th(P.test('pre') ? 'แบบทดสอบหลังเรียนจะเปิดเมื่อเล่นจบทุกภารกิจครบทั้ง 6 โลก หรือเมื่อครูเปิดให้' : 'ทำแบบทดสอบก่อนเรียนก่อน');
