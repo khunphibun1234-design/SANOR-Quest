@@ -1,0 +1,26 @@
+const {test,expect}=require('./fixtures');const {watch}=require('./helpers');
+// The first card of every 3D world: picture, goal, missions with progress, start button and links to the next/previous map.
+const MAPS=[['home','01','My Home, My Story'],['school','02','School of Adventures'],['phibun','03','Phibun Hometown Quest'],['market','04','Market & Food Street'],['travel','05','Around the World'],['future','06','Future Makers City']];
+for(const [slug,id,title] of MAPS)test(`Map ${id} cover shows the world, its goal and 3 missions`,async({page})=>{
+  const errors=watch(page);await page.goto(`/${slug}/?quality=low`);
+  const card=page.locator('#intro .map-intro');
+  await expect(card.locator('.map-no')).toHaveText(`Map ${id} / 06`);
+  await expect(card.locator('#mapTitle')).toContainText(title);
+  await expect(card.locator('.map-hero img')).toHaveAttribute('src',`../images/worlds/${slug}.jpg`);
+  expect(await card.locator('.map-hero img').evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
+  await expect(card.locator('.map-goal')).not.toBeEmpty();
+  await expect(card.locator('.mission-option')).toHaveCount(3);
+  await expect(card.locator('.mission-option .mo-icon').first()).not.toBeEmpty();
+  await expect(card.locator('#missionCount')).toHaveText('0 of 3 completed');
+  await expect(card.locator('#startBtn')).toHaveText('Start mission 1 →');
+  const prev=card.locator('.map-nav a[aria-label^="Previous"]'),next=card.locator('.map-nav a[aria-label^="Next"]');
+  await expect(prev).toHaveCount(id==='01'?0:1);await expect(next).toHaveCount(id==='06'?0:1);
+  expect(errors).toEqual([]);});
+test('the arrow on the cover goes to the next map',async({page})=>{
+  await page.goto('/phibun/?quality=low');
+  await page.locator('.map-nav a[aria-label^="Next"]').click();
+  await expect(page).toHaveURL(/\/market\/$/);
+  await expect(page.locator('#mapTitle')).toContainText('Market & Food Street');});
+test('the start button stays in view on a phone',async({page})=>{
+  await page.setViewportSize({width:390,height:844});await page.goto('/future/?quality=low');
+  await expect(page.locator('#startBtn')).toBeInViewport();});

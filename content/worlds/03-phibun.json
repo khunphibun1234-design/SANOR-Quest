@@ -6,6 +6,10 @@
   "en": "Phibun Hometown Quest",
   "th": "ภารกิจบ้านเกิดพิบูล"
  },
+ "goal": {
+  "en": "Show a visitor around Kaeng Saphue and the Mun River.",
+  "th": "พาผู้มาเยือนเที่ยวแก่งสะพือและแม่น้ำมูล"
+ },
  "places": {
   "square": {
    "name": "Town square",
@@ -111,6 +115,7 @@
     "en": "Be a Young Local Guide",
     "th": "เป็นไกด์ท้องถิ่นตัวน้อย"
    },
+   "icon": "🔭",
    "summary": {
     "en": "Show Alex the town square, Kaeng Saphue and the Mun River, and describe each place.",
     "th": "พา Alex ชมลานกลางเมือง แก่งสะพือ และแม่น้ำมูล แล้วบรรยายแต่ละที่"
@@ -469,6 +474,7 @@
     "en": "Songkran in Phibun",
     "th": "สงกรานต์ที่พิบูล"
    },
+   "icon": "💦",
    "summary": {
     "en": "Tell Alex about Songkran: the temple, Grandma and the water fun last year.",
     "th": "เล่าเรื่องสงกรานต์ให้ Alex ฟัง ทั้งที่วัด บ้านคุณยาย และการเล่นน้ำเมื่อปีที่แล้ว"
@@ -826,6 +832,7 @@
     "en": "Change of Plans",
     "th": "เปลี่ยนแผนกะทันหัน"
    },
+   "icon": "🌧️",
    "summary": {
     "en": "The boat trip is closed and it starts to rain. Change your plans and tell Alex what you did.",
     "th": "เรือปิดให้บริการและฝนตก เปลี่ยนแผน แล้วเล่าให้ Alex ฟังว่าทำอะไรไปบ้าง"

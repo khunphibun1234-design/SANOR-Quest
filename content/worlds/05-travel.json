@@ -6,6 +6,10 @@
   "en": "Around the World",
   "th": "รอบโลก"
  },
+ "goal": {
+  "en": "Find your way and ask for help as you travel.",
+  "th": "หาทางและขอความช่วยเหลือระหว่างเดินทาง"
+ },
  "places": {
   "board": {
    "name": "Departures board",
@@ -111,6 +115,7 @@
     "en": "Travel Times and Directions",
     "th": "อ่านเวลาเดินทางและถามทาง"
    },
+   "icon": "🪧",
    "summary": {
     "en": "Read the departures board, ask the way to the station and buy train tickets.",
     "th": "อ่านป้ายเวลาออกเดินทาง ถามทางไปสถานีรถไฟ และซื้อตั๋วรถไฟ"
@@ -528,6 +533,7 @@
     "en": "Check In at the Hotel",
     "th": "เช็กอินที่โรงแรม"
    },
+   "icon": "🛎️",
    "summary": {
     "en": "Check in, understand the hotel times, fix a problem with the room and get advice.",
     "th": "เช็กอิน เข้าใจเวลาต่าง ๆ ของโรงแรม แก้ปัญหาห้องพัก และขอคำแนะนำ"
@@ -914,6 +920,7 @@
     "en": "Help with a Lost Bag",
     "th": "ขอความช่วยเหลือเมื่อกระเป๋าหาย"
    },
+   "icon": "🧳",
    "summary": {
     "en": "Alex's bag is not on the belt. Ask for help, describe the bag and get it back.",
     "th": "กระเป๋าของ Alex ไม่อยู่บนสายพาน ขอความช่วยเหลือ บรรยายลักษณะกระเป๋า และได้กระเป๋าคืน"
