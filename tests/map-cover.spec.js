@@ -34,3 +34,11 @@ test('the town page shows a painted card for each world and marks the chosen one
   await expect(cards.nth(1).locator('.card-picked')).toBeVisible();await expect(cards.nth(0).locator('.card-picked')).toBeHidden();
   await expect(page.locator('#detailArt img')).toHaveAttribute('src','images/worlds/hero/school.webp');
   expect(errors).toEqual([]);});
+test('painted mission pictures load on the town panel and the map covers',async({page})=>{
+  await page.goto('/');
+  for(const id of ['03','04','05','06']){await page.locator(`.map-card[data-map="${id}"]`).click();
+    const imgs=page.locator('#missionList .mr-icon img');await expect(imgs).toHaveCount(3);
+    for(let i=0;i<3;i++)await expect.poll(()=>imgs.nth(i).evaluate(e=>e.complete&&e.naturalWidth>0)).toBe(true);}
+  await page.goto('/travel/?quality=low');
+  const art=page.locator('#missionPicker .mo-icon img');await expect(art).toHaveCount(3);
+  await expect.poll(()=>art.first().evaluate(e=>e.complete&&e.naturalWidth>0)).toBe(true);});

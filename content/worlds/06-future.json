@@ -116,6 +116,7 @@
     "th": "ออกแบบหุ่นยนต์อัจฉริยะ"
    },
    "icon": "🤖",
+   "art": "images/missions/design.webp",
    "summary": {
     "en": "Build a garden robot with the engineer, put its steps in order and test it.",
     "th": "สร้างหุ่นยนต์ทำสวนกับวิศวกร เรียงขั้นตอนการทำงาน และทดสอบหุ่นยนต์"
@@ -526,6 +527,7 @@
     "th": "ไอเดียเพื่อเมืองสีเขียว"
    },
    "icon": "🌱",
+   "art": "images/missions/ideas.webp",
    "summary": {
     "en": "Share ideas with the mayor, agree and disagree politely and choose one plan together.",
     "th": "เสนอไอเดียกับนายกเทศมนตรี เห็นด้วยและไม่เห็นด้วยอย่างสุภาพ และเลือกแผนร่วมกัน"
@@ -912,6 +914,7 @@
     "th": "นำเสนอโครงการของคุณ"
    },
    "icon": "📊",
+   "art": "images/missions/present.webp",
    "summary": {
     "en": "Get ready backstage, present your city project on stage and answer a question from the mayor.",
     "th": "เตรียมตัวหลังเวที นำเสนอโครงการเมืองบนเวที และตอบคำถามของนายกเทศมนตรี"
