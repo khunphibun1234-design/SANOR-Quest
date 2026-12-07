@@ -6,7 +6,7 @@ for(const [slug,id,title] of MAPS)test(`Map ${id} cover shows the world, its goa
   const card=page.locator('#intro .map-intro');
   await expect(card.locator('.map-no')).toHaveText(`Map ${id} / 06`);
   await expect(card.locator('#mapTitle')).toContainText(title);
-  await expect(card.locator('.map-hero img')).toHaveAttribute('src',`../images/worlds/cards/${slug}.webp`);
+  await expect(card.locator('.map-hero img')).toHaveAttribute('src',`../images/worlds/hero/${slug}.webp`);
   expect(await card.locator('.map-hero img').evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
   await expect(card.locator('.map-goal')).not.toBeEmpty();
   await expect(card.locator('.mission-option')).toHaveCount(3);
@@ -32,5 +32,5 @@ test('the town page shows a painted card for each world and marks the chosen one
   await expect(cards.nth(0).locator('.card-picked')).toBeVisible();await expect(cards.nth(1).locator('.card-picked')).toBeHidden();
   await cards.nth(1).click();await expect(cards.nth(1)).toHaveAttribute('aria-pressed','true');
   await expect(cards.nth(1).locator('.card-picked')).toBeVisible();await expect(cards.nth(0).locator('.card-picked')).toBeHidden();
-  await expect(page.locator('#detailArt img')).toHaveAttribute('src','images/worlds/cards/school.webp');
+  await expect(page.locator('#detailArt img')).toHaveAttribute('src','images/worlds/hero/school.webp');
   expect(errors).toEqual([]);});
