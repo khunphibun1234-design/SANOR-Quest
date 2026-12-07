@@ -116,6 +116,7 @@
     "th": "รายการซื้อของและการถามราคา"
    },
    "icon": "🧺",
+   "art": "images/missions/shopping.webp",
    "summary": {
     "en": "Read the shopping list, find the right stalls and ask how much things cost.",
     "th": "อ่านรายการซื้อของ หาร้านที่ถูกต้อง และถามราคาสินค้า"
@@ -496,6 +497,7 @@
     "th": "สั่งอาหารให้เพื่อน"
    },
    "icon": "🍜",
+   "art": "images/missions/meal.webp",
    "summary": {
     "en": "Read the menu, choose food Alex can eat, order drinks and a dessert.",
     "th": "อ่านเมนู เลือกอาหารที่ Alex กินได้ สั่งเครื่องดื่มและของหวาน"
@@ -890,6 +892,7 @@
     "th": "วางแผนปาร์ตี้ด้วยงบประมาณ"
    },
    "icon": "🎈",
+   "art": "images/missions/party.webp",
    "summary": {
     "en": "Plan a surprise party with 300 baht: compare prices, choose a cake and a gift, and add it up.",
     "th": "วางแผนปาร์ตี้เซอร์ไพรส์ด้วยเงิน 300 บาท เทียบราคา เลือกเค้กและของขวัญ แล้วรวมเงิน"

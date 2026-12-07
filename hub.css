@@ -220,3 +220,6 @@ body{background:#fbf6ee}
 .scroll-card .detail-pager button:hover{background:#f6ecd0}
 .scroll-card .detail-footnote{margin:0;font-size:11px;line-height:1.4;color:#40604c}
 @media(max-width:800px){.scroll-card h3{font-size:30px}.scroll-card .detail-description{font-size:16px}}
+.scroll-card .mr-icon img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.scroll-card .detail-art.framed{margin:6px 0 0}
+.scroll-card .detail-art.framed img{-webkit-mask-image:none;mask-image:none;border-radius:12px;box-shadow:0 0 0 2px #fbf5e6,0 0 0 3.5px #d9bd7c,0 6px 16px #6b552426}
