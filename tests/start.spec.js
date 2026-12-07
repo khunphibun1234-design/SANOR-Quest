@@ -1,14 +1,12 @@
 // Splash → log in / register → town map (start/). Uses @playwright/test directly, so the splash is not skipped.
 const {test,expect}=require('@playwright/test');const {watch}=require('./helpers');
 const demoClass=page=>page.evaluate(async()=>{await SQBackend.teacher.signIn('kru@school');return (await SQBackend.teacher.createClass('M.2/5')).code;});
-test('a new session opens the splash first; "play without a class" leads to the pre-test, then the town map',async({browser})=>{
+test('a new session opens the splash first; "play without a class" goes straight to the town map (no pre-test)',async({browser})=>{
   const ctx=await browser.newContext();const page=await ctx.newPage();const errors=watch(page);
   await page.goto('/');await expect(page).toHaveURL(/\/start\/\?next=$/);
   await expect(page.locator('.splash-logo')).toBeVisible();await page.click('#startBtn');
   await expect(page.locator('#loginForm h1')).toHaveText('Student login');await expect(page).toHaveURL(/#login$/);
-  await page.click('#guestBtn');await expect(page).toHaveURL(/\/test\/\?kind=pre&first=1$/);await expect(page.locator('#firstNote')).toBeVisible();
-  await page.goto('/');await expect(page).toHaveURL(/\/test\/\?kind=pre&first=1$/);                // the worlds wait for the pre-test
-  await page.evaluate(()=>SanorProfile.recordTest('pre',{score:12,total:30}));
+  await page.click('#guestBtn');await expect(page.locator('#townMap')).toBeVisible();await expect(page).not.toHaveURL(/test/);   // the tests are for students in a class
   await page.goto('/');await expect(page.locator('#townMap')).toBeVisible();                        // same session: no splash again
   const p2=await ctx.newPage();await p2.goto('/?x=1#worlds');                                         // new tab = new session: splash, then straight on
   await expect(p2).toHaveURL(/\/\?x=1#worlds$/,{timeout:10_000});expect(errors).toEqual([]);await ctx.close();});
