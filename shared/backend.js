@@ -2,7 +2,7 @@
  *   SQBackend.mode            'supabase' (shared/config.js is filled in) or 'demo' (everything in this browser)
  *   SQBackend.student.join(code, number, nickname, pin) → {token, student:{number,nickname}, settings}
  *   SQBackend.student.settings(token) → settings          SQBackend.student.submit(token, events) → count
- *   SQBackend.teacher.signUp / signIn / signOut / session / classes / createClass / updateClass / report /
+ *   SQBackend.teacher.signUp / signIn / signOut / recover / setPassword / session / classes / createClass / updateClass / report /
  *                     studentDetail / resetPin / removeStudent
  *   SQBackend.teacher.amCoordinator / networkReport / recentErrors(days)   (project leads only: no names, counts only)
  *   SQBackend.reportErrors([{page,message,source,version,agent}])        (no sign-in; shared/errors.js)
@@ -18,7 +18,7 @@ const fail=code=>{throw new Error(code);};
 function supabase(){const url=cfg.supabaseUrl.replace(/\/$/,''),key=cfg.supabaseAnonKey,SKEY='sanor-teacher-session-v1';
  // new publishable keys (sb_publishable_…) go in apikey only; Authorization carries a teacher's login or a legacy anon JWT
  const auth=t=>Object.assign({apikey:key,'Content-Type':'application/json'},t||/^eyJ/.test(key)?{Authorization:'Bearer '+(t||key)}:{});
- async function call(path,body,token){let r;try{r=await fetch(url+path,{method:'POST',headers:auth(token),body:JSON.stringify(body)});}catch{fail('offline');}
+ async function call(path,body,token,method='POST'){let r;try{r=await fetch(url+path,{method,headers:auth(token),body:JSON.stringify(body)});}catch{fail('offline');}
   const text=await r.text(),data=text?JSON.parse(text):null;
   if(!r.ok){const msg=String(data?.message||data?.error_description||data?.msg||data?.error||r.status);fail(ERRORS.find(e=>msg.includes(e))||(/invalid login/i.test(msg)?'invalid_credentials':/already registered/i.test(msg)?'email_taken':/password/i.test(msg)?'weak_password':msg));}
   if(data&&data.error&&ERRORS.includes(data.error))fail(data.error);return data;}
@@ -34,6 +34,10 @@ function supabase(){const url=cfg.supabaseUrl.replace(/\/$/,''),key=cfg.supabase
    async signUp(email,password,name,school){const r=await call('/auth/v1/signup',{email,password});if(!r.access_token)return{confirm:true};keep(r);await t('ensure_teacher',{p_name:name,p_school:school});return{email};},
    async signIn(email,password){keep(await call('/auth/v1/token?grant_type=password',{email,password}));await t('ensure_teacher',{p_name:'',p_school:''});return{email};},
    signOut(){sess=null;try{LS.removeItem(SKEY);}catch{}},
+   // forgot password: Supabase e-mails a link back to `back` (the dashboard) with #access_token=…&type=recovery
+   async recover(email,back){await call('/auth/v1/recover'+(back?'?redirect_to='+encodeURIComponent(back):''),{email});return{sent:true};},
+   async setPassword(link,password){const r=await call('/auth/v1/user',{password},link.access_token,'PUT');
+    keep({access_token:link.access_token,refresh_token:link.refresh_token,expires_at:+link.expires_at||0,expires_in:+link.expires_in||3600,user:r});await t('ensure_teacher',{p_name:'',p_school:''});return{email:r?.email};},
    classes:()=>t('my_classes'),createClass:name=>t('create_class',{p_name:name}),
    updateClass:(id,o)=>t('update_class',{p_class:id,p_name:o.name??null,p_worlds:o.worlds??null,p_thai:o.thai??null,p_tests:o.tests??null}),
    report:id=>t('class_report',{p_class:id}),studentDetail:id=>t('student_detail',{p_student:id}),
@@ -105,6 +109,8 @@ function demo(){const KEY='sanor-demo-db-v1';
      notes:d.notes.filter(n=>n.class_id===id).sort((a,b)=>b.at.localeCompare(a.at)).map(n=>({week:n.week,note:n.note,at:n.at}))};}),
    addNote:T((d,id,week,note)=>{own(d,id);d.notes.push({class_id:id,week:+week,note:String(note).trim().slice(0,2000),at:new Date().toISOString()});}),
    pilotEvents:T((d,id)=>{own(d,id);return d.events.filter(e=>e.class_id===id).slice(-20000).reverse().map(e=>({number:(d.students.find(s=>s.id===e.student_id)||{}).number,kind:e.kind,world:e.world,activity:e.activity,item:e.item,label:e.label,correct:e.correct,firstTry:e.first_try,hint:e.hint,result:e.result,seconds:e.seconds??null,action:e.action??null,at:e.at}));}),
+   // demo mode has no e-mail: say it worked so the screens can be tried out
+   recover:()=>Promise.resolve({sent:true,demo:true}),setPassword:()=>Promise.resolve({demo:true}),
    // in demo mode the signed-in teacher is also the coordinator, so the research page can be tried out
    amCoordinator:T(()=>true),
    networkReport:T(d=>{const school=String(read('sanor-demo-teacher-v1',{})?.school||'').trim()||'?',week=Date.now()-7*864e5,r1=x=>Math.round(x*10)/10,r2=x=>Math.round(x*100)/100;

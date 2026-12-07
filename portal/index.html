@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f5ed">
+<title>เข้าใช้งานตามบทบาท · SANOR QUEST</title>
+<meta name="description" content="เลือกบทบาทของคุณ: นักเรียน ครู แอดมิน ผู้ปกครอง หรือคณะกรรมการตรวจผลงาน แล้วไปยังหน้าที่ใช้งานได้ทันที">
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../images/brand/favicon.png" type="image/png"><link rel="apple-touch-icon" href="../images/brand/apple-touch-icon.png"><script src="../shared/pwa.js" defer></script>
+<link rel="stylesheet" href="../shared/tokens.css"><link rel="stylesheet" href="portal.css"></head>
+<body class="sq-page">
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<header class="top"><a class="brand" href="../"><img src="../images/logo-192.png" width="40" height="40" alt=""><span>SANOR <b>QUEST</b></span></a>
+ <nav aria-label="ลิงก์อื่น"><a href="../schools/">สำหรับโรงเรียน</a><a href="../schools/#guides">คู่มือ</a></nav></header>
+<main id="main">
+<h1>คุณคือใคร?</h1>
+<p class="lead">SANOR QUEST มีผู้ใช้ 5 บทบาท แต่ละบทบาทเข้าใช้คนละหน้าและเห็นข้อมูลไม่เท่ากัน เลือกบทบาทของคุณเพื่อไปยังหน้าที่ใช้งาน</p>
+<ul class="roles">
+ <li class="role" id="student"><div class="role-head"><b aria-hidden="true">🎒</b><div><h2>นักเรียน</h2><small>Student</small></div></div>
+  <dl><dt>เข้าใช้ด้วย</dt><dd>รหัสห้อง 6 ตัวจากครู + เลขที่ + PIN 4 หลัก (ไม่ต้องใช้อีเมล)</dd>
+   <dt>ทำอะไรได้</dt><dd>เล่น 6 โลก 18 ภารกิจ · แบบทดสอบก่อน/หลังเรียน · ทบทวนประจำวัน · พาสปอร์ต · ลบข้อมูลของตัวเอง</dd>
+   <dt>เห็นข้อมูล</dt><dd>เฉพาะความก้าวหน้าของตัวเอง</dd></dl>
+  <div class="actions"><a class="primary" href="../start/">เข้าเล่นเกม →</a><a href="../guides/student.html">คู่มือนักเรียน</a></div></li>
+ <li class="role" id="teacher"><div class="role-head"><b aria-hidden="true">👩‍🏫</b><div><h2>ครู</h2><small>Teacher</small></div></div>
+  <dl><dt>เข้าใช้ด้วย</dt><dd>อีเมลและรหัสผ่านของครู (สมัครเองที่แดชบอร์ดครู · ลืมรหัสผ่านกด “ลืมรหัสผ่าน?”)</dd>
+   <dt>ทำอะไรได้</dt><dd>สร้างห้อง · ตั้งค่าโลกและตัวช่วยภาษาไทย · เปิดแบบทดสอบ · ดูผลรายคน · ตั้ง PIN ใหม่ · ส่งออก CSV · ลบห้อง</dd>
+   <dt>เห็นข้อมูล</dt><dd>เฉพาะห้องเรียนที่ตัวเองสร้าง</dd></dl>
+  <div class="actions"><a class="primary" href="../teacher/">แดชบอร์ดครู →</a><a href="../guides/teacher.html">คู่มือครู</a></div></li>
+ <li class="role" id="admin"><div class="role-head"><b aria-hidden="true">🛡️</b><div><h2>แอดมิน (ผู้ประสานงานโครงการ)</h2><small>Admin · Coordinator</small></div></div>
+  <dl><dt>เข้าใช้ด้วย</dt><dd>บัญชีครูที่เจ้าของโครงการตั้งให้เป็นแอดมิน เข้าสู่ระบบที่แดชบอร์ดครูก่อน แล้วกด “📊 ผลรวมทุกโรงเรียน”</dd>
+   <dt>ทำอะไรได้</dt><dd>ทุกอย่างที่ครูทำได้ + ดูผลรวมทุกโรงเรียน · เกณฑ์ความพร้อมเปิดใช้งาน · ข้อผิดพลาดของระบบ · ส่งออกผลสำหรับหน้าเว็บโรงเรียน</dd>
+   <dt>เห็นข้อมูล</dt><dd>สรุปรวมแบบไม่ระบุตัวตน (ไม่มีชื่อเล่น ไม่มีเลขที่) ของทุกโรงเรียน</dd></dl>
+  <div class="actions"><a class="primary" href="../research/">ผลรวมทุกโรงเรียน →</a><a href="../teacher/">เข้าสู่ระบบ</a></div></li>
+ <li class="role" id="parent"><div class="role-head"><b aria-hidden="true">👨‍👩‍👧</b><div><h2>ผู้ปกครอง</h2><small>Parent</small></div></div>
+  <dl><dt>เข้าใช้ด้วย</dt><dd>ไม่ต้องสมัคร เปิดบนมือถือของลูก (เครื่องที่ลูกใช้เล่น)</dd>
+   <dt>ทำอะไรได้</dt><dd>ดูและพิมพ์รายงานความก้าวหน้าของลูก · อ่านนโยบายความเป็นส่วนตัว · ลงนามแบบขอความยินยอม · วิธีช่วยลูกที่บ้าน</dd>
+   <dt>เห็นข้อมูล</dt><dd>เฉพาะข้อมูลของลูกที่อยู่ในเครื่องนั้น (ไม่ส่งข้อมูลออกจากเครื่อง)</dd></dl>
+  <div class="actions"><a class="primary" href="../parents/">หน้าสำหรับผู้ปกครอง →</a><a href="../guides/public.html">คู่มือ</a></div></li>
+ <li class="role" id="committee"><div class="role-head"><b aria-hidden="true">📋</b><div><h2>คณะกรรมการตรวจผลงาน</h2><small>Evaluation committee</small></div></div>
+  <dl><dt>เข้าใช้ด้วย</dt><dd>ไม่ต้องมีบัญชี ใช้โหมดทดลองซึ่งไม่แตะข้อมูลนักเรียนจริง</dd>
+   <dt>ทำอะไรได้</dt><dd>ลองเล่นแบบนักเรียน · ลองแดชบอร์ดครูด้วยห้องตัวอย่าง · อ่านสรุปผลงานและหลักฐาน · พิมพ์แบบบันทึกการตรวจ</dd>
+   <dt>เห็นข้อมูล</dt><dd>ข้อมูลสมมติในโหมดทดลอง และผลการทดลองที่เผยแพร่แบบไม่ระบุตัวตน</dd></dl>
+  <div class="actions"><a class="primary" href="../guides/committee.html">คู่มือกรรมการ →</a><a href="../schools/#results">ผลการทดลอง</a></div></li>
+</ul>
+
+<h2 class="section">ใครเห็นและทำอะไรได้บ้าง</h2>
+<p class="note">✓ = ทำได้ · – = ทำไม่ได้ · ระบบตรวจสิทธิ์ที่ฐานข้อมูล (Row Level Security) ไม่ใช่แค่ซ่อนปุ่ม</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">สิ่งที่ทำ</th><th scope="col">นักเรียน</th><th scope="col">ครู</th><th scope="col">แอดมิน</th><th scope="col">ผู้ปกครอง</th><th scope="col">กรรมการ</th></tr></thead>
+<tbody>
+<tr><th scope="row">เล่นเกม ทำภารกิจ แบบทดสอบ</th><td class="yes">✓</td><td class="yes">✓ ลองเล่น</td><td class="yes">✓ ลองเล่น</td><td class="yes">✓ ลองเล่น</td><td class="yes">✓ ลองเล่น</td></tr>
+<tr><th scope="row">ดูความก้าวหน้าของตัวเอง / ของลูก</th><td class="yes">✓</td><td class="no">–</td><td class="no">–</td><td class="yes">✓ ในเครื่องของลูก</td><td class="no">–</td></tr>
+<tr><th scope="row">สร้างห้อง ตั้งค่า เปิดแบบทดสอบ</th><td class="no">–</td><td class="yes">✓ ห้องของตัวเอง</td><td class="yes">✓ ห้องของตัวเอง</td><td class="no">–</td><td class="yes">✓ โหมดทดลอง</td></tr>
+<tr><th scope="row">ดูผลรายคน (เลขที่ + ชื่อเล่น) ตั้ง PIN ใหม่</th><td class="no">–</td><td class="yes">✓ ห้องของตัวเอง</td><td class="yes">✓ ห้องของตัวเอง</td><td class="no">–</td><td class="yes">✓ ข้อมูลสมมติ</td></tr>
+<tr><th scope="row">ผลรวมทุกโรงเรียน (ไม่ระบุตัวตน)</th><td class="no">–</td><td class="no">–</td><td class="yes">✓</td><td class="no">–</td><td class="yes">✓ เฉพาะที่เผยแพร่</td></tr>
+<tr><th scope="row">ข้อผิดพลาดของระบบ · ส่งออกผลสำหรับเว็บ</th><td class="no">–</td><td class="no">–</td><td class="yes">✓</td><td class="no">–</td><td class="no">–</td></tr>
+<tr><th scope="row">ลบข้อมูล</th><td class="yes">✓ ของตัวเอง</td><td class="yes">✓ นักเรียน/ห้องของตัวเอง</td><td class="yes">✓ ห้องของตัวเอง</td><td class="yes">✓ ผ่านลูก</td><td class="no">–</td></tr>
+</tbody></table></div>
+</main>
+<footer class="foot"><span>SANOR QUEST · English Adventures</span><a href="../privacy/">ความเป็นส่วนตัว</a><a href="../consent/">แบบขอความยินยอม</a></footer>
+</body></html>
