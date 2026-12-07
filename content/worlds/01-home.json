@@ -6,6 +6,10 @@
   "en": "My Home, My Story",
   "th": "บ้านของฉัน เรื่องของฉัน"
  },
+ "goal": {
+  "en": "Welcome Alex to your home and garden.",
+  "th": "ต้อนรับ Alex สู่บ้านและสวนของคุณ"
+ },
  "missions": [
   {
    "id": "welcome",
@@ -14,6 +18,7 @@
     "en": "Welcome to My Home!",
     "th": "ยินดีต้อนรับสู่บ้านของฉัน"
    },
+   "icon": "🏡",
    "stages": [
     {
      "id": "welcome",
@@ -621,6 +626,7 @@
     "en": "Lunch with Alex",
     "th": "มื้อกลางวันกับ Alex"
    },
+   "icon": "🍲",
    "items": [
     {
      "word": "garden",
@@ -904,6 +910,7 @@
     "en": "An Afternoon in the Garden",
     "th": "บ่ายวันสบายในสวน"
    },
+   "icon": "🍅",
    "summary": {
     "en": "Make plans, help in the garden, play a game and say goodbye.",
     "th": "วางแผนทำกิจกรรม ช่วยงานในสวน เล่นเกม แล้วกล่าวลา"

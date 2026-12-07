@@ -6,6 +6,10 @@
   "en": "School of Adventures",
   "th": "โรงเรียนแห่งการผจญภัย"
  },
+ "goal": {
+  "en": "Help a new friend explore your school.",
+  "th": "พาเพื่อนใหม่สำรวจโรงเรียนของคุณ"
+ },
  "missions": [
   {
    "id": "timetable",
@@ -14,6 +18,7 @@
     "en": "Read the Timetable",
     "th": "อ่านตารางเรียน"
    },
+   "icon": "📅",
    "summary": {
     "en": "Meet Alex at the gate, read the timetable together and find your classroom.",
     "th": "พบ Alex ที่ประตู อ่านตารางเรียนด้วยกัน แล้วหาห้องเรียน"
@@ -462,6 +467,7 @@
     "en": "Show Your Friend Around",
     "th": "พาเพื่อนเดินชมโรงเรียน"
    },
+   "icon": "🗺️",
    "summary": {
     "en": "Visit the library, the canteen and the gym with Alex.",
     "th": "พา Alex ไปห้องสมุด โรงอาหาร และโรงยิม"
@@ -863,6 +869,7 @@
     "en": "Join the Music Club",
     "th": "เข้าชมรมดนตรี"
    },
+   "icon": "🎸",
    "summary": {
     "en": "Find out what Alex likes, help him join the music club and cheer at the concert.",
     "th": "หาว่า Alex ชอบอะไร ช่วยเขาเข้าชมรมดนตรี แล้วไปเชียร์ที่คอนเสิร์ต"
@@ -1234,6 +1241,7 @@
     "en": "School Buddy (quick practice)",
     "th": "เพื่อนคู่หูที่โรงเรียน (ฝึกแบบเร็ว)"
    },
+   "icon": "💬",
    "questions": [
     {
      "id": "gate",

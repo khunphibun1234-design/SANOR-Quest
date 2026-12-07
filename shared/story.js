@@ -129,11 +129,13 @@ function vocabulary(review=false){show('bookOverlay');$('enterStory').hidden=tru
  $('bookTitle').textContent=C.vocabulary&&!review?'Words for my visit':'Sentences in this mission';$('vocabList').innerHTML=list.join('');
  $('vocabList').querySelectorAll('button').forEach(b=>b.onclick=()=>speak(b.dataset.say));}
 // ---------- mission picker ----------
-function picker(){const total=ORDER.filter(id=>!missionById(id).fallback);
+function picker(){const total=ORDER.filter(id=>!missionById(id).fallback),pos=total.indexOf(current)+1,doneN=total.filter(isDone).length;
  $('missionPicker').innerHTML=total.map((id,i)=>{const m=missionById(id),done=isDone(id),open=unlocked(id),story=m.type==='story';
-  return `<button type="button" class="mission-option${id===current?' selected':''}${done?' done':''}" data-mission="${id}" ${open?'':'disabled'} aria-pressed="${id===current}"><span class="mo-num">${done?'✓':String(i+1).padStart(2,'0')}</span><span class="mo-text"><b>${esc(m.title.en)}</b>${th(m.title.th,'small')}<small>${esc(m.summary.en)}</small></span><span class="mo-state">${done?'Done':open?(story?'Play':'Open ↗'):'🔒'}</span></button>`;}).join('');
+  const state=done?'<span class="mo-check done" aria-hidden="true">✓</span><span class="sr">Done</span>':!open?'<span class="mo-check" aria-hidden="true">🔒</span><span class="sr">Locked</span>':story?'<span class="mo-check" aria-hidden="true"></span><span class="sr">Not done yet</span>':'<span class="mo-check" aria-hidden="true">↗</span><span class="sr">Opens a new page</span>';
+  return `<button type="button" class="mission-option${id===current?' selected':''}${done?' done':''}" data-mission="${id}" ${open?'':'disabled'} aria-pressed="${id===current}"><span class="mo-icon" aria-hidden="true">${m.icon||String(i+1).padStart(2,'0')}<small>${i+1}</small></span><span class="mo-text"><b>${esc(m.title.en)}</b>${th(m.title.th,'small')}<small>${esc(m.summary.en)}</small></span><span class="mo-state">${state}</span></button>`;}).join('');
  $('missionPicker').querySelectorAll('[data-mission]').forEach(b=>b.onclick=()=>{const id=b.dataset.mission,m=missionById(id);if(m.type!=='story'){location.href=m.play+'?story=1';return;}switchMission(id,false);});
- const s=lesson.state;$('startBtn').textContent=root.SanorClass&&root.SanorClass.pretestDue()?'📝 Take the pre-test first · ทำแบบทดสอบก่อนเรียนก่อน':(s.done?'Play this mission again':s.completed.length?'Continue this mission':'Start this mission')+' →';$('introReport').hidden=!s.done;}
+ if($('missionCount')){$('missionCount').textContent=doneN+' of '+total.length+' completed';$('missionBar').style.width=(100*doneN/total.length)+'%';}
+ const s=lesson.state;$('startBtn').textContent=root.SanorClass&&root.SanorClass.pretestDue()?'📝 Take the pre-test first · ทำแบบทดสอบก่อนเรียนก่อน':(s.done?'Play mission '+pos+' again':(s.completed.length?'Continue mission ':'Start mission ')+pos)+' →';$('introReport').hidden=!s.done;}
 function switchMission(id,startNow){current=id;C=contents[id];lesson=lessons[id];placeCast();followTrail=[];history.replaceState(null,'','?mission='+id);picker();hud();
  if(startNow){started=false;show('intro');}}
 function placeCast(){const p=cfg.start(current);[player.x,player.z,player.angle]=p.player;[alex.x,alex.z,alex.angle]=p.alex;}

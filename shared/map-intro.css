@@ -1,0 +1,72 @@
+/* SANOR QUEST · map cover (the first card of every 3D world): an old-map parchment card with the world's
+ * picture, its goal, the three missions and how far the player has got. Markup: #intro in each world's index.html,
+ * filled by picker() in shared/story.js. Loaded last so it builds on home.css and school3d.css. */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap');
+
+.map-intro{
+  --parch:#fbf5e6;--parch-2:#f5ecd6;--gold-line:#d9bd7c;--gold-deep:#a9843f;--forest:#1f4d33;
+  width:460px;padding:18px 22px 16px;text-align:center;border-radius:20px;
+  background:radial-gradient(ellipse at 50% 0,#fffaf0 0,var(--parch) 55%,var(--parch-2) 100%);
+  border:1px solid var(--gold-line);
+  box-shadow:inset 0 0 0 5px var(--parch),inset 0 0 0 6px #e6d3a3,0 24px 60px #1d3a2c33;
+  color:var(--forest);
+}
+.map-top{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--gold-line);font:600 13px/1 Fraunces,Georgia,serif;letter-spacing:.06em}
+.map-compass{font-size:20px;line-height:1}
+.map-brand{padding-left:10px;border-left:1px solid var(--gold-line)}
+.map-no{margin-left:auto;letter-spacing:.02em}
+.map-title{font:700 32px/1.08 Fraunces,Georgia,serif;letter-spacing:-.5px;margin:14px 0 10px;color:var(--forest)}
+.map-title .th{display:block;font:500 13px/1.6 var(--thai);letter-spacing:0;color:#5b6f5f;margin-top:4px}
+.map-hero{margin:0 -10px}
+.map-hero img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%)}
+.map-intro .map-goal{font-size:16px;font-weight:600;line-height:1.35;color:var(--forest);margin:12px 0 4px}
+.map-goal .th{display:block;font-size:12px;font-weight:400;color:#5b6f5f;margin-top:3px}
+.missions-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:14px 2px 6px}
+.missions-head h3{margin:0;font:700 22px/1 Fraunces,Georgia,serif;color:var(--forest)}
+.missions-head span{font-size:12px;font-weight:600;color:#40604c}
+.map-progress{height:6px;background:#eadfc4;margin:0 2px 10px}
+.map-progress i{background:linear-gradient(90deg,#3d7a54,#5f9b6c)}
+.map-intro .mission-picker{gap:8px;margin:0 0 12px}
+.map-intro .mission-option{gap:12px;padding:8px 12px 8px 8px;border:1px solid #e1cf9f;border-radius:14px;background:#fffaf0cc;min-height:64px}
+.map-intro .mission-option:hover:not(:disabled){background:#fffdf6;border-color:var(--gold-deep)}
+.map-intro .mission-option.selected{border-color:var(--forest);box-shadow:inset 0 0 0 1px var(--forest);background:#f3f6ea}
+.mo-icon{position:relative;flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:12px;background:linear-gradient(160deg,#f0f4e2,#e2ecd2);font-size:28px;line-height:1}
+.mo-icon small{position:absolute;right:-5px;bottom:-5px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--forest);color:#fff8e6;font:700 10px/1 var(--display);border:2px solid var(--parch)}
+.map-intro .mo-text b{font-size:14.5px;color:var(--forest)}
+.map-intro .mo-text small{font-size:11px}
+.mo-state{display:grid;place-items:center}
+.mo-check{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--forest);color:var(--forest);font-size:13px;line-height:1}
+.mo-check.done{background:var(--forest);color:#fff8e6}
+.mission-option:disabled .mo-check{border-color:#b9b29b}
+.map-intro .name-label{margin:4px 2px 6px}
+.map-intro #playerName{padding:10px 14px;background:#fffdf6}
+.map-intro .primary{min-height:52px;border-radius:999px;font-size:16px;background:linear-gradient(180deg,#2f6b45,#1f5034);box-shadow:0 0 0 2px #d9bd7c,0 4px 0 2px #b69a5a;margin-top:14px}
+.map-intro .primary:hover{background:linear-gradient(180deg,#377a50,#245a3b)}
+.map-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding-top:10px;border-top:1px solid var(--gold-line)}
+.map-nav span{font-size:12px;color:#40604c}
+.map-arrow{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold-line);background:#fffaf0;color:var(--forest);font-size:20px;text-decoration:none}
+a.map-arrow:hover{background:#f6ecd0}
+span.map-arrow{visibility:hidden}
+.map-intro .fine{margin-top:8px}
+.map-intro .old-world{margin-top:6px;color:#5f7262}
+.map-intro .mission-option:not(.selected) .mo-text small:not(.th){display:none}
+.map-intro #startBtn{position:sticky;bottom:4px;z-index:1}
+@media(min-width:980px) and (min-height:600px){
+  .map-intro{width:min(960px,94vw);display:grid;grid-template-columns:1.05fr 1fr;column-gap:28px;align-items:start;padding:20px 28px 16px}
+  .map-top,.map-nav,.map-intro>.fine,.map-intro>.old-world{grid-column:1/-1}
+  .map-side{grid-column:1;position:sticky;top:0}
+  .map-main{grid-column:2}
+  .map-title{font-size:36px;margin-top:18px}
+  .map-intro .map-goal{font-size:17px}
+  .missions-head{margin-top:20px}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:700px){
+  .map-intro{padding:14px 14px 12px;max-width:430px}
+  .map-title{font-size:27px;margin:10px 0 8px}
+  .map-intro .map-goal{font-size:14.5px}
+  .missions-head h3{font-size:19px}
+  .mo-icon{width:44px;height:44px;font-size:24px}
+  .map-nav span{font-size:11px}
+}
+@media(max-height:650px) and (min-width:701px){.map-hero img{max-height:42dvh;object-fit:contain}.map-title{font-size:26px;margin:8px 0 6px}}

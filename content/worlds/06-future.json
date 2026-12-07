@@ -6,6 +6,10 @@
   "en": "Future Makers City",
   "th": "เมืองนักสร้างอนาคต"
  },
+ "goal": {
+  "en": "Design a robot and share ideas for a greener city.",
+  "th": "ออกแบบหุ่นยนต์และแบ่งปันไอเดียเพื่อเมืองสีเขียว"
+ },
  "places": {
   "lab": {
    "name": "Robot lab",
@@ -111,6 +115,7 @@
     "en": "Design a Smart Robot",
     "th": "ออกแบบหุ่นยนต์อัจฉริยะ"
    },
+   "icon": "🤖",
    "summary": {
     "en": "Build a garden robot with the engineer, put its steps in order and test it.",
     "th": "สร้างหุ่นยนต์ทำสวนกับวิศวกร เรียงขั้นตอนการทำงาน และทดสอบหุ่นยนต์"
@@ -520,6 +525,7 @@
     "en": "Ideas for a Greener City",
     "th": "ไอเดียเพื่อเมืองสีเขียว"
    },
+   "icon": "🌱",
    "summary": {
     "en": "Share ideas with the mayor, agree and disagree politely and choose one plan together.",
     "th": "เสนอไอเดียกับนายกเทศมนตรี เห็นด้วยและไม่เห็นด้วยอย่างสุภาพ และเลือกแผนร่วมกัน"
@@ -905,6 +911,7 @@
     "en": "Present Your Project",
     "th": "นำเสนอโครงการของคุณ"
    },
+   "icon": "📊",
    "summary": {
     "en": "Get ready backstage, present your city project on stage and answer a question from the mayor.",
     "th": "เตรียมตัวหลังเวที นำเสนอโครงการเมืองบนเวที และตอบคำถามของนายกเทศมนตรี"
