@@ -13,7 +13,7 @@
 'use strict';
 const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const ROOT=path.join(__dirname,'..');
-const PAGES=[['','SANOR'],['home/','SANOR'],['school/','SANOR'],['phibun/','SANOR'],['market/','SANOR'],['travel/','SANOR'],['future/','SANOR'],
+const PAGES=[['','SANOR'],['home/','SANOR'],['school/','SANOR'],['phibun/','SANOR'],['market/','SANOR'],['travel/','SANOR'],['future/','SANOR'],['sports/','SANOR'],
  ['review/','SANOR'],['teacher/','SANOR'],['schools/','SANOR'],['content/content.js','SQContent'],['shared/sq-three.js','SQ3'],['sw.js','sq-shell-']];
 const LABEL='health-alert';
 

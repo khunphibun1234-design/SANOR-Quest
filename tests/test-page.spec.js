@@ -35,7 +35,8 @@ test('the post-test opens only after the pre-test and all six worlds (or when th
   await page.goto('/test/?kind=post');await joinDemoClass(page);await page.reload();await expect(page.locator('#closed')).toContainText('Do the pre-test first');
   await page.evaluate(()=>SanorProfile.recordTest('pre',{score:12,total:30}));await page.reload();
   await expect(page.locator('#closed')).toContainText('finish every mission in all six worlds');
-  await page.evaluate(()=>{for(const [id,w] of Object.entries(SQContent.worlds))for(const m of w.missionOrder)SanorProfile.record(id,m,{xp:300,done:true});});
+  // Map 07 is extra practice: the six study worlds (01–06) are enough to open the post-test
+  await page.evaluate(()=>{for(const [id,w] of Object.entries(SQContent.worlds))if(id<='06')for(const m of w.missionOrder)SanorProfile.record(id,m,{xp:300,done:true});});
   await page.reload();await expect(page.locator('#intro')).toBeVisible();await expect(page.locator('#closed')).toBeHidden();
   await page.click('#begin');const post=await page.locator('fieldset.item legend').allTextContents();      // form B: different questions
   const pre=await page.evaluate(()=>SQContent.tests.forms.pre.parts.flatMap(p=>p.items).map(i=>i.prompt.en));

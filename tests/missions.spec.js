@@ -24,9 +24,9 @@ for(const [id,card,next] of [
     const r=await page.evaluate(i=>[SanorProfile.activity('02',i),SanorProfile.stamps('02').some(s=>s.id==='school-'+i+'-done')],id);
     expect(r[0]).toMatchObject({done:true});expect(r[1]).toBe(true);
     expect(errors).toEqual([]);});}
-// Maps 03–06: the first story mission of each world, played in 3D from start to report
+// Maps 03–07: the first story mission of each world, played in 3D from start to report
 const {load}=require('./unit/load');const {SQContent}=load(['content/content.js']);
-for(const [wid,mid] of [['03','guide'],['04','shopping'],['05','directions'],['06','design']]){
+for(const [wid,mid] of [['03','guide'],['04','shopping'],['05','directions'],['06','design'],['07','team']]){
   const w=SQContent.worlds[wid],m=w.missions.find(x=>x.id===mid),card=Object.fromEntries(m.card.fields.map(f=>[f.id,f.example.en]));
   test(`Map ${wid} 3D mission: ${mid}`,async({page})=>{test.setTimeout(MISSION_TIMEOUT);const errors=watch(page);
     await page.goto(`/${w.slug}/?quality=low&speed=4`);await page.evaluate(()=>localStorage.clear());

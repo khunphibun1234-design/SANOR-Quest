@@ -7,7 +7,9 @@ test('content/content.js is up to date with the JSON',()=>{const {execFileSync}=
 test('validation catches broken content',()=>{const d=lib.load();const q=d.worlds['02'].missions.find(m=>m.id==='buddy').questions[0];q.answer=7;delete q.line.th;
   const errs=lib.validate(d);expect(errs.some(e=>/answer must point/.test(e))).toBe(true);expect(errs.some(e=>/line.th/.test(e))).toBe(true);});
 test('pre-test and post-test are two parallel forms: 30 different questions each, 5 from every map, paired one to one',()=>{const {tests,worlds}=lib.load();
-  const maps=Object.fromEntries(Object.keys(worlds).sort().map(id=>[id,5]));const items=k=>tests.forms[k].parts.flatMap(p=>p.items);
+  const maps=Object.fromEntries(Object.keys(worlds).sort().filter(id=>id<='06').map(id=>[id,5]));
+  // the six study worlds (Map 07 is extra practice)
+  const items=k=>tests.forms[k].parts.flatMap(p=>p.items);
   for(const k of ['pre','post']){const per={};for(const it of items(k))per[it.map]=(per[it.map]||0)+1;expect(items(k).length).toBe(30);expect(per).toEqual(maps);}
   const pre=items('pre'),post=items('post'),prompts=new Set(pre.map(i=>i.prompt.en));
   expect(post.filter(i=>prompts.has(i.prompt.en))).toEqual([]);                                          // no repeated question

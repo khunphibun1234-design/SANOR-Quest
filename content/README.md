@@ -11,6 +11,7 @@
 | `worlds/04-market.json` | Map 04: `shopping` (How much…? ตัวเลข) → `meal` (Can I have…?) → `party` (งบประมาณ 300 บาท) |
 | `worlds/05-travel.json` | Map 05: `directions` (เวลา ถามทาง) → `hotel` (เช็กอิน) → `lostbag` (ขอความช่วยเหลือ) |
 | `worlds/06-future.json` | Map 06: `design` (First, then, finally) → `ideas` (เสนอความคิด) → `present` (นำเสนองาน) |
+| `worlds/07-sports.json` | Map 07: `team` (I like / I can / Let's) → `nurse` (What's the matter? · should / shouldn't) → `week` (every day · twice a week · the weather) |
 | `content.js` | **สร้างอัตโนมัติ** อย่าแก้เอง |
 
 ## แก้เนื้อหาอย่างไร
