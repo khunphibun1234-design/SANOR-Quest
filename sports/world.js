@@ -1,5 +1,5 @@
 'use strict';
-/* Map 07 · Healthy Sports Day: a running track around a football pitch, a sports hall, the nurse's room,
+/* Map 03 · Healthy Sports Day: a running track around a football pitch, a sports hall, the nurse's room,
  * a healthy canteen, a fitness park and a weather board at the gate. Places: content/worlds/07-sports.json */
 window.buildSportsWorld=function(e){
 const K=SQProps(e),{B,C,S,M,D,model,tri}=K;

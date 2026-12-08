@@ -1,20 +1,20 @@
 # SANOR QUEST
 เกมผจญภัยฝึกภาษาอังกฤษ · English Changes the World
 
-เว็บแบบ static (เปิดผ่าน GitHub Pages ได้ทันที) มี 2 โลกที่เล่นได้แล้ว:
+เว็บแบบ static (เปิดผ่าน GitHub Pages ได้ทันที) มี 8 โลกที่เล่นได้แล้ว:
 
 | โลก | ไฟล์ |
 |---|---|
 | Map 01 · My Home, My Story (3D) · 3 ภารกิจ | `home/` (ภารกิจ 2 Lunch with Alex: `home/table-three.html`; 2D สำรอง: `home/table.html`) |
 | Map 02 · School of Adventures (3D) · 3 ภารกิจ | `school/` (2D สำรอง: `school/quiz.html`) |
-| Map 03 · Phibun Hometown (3D) · 3 ภารกิจ | `phibun/` |
-| Map 04 · Market & Food Street (3D) · 3 ภารกิจ | `market/` |
-| Map 05 · Around the World (3D) · 3 ภารกิจ | `travel/` |
-| Map 06 · Future Makers City (3D) · 3 ภารกิจ | `future/` |
-| Map 07 · Healthy Sports Day (3D) · 3 ภารกิจ (ฝึกเพิ่ม ไม่นับในแบบทดสอบก่อน/หลังเรียน) | `sports/` |
-| Map 08 · Dream Jobs Day (3D) · 3 ภารกิจ (ฝึกเพิ่ม ไม่นับในแบบทดสอบก่อน/หลังเรียน) | `jobs/` |
+| Map 03 · Healthy Sports Day (3D) · 3 ภารกิจ (ฝึกเพิ่ม ไม่นับในแบบทดสอบก่อน/หลังเรียน) | `sports/` |
+| Map 04 · Phibun Hometown (3D) · 3 ภารกิจ | `phibun/` |
+| Map 05 · Market & Food Street (3D) · 3 ภารกิจ | `market/` |
+| Map 06 · Dream Jobs Day (3D) · 3 ภารกิจ (ฝึกเพิ่ม ไม่นับในแบบทดสอบก่อน/หลังเรียน) | `jobs/` |
+| Map 07 · Around the World (3D) · 3 ภารกิจ | `travel/` |
+| Map 08 · Future Makers City (3D) · 3 ภารกิจ | `future/` |
 
-ลำดับการเล่นบนหน้าแรกและลูกศรบนปก: 01 → 02 → 07 → 03 → 04 → 08 → 05 → 06 (จาก A1 ไป A2) เลขแผนที่ไม่เปลี่ยน ความคืบหน้า การตั้งค่าห้องเรียน และแบบทดสอบงานวิจัยจึงเหมือนเดิม
+เลขแผนที่ที่ผู้เล่นเห็น (Map 01–08 ตามลำดับความยาก A1 → A2) มาจากช่อง `"no"` ในไฟล์โลก ส่วนรหัสภายใน (`"id"` 01–08 และชื่อไฟล์ `content/worlds/NN-*.json`) ไม่เปลี่ยน ความคืบหน้า การตั้งค่าห้องเรียน และแบบทดสอบงานวิจัยจึงเหมือนเดิม
 | หน้าเว็บสำหรับครูและผู้บริหารโรงเรียน | `schools/` (ผลการทดลอง: `schools/results.js`) |
 | ผลการทดลองทุกโรงเรียน (ผู้ประสานงาน) | `research/` |
 | ทบทวนประจำวัน 3 นาที | `review/` |

@@ -10,7 +10,7 @@ for(const [world,list] of Object.entries(groups)){
   const seen=new Set(),rows=[];for(const l of list){if(seen.has(l.en))continue;seen.add(l.en);
     const status=!l.audio?'ยังไม่มี':have.has(l.audio)?'มีแล้ว':'ไฟล์หาย';if(status==='ยังไม่มี')missing++;if(status==='ไฟล์หาย')broken++;
     rows.push(`| ${rows.length+1} | ${status==='มีแล้ว'?'✅':'⬜'} | ${l.en.replace(/\|/g,'\\|')} | ${l.th.replace(/\|/g,'\\|')} | \`${l.audio||l.suggest}\` | ${l.where} |`);}
-  const title=world==='words'?'คลังคำศัพท์ (words.json)':`Map ${world} · ${data.worlds[world].title.en}`;
+  const title=world==='words'?'คลังคำศัพท์ (words.json)':`Map ${data.worlds[world].no} · ${data.worlds[world].title.en}`;
   const todo=rows.filter(r=>r.includes('⬜')).length;
   fs.writeFileSync(path.join(ROOT,`docs/audio/${world==='words'?'words':world+'-'+data.worlds[world].slug}.md`),
 `# บทอัดเสียง · ${title}

@@ -14,7 +14,7 @@ function paired(pre,post){const n=pre.length;if(n<2)return{n};const d=post.map((
 function stepsOf(SQ,world,activity){const m=SQ.worlds[world]?.missions.find(x=>x.id===activity);if(!m)return[];
  if(m.type==='story')return [...m.stages.flatMap(st=>st.questions.map(q=>({item:q,label:m.questions[q].line.en,stage:st.title}))),{item:'finale',label:'Writing card + speaking',stage:m.stages.at(-1).title}];
  if(m.type==='tap3d')return m.items.map(i=>({item:i.word,label:i.line.en,stage:''}));if(m.type==='quiz')return m.questions.map(q=>({item:q.word,label:q.line.en,stage:''}));return[];}
-const missions=SQ=>Object.keys(SQ.worlds).sort().flatMap(w=>(SQ.worlds[w].missionOrder||[]).map(a=>({world:w,activity:a,title:SQ.worlds[w].missions.find(m=>m.id===a).title.en}))).concat([{world:'02',activity:'buddy',title:'School Buddy (2D practice)'}]);
+const missions=SQ=>Object.keys(SQ.worlds).sort((a,b)=>SQ.worlds[a].no.localeCompare(SQ.worlds[b].no)).flatMap(w=>(SQ.worlds[w].missionOrder||[]).map(a=>({world:w,activity:a,title:SQ.worlds[w].missions.find(m=>m.id===a).title.en}))).concat([{world:'02',activity:'buddy',title:'School Buddy (2D practice)'}]);
 const min=s=>Math.round(s/60);const fmt=(v,d=1)=>Number.isFinite(v)?v.toFixed(d):'–';
 
 async function render(el,{B,SQ,classId,report,esc,say}){
@@ -53,8 +53,8 @@ async function render(el,{B,SQ,classId,report,esc,say}){
   <p class="hint">Paired t-test: t(${st.df}) = ${fmt(st.t,2)}, p = ${st.p<.001?'< .001':fmt(st.p,3)} · ${st.p<.05?'ความต่างมีนัยสำคัญทางสถิติที่ระดับ .05':'ยังไม่มีนัยสำคัญทางสถิติ (อาจต้องมีนักเรียนมากขึ้นหรือเวลาเล่นนานขึ้น)'} · dz ≈ 0.2 เล็ก, 0.5 ปานกลาง, 0.8 ใหญ่</p>`:'<p class="empty">ต้องมีนักเรียนที่ทำทั้งแบบทดสอบก่อนและหลังเรียนอย่างน้อย 2 คน</p>'}`;
  el.querySelector('#noteForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{await B.teacher.addNote(classId,+f.get('week'),f.get('note'));render(el,{B,SQ,classId,report,esc,say});}catch(err){alert(say(err));}};
  const download=(name,rows)=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const blob=new Blob(['﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();};
- el.querySelector('#pilotCsv').onclick=async()=>{const ev=await B.teacher.pilotEvents(classId);download('SANOR-QUEST-pilot-'+report.class.code+'.csv',[['number','kind','world','activity','item','label','correct','first_try','hint','speech_result','seconds','step','time'],...ev.map(e=>[e.number,e.kind,e.world,e.activity,e.item,e.label,e.correct,e.firstTry,e.hint,e.result,e.seconds,e.action,e.at])]);};
- el.querySelector('#fbCsv').onclick=()=>download('SANOR-QUEST-feedback-'+report.class.code+'.csv',[['number','world','mission','fun_1to3','easy_1to3','learned_1to3','comment','time'],...P.feedback.map(f=>[f.number,f.world,f.activity,f.fun,f.easy,f.learned,f.comment,f.at])]);}
+ el.querySelector('#pilotCsv').onclick=async()=>{const ev=await B.teacher.pilotEvents(classId);download('SANOR-QUEST-pilot-'+report.class.code+'.csv',[['number','kind','world','map_no','activity','item','label','correct','first_try','hint','speech_result','seconds','step','time'],...ev.map(e=>[e.number,e.kind,e.world,(SQ.worlds[e.world]||{no:''}).no,e.activity,e.item,e.label,e.correct,e.firstTry,e.hint,e.result,e.seconds,e.action,e.at])]);};
+ el.querySelector('#fbCsv').onclick=()=>download('SANOR-QUEST-feedback-'+report.class.code+'.csv',[['number','world','map_no','mission','fun_1to3','easy_1to3','learned_1to3','comment','time'],...P.feedback.map(f=>[f.number,f.world,(SQ.worlds[f.world]||{no:''}).no,f.activity,f.fun,f.easy,f.learned,f.comment,f.at])]);}
 root.SQPilot={render,stats:{paired,pTwoTailed},stepsOf};
 if(typeof module!=='undefined')module.exports=root.SQPilot;
 })(typeof window!=='undefined'?window:globalThis);

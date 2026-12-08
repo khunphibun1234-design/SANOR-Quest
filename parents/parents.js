@@ -8,7 +8,7 @@ const read=k=>{try{return JSON.parse(localStorage.getItem(k));}catch{return null
 const date=iso=>iso?new Date(iso).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'}):'';
 $('today').textContent='· '+new Date().toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'});
 const p=P.get(),me=read('sanor-class-v1'),srs=read('sanor-srs-v1');
-const missions=Object.entries(SQ.worlds).map(([id,w])=>({id,w,list:w.missionOrder.map(m=>w.missions.find(x=>x.id===m)).filter(m=>m&&!m.fallback)}));
+const missions=Object.entries(SQ.worlds).sort(([,a],[,b])=>a.no.localeCompare(b.no)).map(([id,w])=>({id,w,list:w.missionOrder.map(m=>w.missions.find(x=>x.id===m)).filter(m=>m&&!m.fallback)}));
 const done=missions.reduce((n,x)=>n+x.list.filter(m=>P.activity(x.id,m.id).done).length,0),total=missions.reduce((n,x)=>n+x.list.length,0);
 const played=Object.keys(p.maps).length>0||p.tests.pre;
 if(!played){$('report').innerHTML='<div class="empty-report"><p><b>ยังไม่พบข้อมูลการเล่นในเครื่องนี้</b></p><p>รายงานอ่านจากเครื่องที่ลูกใช้เล่น ให้เปิดหน้านี้บนมือถือหรือเบราว์เซอร์เดียวกับที่ลูกเล่น SANOR QUEST หรือให้ลูกกด “Report for parents” ใน My passport</p><a class="button" href="../">ไปหน้าแรกของเกม</a></div>';return;}
@@ -32,6 +32,6 @@ $('report').innerHTML=`
 <table><tbody><tr><th scope="row">ก่อนเรียน (Pre-test)</th><td>${test('pre')}</td></tr><tr><th scope="row">หลังเรียน (Post-test)</th><td>${test('post')}</td></tr></tbody></table>
 <h2>ภารกิจในแต่ละโลก</h2>
 <div class="table-wrap"><table><thead><tr><th scope="col">โลก</th><th scope="col">ภารกิจ</th><th scope="col">สถานะ</th></tr></thead><tbody>
-${missions.map(x=>x.list.map((m,i)=>{const a=P.activity(x.id,m.id);return`<tr>${i?'':`<td rowspan="${x.list.length}"><b>${x.id}</b> ${esc(x.w.title.en)}<br><small>${esc(x.w.title.th)}</small></td>`}<td>${esc(m.title.en)}<br><small>${esc(m.title.th)}</small></td><td class="${a.done?'done':'todo'}">${a.done?'✓ จบแล้ว · '+date(a.at):a.xp?'กำลังเล่น':'ยังไม่เริ่ม'}</td></tr>`;}).join('')).join('')}
+${missions.map(x=>x.list.map((m,i)=>{const a=P.activity(x.id,m.id);return`<tr>${i?'':`<td rowspan="${x.list.length}"><b>${x.w.no}</b> ${esc(x.w.title.en)}<br><small>${esc(x.w.title.th)}</small></td>`}<td>${esc(m.title.en)}<br><small>${esc(m.title.th)}</small></td><td class="${a.done?'done':'todo'}">${a.done?'✓ จบแล้ว · '+date(a.at):a.xp?'กำลังเล่น':'ยังไม่เริ่ม'}</td></tr>`;}).join('')).join('')}
 </tbody></table></div>`;
 })();

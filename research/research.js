@@ -32,7 +32,7 @@ function render(){const s=summary,a=s.all,p=a.paired;
  const prow=(name,g,cls='')=>{const q=g.paired;return`<tr class="${cls}"><td>${esc(name)}</td><td class="num">${g.classes??''}</td><td class="num">${g.students}</td><td class="num">${pct(g.activePct)}</td><td class="num">${num(g.minutesPerStudent)}</td><td class="num">${g.pre} / ${g.post}</td><td class="num">${q.n}</td><td class="num">${num(q.pre)}</td><td class="num">${num(q.post)}</td><td class="num">${q.gain==null?'–':(q.gain>0?'+':'')+q.gain}</td><td class="num">${q.ciLow==null?'–':q.ciLow+' ถึง '+q.ciHigh}</td><td class="num">${num(q.dz)}</td><td class="num">${R.fmtP(q.p)}</td></tr>`;};
  $('schoolTable').innerHTML='<thead><tr><th>โรงเรียน / ห้อง</th><th class="num">ห้อง</th><th class="num">นักเรียน</th><th class="num">เล่นใน 7 วัน</th><th class="num">นาที/คน</th><th class="num">ก่อน / หลัง</th><th class="num">ครบคู่</th><th class="num">ก่อน %</th><th class="num">หลัง %</th><th class="num">เพิ่มขึ้น</th><th class="num">95% CI</th><th class="num">dz</th><th class="num">p</th></tr></thead><tbody>'+
   s.schools.map(sc=>prow(sc.name,sc,'school')+sc.classList.map(c=>{const g=R.summarize([c],{SQ,stats}).all;return prow('  '+c.className,{...g,classes:''});}).join('')).join('')+prow('รวมทุกโรงเรียน',a,'school')+'</tbody>';
- $('worldTable').innerHTML='<thead><tr><th>โรงเรียน</th>'+s.worlds.map(w=>`<th class="num">Map ${w.id}<br><small>${esc(w.title)}</small></th>`).join('')+'</tr></thead><tbody>'+
+ $('worldTable').innerHTML='<thead><tr><th>โรงเรียน</th>'+s.worlds.map(w=>`<th class="num">Map ${w.no}<br><small>${esc(w.title)}</small></th>`).join('')+'</tr></thead><tbody>'+
   [...s.schools,{name:'รวมทุกโรงเรียน',...a}].map(g=>`<tr><td>${esc(g.name)}</td>`+s.worlds.map(w=>{const c=g.completion[w.id];return`<td class="num">${pct(c.first)} / ${pct(c.all)}</td>`;}).join('')+'</tr>').join('')+'</tbody>';
  $('feedbackTable').innerHTML='<thead><tr><th>โรงเรียน</th><th class="num">คำตอบ</th><th class="num">สนุก</th><th class="num">ง่าย</th><th class="num">ได้เรียนรู้</th></tr></thead><tbody>'+
   [...s.schools,{name:'รวมทุกโรงเรียน',...a}].map(g=>`<tr><td>${esc(g.name)}</td><td class="num">${g.feedback.n}</td><td class="num">${num(g.feedback.fun)}</td><td class="num">${num(g.feedback.easy)}</td><td class="num">${num(g.feedback.learned)}</td></tr>`).join('')+'</tbody>';
@@ -42,7 +42,8 @@ function render(){const s=summary,a=s.all,p=a.paired;
 
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 $('refresh').onclick=load;
-$('csv').onclick=()=>{const W=summary.worlds.map(w=>w.id),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+$('csv').onclick=()=>{const W=summary.worlds.map(w=>w.no),   // column names use the map number people see (done_map03 = Healthy Sports Day)
+ q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
  const head=['school','class','students','active7','minutes','answers','firstTry','spoken','pre','post','pairs','preMean','postMean','feedbackN','fun','easy','learned',...W.map(w=>'done_map'+w)];
  const lines=rows.map(r=>{const p=R.pairedSummary(r.pairs||[],stats),f=r.feedback||{};return[r.school,r.className,r.students,r.active7,r.minutes,r.answers,r.firstTry,r.spoken,r.pre,r.post,p.n,p.pre,p.post,f.n,f.fun,f.easy,f.learned,
   ...summary.worlds.map(w=>(r.done||{})[w.id+'/'+w.missions[0]]||0)].map(q).join(',');});

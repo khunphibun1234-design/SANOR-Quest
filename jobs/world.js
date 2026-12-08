@@ -1,19 +1,19 @@
 'use strict';
-/* Map 08 · Dream Jobs Day: a job fair in a town square with a nurse's booth, an engineer's booth, a chef's kitchen,
+/* Map 06 · Dream Jobs Day: a job fair in a town square with a nurse's booth, an engineer's booth, a chef's kitchen,
  * an art studio, a talk stage and a job fair map at the gate. Places: content/worlds/08-jobs.json */
 window.buildJobsWorld=function(e){
 const K=SQProps(e),{B,C,S,M,D,model}=K;
 K.ground('#b2cd96');K.paving(0,.4,5.2,13.6,'#ece3cc');K.paving(-5.4,4.2,2.4,2.4);K.paving(5.4,4.2,2.4,2.4);K.paving(-5.4,-4.0,2.4,2.4);K.paving(5.4,-4.0,2.4,2.4);
 for(let z=-4.6;z<7.6;z+=1.4)B(0,.08,z,.9,.012,.5,'#d9cba8');K.finish();   // stepping stones along the square
 K.fence({color:'#f3ead6'});
-// nurse's booth (west, back): a pink tent with a red cross sign, a bed and a heart monitor
-K.stall({x:-7.4,z:-4.4,w:2.0,d:2.8,awning:['#e9a6c0','#f6f3ea'],goods:['#f4f7fa','#8fd3f0','#e9806e']});
-B(-6.3,3.25,-4.4,.06,.6,1.4,'#f6f3ea');B(-6.26,3.25,-4.4,.04,.42,.14,'#d9534f');B(-6.26,3.25,-4.4,.04,.14,.42,'#d9534f');
+// nurse's booth (west, back): a blue tent with a white cross sign, a bed and a heart monitor
+K.stall({x:-7.4,z:-4.4,w:2.0,d:2.8,awning:['#3f78b5','#f6f3ea'],goods:['#f4f7fa','#8fd3f0','#e9806e']});
+B(-6.3,3.25,-4.4,.06,.6,1.4,'#3f78b5');B(-6.26,3.25,-4.4,.04,.42,.14,'#ffffff');B(-6.26,3.25,-4.4,.04,.14,.42,'#ffffff');
 B(-7.6,.42,-6.9,1.0,.3,1.7,'#f4f7fa');B(-7.6,.62,-7.55,.8,.1,.35,'#cfe3f0');for(const [x,z] of [[-8.05,-6.1],[-7.15,-6.1],[-8.05,-7.7],[-7.15,-7.7]])B(x,.14,z,.06,.28,.06,'#8b939b');
 C(-6.5,.65,-6.9,.04,.04,1.3,'#8b939b',6);B(-6.5,1.4,-6.9,.08,.34,.42,'#2f4f7a');B(-6.45,1.4,-6.9,.02,.2,.32,'#7ad3a0');K.solid(-7.4,-6.9,1.6,2.0);
-// engineer's booth (east, back): a blue tent with a hard hat sign, a crane and a model bridge
-K.stall({x:7.4,z:-4.4,w:2.0,d:2.8,awning:['#4f8fa8','#f6f3ea'],goods:['#f2c14e','#8b939b','#f2c14e']});
-B(6.3,3.25,-4.4,.06,.6,1.4,'#f6f3ea');S(6.26,3.22,-4.4,.05,.18,.26,'#f2c14e',10,6);B(6.26,3.1,-4.4,.04,.05,.5,'#e0a64b');
+// engineer's booth (east, back): a yellow tent with a gear sign, a crane and a model bridge
+K.stall({x:7.4,z:-4.4,w:2.0,d:2.8,awning:['#f2c14e','#f6f3ea'],goods:['#f2c14e','#8b939b','#f2c14e']});
+B(6.3,3.25,-4.4,.06,.6,1.4,'#e0a64b');S(6.26,3.25,-4.4,.04,.2,.2,'#ffffff',12,6);S(6.25,3.25,-4.4,.04,.09,.09,'#e0a64b',10,6);
 C(8.5,1.7,-7.2,.07,.07,3.4,'#f2c14e',8);B(7.9,3.4,-7.2,1.6,.1,.1,'#f2c14e');B(7.3,3.0,-7.2,.02,.8,.02,'#5a6b78');B(7.3,2.55,-7.2,.25,.12,.25,'#8b939b');B(8.5,.12,-7.2,.6,.24,.6,'#5a6b78');K.solid(8.5,-7.2,.6,.6);
 K.table(5.6,-7.0,'#dfe7ec');B(5.6,.98,-7.0,.95,.05,.22,'#f2c14e');for(const dx of [-.3,0,.3])B(5.6+dx,.88,-7.0,.04,.16,.04,'#e0a64b');B(5.6,1.12,-7.0,.95,.03,.03,'#d9534f');
 // chef's kitchen (west, front): a food stall with pots and two tables

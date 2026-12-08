@@ -7,12 +7,17 @@
 | `words.json` | คลังคำกลาง: คำ, คำแปล, ระดับ CEFR, หมวด, โลกที่ใช้, ไฟล์เสียงของคำ และประโยคตัวอย่าง |
 | `worlds/01-home.json` | Map 01: `welcome` → `table` (Lunch with Alex) → `garden` (บ่ายวันสบายในสวน) |
 | `worlds/02-school.json` | Map 02: `timetable` → `tour` → `club` (+ `buddy` แบบฝึกเร็ว 2D สำรอง) |
-| `worlds/03-phibun.json` | Map 03: `guide` (บรรยายสถานที่) → `songkran` (there is/are) → `plans` (past simple) |
-| `worlds/04-market.json` | Map 04: `shopping` (How much…? ตัวเลข) → `meal` (Can I have…?) → `party` (งบประมาณ 300 บาท) |
-| `worlds/05-travel.json` | Map 05: `directions` (เวลา ถามทาง) → `hotel` (เช็กอิน) → `lostbag` (ขอความช่วยเหลือ) |
-| `worlds/06-future.json` | Map 06: `design` (First, then, finally) → `ideas` (เสนอความคิด) → `present` (นำเสนองาน) |
-| `worlds/07-sports.json` | Map 07: `team` (I like / I can / Let's) → `nurse` (What's the matter? · should / shouldn't) → `week` (every day · twice a week · the weather) |
-| `worlds/08-jobs.json` | Map 08: `jobs` (he works / she helps · every day) → `skills` (I'm good at · an artist · must) → `dream` (I want to be · because · I'm going to) |
+| `worlds/03-phibun.json` | Map 04 (id 03): `guide` (บรรยายสถานที่) → `songkran` (there is/are) → `plans` (past simple) |
+| `worlds/04-market.json` | Map 05 (id 04): `shopping` (How much…? ตัวเลข) → `meal` (Can I have…?) → `party` (งบประมาณ 300 บาท) |
+| `worlds/05-travel.json` | Map 07 (id 05): `directions` (เวลา ถามทาง) → `hotel` (เช็กอิน) → `lostbag` (ขอความช่วยเหลือ) |
+| `worlds/06-future.json` | Map 08 (id 06): `design` (First, then, finally) → `ideas` (เสนอความคิด) → `present` (นำเสนองาน) |
+| `worlds/07-sports.json` | Map 03 (id 07): `team` (I like / I can / Let's) → `nurse` (What's the matter? · should / shouldn't) → `week` (every day · twice a week · the weather) |
+| `worlds/08-jobs.json` | Map 06 (id 08): `jobs` (he works / she helps · every day) → `skills` (I'm good at · an artist · must) → `dream` (I want to be · because · I'm going to) |
+
+เลขแผนที่ที่ผู้เล่นเห็นอยู่ในช่อง `"no"` ของแต่ละโลก (01–08 ห้ามซ้ำ) ส่วน `"id"` เป็นรหัสภายในที่ใช้เก็บความคืบหน้าและผลแบบทดสอบ ห้ามเปลี่ยน
+
+| ไฟล์ | มีอะไร |
+|---|---|
 | `content.js` | **สร้างอัตโนมัติ** อย่าแก้เอง |
 
 ## แก้เนื้อหาอย่างไร

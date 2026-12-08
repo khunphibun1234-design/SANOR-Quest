@@ -1,5 +1,5 @@
 'use strict';
-/* Map 04 · Market & Food Street: stalls on both sides of a lantern street, a restaurant, a bakery, a drinks stall
+/* Map 05 · Market & Food Street: stalls on both sides of a lantern street, a restaurant, a bakery, a drinks stall
  * and a gift shop. Places: content/worlds/04-market.json */
 window.buildMarketWorld=function(e){
 const K=SQProps(e),{B,C,S,M,D,model,tri}=K;

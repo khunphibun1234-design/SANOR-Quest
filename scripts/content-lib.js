@@ -33,6 +33,8 @@ function validate({words,worlds}){
   const errors=[],need=(c,msg)=>{if(!c)errors.push(msg);};
   const ids=new Set();for(const w of words){need(w.id&&w.en&&w.th,`word ${w.id}: id, en and th are required`);need(!ids.has(w.id),`word ${w.id}: duplicate`);ids.add(w.id);
     need(['Pre-A1','A1','A2','B1'].includes(w.cefr),`word ${w.id}: cefr must be Pre-A1, A1, A2 or B1`);need(Array.isArray(w.worlds)&&w.worlds.every(x=>worlds[x]),`word ${w.id}: unknown world`);}
+  // "no" is the map number players and teachers see (play order); "id" stays fixed so saved data keeps working
+  const nos=Object.values(worlds).map(w=>w.no).sort();need(nos.every((n,i)=>n===String(i+1).padStart(2,'0')),`worlds: "no" must number the maps 01…${String(nos.length).padStart(2,'0')} once each`);
   for(const world of Object.values(worlds)){const W=`world ${world.id}`;need(world.title?.en&&world.title?.th,`${W}: title.en and title.th are required`);
     if(world.missionOrder)for(const id of world.missionOrder){const m=world.missions.find(x=>x.id===id);need(m,`${W}: missionOrder names unknown mission ${id}`);if(m)need(m.summary?.en&&m.summary?.th,`${W} mission ${id}: summary en/th is required`);}
     for(const m of world.missions){const M=`${W} mission ${m.id}`;

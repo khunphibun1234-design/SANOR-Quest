@@ -2,7 +2,9 @@
 // SANOR QUEST · teacher dashboard. Data comes from SQBackend.teacher (Supabase, or demo mode in this browser).
 const B = window.SQBackend, SQ = window.SQContent, el = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const WORLDS = [['01','My Home, My Story'],['02','School of Adventures'],['03','Phibun Hometown'],['04','Market & Food Street'],['05','Around the World'],['06','Future Makers City'],['07','Healthy Sports Day'],['08','Dream Jobs Day']];
+// [id, map number shown, title] in map-number order; the id is what the class settings store
+const WORLDS = Object.values(SQ.worlds).sort((a, b) => a.no.localeCompare(b.no)).map(w => [w.id, w.no, w.title.en]);
+const mapNo = id => (SQ.worlds[id] || {no: id}).no;
 const PLAYABLE = Object.keys(SQ.worlds);   // worlds that have content
 const missionsOf = w => { const W = SQ.worlds[w]; return W ? W.missionOrder.map(id => W.missions.find(m => m.id === id)).filter(m => !m.fallback) : []; };
 const ERR = {invalid_credentials:'อีเมลหรือรหัสผ่านไม่ถูกต้อง', email_taken:'อีเมลนี้มีบัญชีแล้ว ลองเข้าสู่ระบบ', weak_password:'รหัสผ่านสั้นเกินไป (อย่างน้อย 8 ตัว)', offline:'ไม่มีอินเทอร์เน็ต', not_signed_in:'กรุณาเข้าสู่ระบบอีกครั้ง', not_your_class:'ไม่พบห้องเรียนนี้ในบัญชีของคุณ', bad_pin_format:'PIN ต้องเป็นตัวเลข 4 หลัก'};
@@ -122,7 +124,7 @@ function overview() {
 function words() {
   const M = report.missed;
   el('tab-words').innerHTML = M.length ? '<p>คำและประโยคที่ทั้งห้องตอบผิดในครั้งแรกบ่อยที่สุด 10 อันดับ เหมาะสำหรับทบทวนในคาบเรียน</p><div class="table-wrap">' + M.map((m, i) =>
-    `<div class="missed-row"><b>${i + 1}</b><div><b lang="en">${esc(m.label || m.item)}</b> <small>Map ${esc(m.world)}</small><div class="bar-meter"><i style="width:${pct(m.missed, m.tries)}%"></i></div></div><span>ผิด ${m.missed} / ${m.tries} ครั้ง</span></div>`).join('') + '</div>'
+    `<div class="missed-row"><b>${i + 1}</b><div><b lang="en">${esc(m.label || m.item)}</b> <small>${SQ.worlds[m.world] ? 'Map ' + esc(mapNo(m.world)) : esc(m.world)}</small><div class="bar-meter"><i style="width:${pct(m.missed, m.tries)}%"></i></div></div><span>ผิด ${m.missed} / ${m.tries} ครั้ง</span></div>`).join('') + '</div>'
     : '<p class="empty">ยังไม่มีข้อมูลการตอบ</p>';
 }
 function tests() {
@@ -134,7 +136,7 @@ function tests() {
 function settings() {
   const c = report.class;
   el('tab-settings').innerHTML = `<form class="settings" id="settingsForm"><label>ชื่อห้อง <input name="name" maxlength="60" value="${esc(c.className)}"></label>
-   <fieldset><legend>โลกที่เปิดให้นักเรียนเล่น</legend>${WORLDS.map(([id, t]) => `<label><input type="checkbox" name="worlds" value="${id}" ${c.worldsOpen.includes(id) ? 'checked' : ''} ${PLAYABLE.includes(id) ? '' : 'disabled'}> Map ${id} · ${esc(t)}${PLAYABLE.includes(id) ? '' : ' (เร็ว ๆ นี้)'}</label>`).join('')}</fieldset>
+   <fieldset><legend>โลกที่เปิดให้นักเรียนเล่น</legend>${WORLDS.map(([id, no, t]) => `<label><input type="checkbox" name="worlds" value="${id}" ${c.worldsOpen.includes(id) ? 'checked' : ''} ${PLAYABLE.includes(id) ? '' : 'disabled'}> Map ${no} · ${esc(t)}${PLAYABLE.includes(id) ? '' : ' (เร็ว ๆ นี้)'}</label>`).join('')}</fieldset>
    <fieldset><legend>ระดับตัวช่วยภาษาไทยของทั้งห้อง</legend>${[['', 'ให้นักเรียนเลือกเอง'], ['starter', '🌱 Starter · เห็นคำแปลไทยตลอด'], ['explorer', '🧭 Explorer · ซ่อนคำแปล แตะเพื่อดู'], ['challenger', '🏆 Challenger · ภาษาอังกฤษล้วน']].map(([v, t]) => `<label><input type="radio" name="thai" value="${v}" ${(c.thaiLevel || '') === v ? 'checked' : ''}> ${t}</label>`).join('')}</fieldset>
    <fieldset><legend>แบบทดสอบที่เปิดให้ทำ</legend><label><input type="checkbox" name="tests" value="pre" ${c.testsOpen.includes('pre') ? 'checked' : ''}> แบบทดสอบก่อนเรียน (Pre-test)</label><label><input type="checkbox" name="tests" value="post" ${c.testsOpen.includes('post') ? 'checked' : ''}> แบบทดสอบหลังเรียน (Post-test)</label></fieldset>
    <button class="primary" type="submit">บันทึกการตั้งค่า</button><p id="savedMsg" role="status">${savedNote}</p><p class="hint">นักเรียนจะได้รับการตั้งค่าใหม่ภายใน 1 นาทีเมื่อออนไลน์</p></form>`;

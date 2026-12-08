@@ -18,7 +18,7 @@ const qTable=(title,qs)=>qs.length?`<h3>${title} (${qs.length} ข้อ)</h3><d
 const simple=(title,head,rows)=>rows.length?`<h3>${title}</h3><div class="table-wrap"><table><thead><tr><th>#</th>${head.map(h=>`<th>${h}</th>`).join('')}<th>ความเห็น</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td class="n">${i+1}</td>${r.map(c=>`<td>${c}</td>`).join('')}${note}</tr>`).join('')}</tbody></table></div>`:'';
 
 function mission(wid,m){
- let h=`<section class="mission"><h2>Map ${wid} · ${tx(m.title)}${m.fallback?' <small>(แบบฝึก 2D สำรอง)</small>':''}</h2>${m.summary?`<p class="sum">${tx(m.summary)}</p>`:''}`;
+ let h=`<section class="mission"><h2>Map ${C.worlds[wid].no} · ${tx(m.title)}${m.fallback?' <small>(แบบฝึก 2D สำรอง)</small>':''}</h2>${m.summary?`<p class="sum">${tx(m.summary)}</p>`:''}`;
  if(m.type==='tap3d'){
   h+=simple('หาสิ่งของในฉาก (แตะ)',['ประโยค','คำ / ตัวเลือก','คำใบ้'],(m.items||[]).map(it=>[tx(it.line),choices(it.choices,(it.choices||[]).indexOf(it.word)),tx(it.hint)]));
   if(m.transfer)h+=qTable('ประยุกต์ใช้: '+esc(en(m.transfer.title)),[{...m.transfer,kind:'transfer'}]);
@@ -29,7 +29,7 @@ function mission(wid,m){
  if(m.card&&m.card.fields)h+=`<p><b>งานเขียนท้ายภารกิจ:</b> ${tx(m.card.intro)}</p>`+simple('การ์ดเขียน',['หัวข้อ','ตัวอย่าง','คำแนะนำ'],m.card.fields.map(f=>[tx(f.label),tx(f.example),tx(f.help)]));
  return h+'</section>';}
 
-function world(wid){const w=C.worlds[wid];return`<h2>Map ${wid} · ${tx(w.title)} <small>· CEFR ${esc(w.cefr)}</small></h2>`+missionsOf(w).map(m=>mission(wid,m)).join('');}
+function world(wid){const w=C.worlds[wid];return`<h2>Map ${w.no} · ${tx(w.title)} <small>· CEFR ${esc(w.cefr)}</small></h2>`+missionsOf(w).map(m=>mission(wid,m)).join('');}
 function words(){const list=C.words||[];return`<h2>คลังคำศัพท์ทบทวนประจำวัน (${list.length} คำ)</h2>`+simple('',['คำ','ความหมาย','ประโยคตัวอย่าง','CEFR · หัวข้อ · โลก'],list.map(w=>[`<b>${esc(w.en)}</b>`,esc(w.th),tx(w.example),esc([w.cefr,w.topic,(w.worlds||[]).join(', ')].filter(Boolean).join(' · '))]));}
 function tests(){
  if(!B.teacher.session())return`<div class="gate"><p><b>ข้อสอบก่อน/หลังเรียนมีเฉลย จึงไม่แสดงต่อสาธารณะ</b></p><p>ครูหรือแอดมิน: เข้าสู่ระบบที่ <a href="../teacher/">แดชบอร์ดครู</a> แล้วกลับมาที่หน้านี้ เลือก “ข้อสอบ + แบบประเมิน IOC” แล้วพิมพ์เป็น PDF ส่งให้ผู้เชี่ยวชาญ</p></div>`;
@@ -39,13 +39,14 @@ function tests(){
  for(const [k,label] of [['pre','ชุด A · ก่อนเรียน'],['post','ชุด B · หลังเรียน']]){const F=T.forms[k];if(!F)continue;h+=`<h2>${label}</h2>`;let n=0;
   for(const p of F.parts){h+=`<h3>${tx(p.title)}</h3><p>${tx(p.instruction)}</p>${p.passage?`<div class="box">${tx(p.passage)}</div>`:''}
    <div class="table-wrap"><table class="ioc"><thead><tr><th>ข้อ</th><th>คำถาม</th><th>ตัวเลือก / เฉลย</th><th>โลก</th>${k==='post'?'<th>คู่กับ</th>':''}<th>+1</th><th>0</th><th>−1</th><th>ความเห็น</th></tr></thead><tbody>
-   ${p.items.map(it=>`<tr><td>${++n}<br><small>${esc(it.id)}</small></td><td>${tx(it.prompt)}</td><td>${choices(it.choices,it.answer)}</td><td>${esc(it.map||'')}</td>${k==='post'?`<td>${esc(it.pair||'')}</td>`:''}<td></td><td></td><td></td>${note}</tr>`).join('')}</tbody></table></div>`;}}
+   ${p.items.map(it=>`<tr><td>${++n}<br><small>${esc(it.id)}</small></td><td>${tx(it.prompt)}</td><td>${choices(it.choices,it.answer)}</td><td>${it.map&&C.worlds[it.map]?'Map '+esc(C.worlds[it.map].no):esc(it.map||'')}</td>${k==='post'?`<td>${esc(it.pair||'')}</td>`:''}<td></td><td></td><td></td>${note}</tr>`).join('')}</tbody></table></div>`;}}
  return h;}
 
-const parts=[...Object.keys(C.worlds).map(id=>[id,'Map '+id+' · '+en(C.worlds[id].title)]),['words','คลังคำศัพท์ทบทวนประจำวัน'],['tests','ข้อสอบก่อน/หลังเรียน + แบบประเมิน IOC (ครู/แอดมิน)'],['all','ทุกโลก (พิมพ์ทั้งชุด)']];
+const byNo=Object.keys(C.worlds).sort((a,b)=>C.worlds[a].no.localeCompare(C.worlds[b].no));   // map-number order
+const parts=[...byNo.map(id=>[id,'Map '+C.worlds[id].no+' · '+en(C.worlds[id].title)]),['words','คลังคำศัพท์ทบทวนประจำวัน'],['tests','ข้อสอบก่อน/หลังเรียน + แบบประเมิน IOC (ครู/แอดมิน)'],['all','ทุกโลก (พิมพ์ทั้งชุด)']];
 $('part').innerHTML=parts.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('');
 function show(){const v=$('part').value;history.replaceState(null,'','#'+v);
- $('out').innerHTML=v==='tests'?tests():v==='words'?words():v==='all'?Object.keys(C.worlds).map(world).join(''):world(v);}
+ $('out').innerHTML=v==='tests'?tests():v==='words'?words():v==='all'?byNo.map(world).join(''):world(v);}
 $('part').value=parts.some(p=>p[0]===location.hash.slice(1))?location.hash.slice(1):'01';
 $('part').onchange=show;addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(parts.some(p=>p[0]===h)&&h!==$('part').value){$('part').value=h;show();}});$('showTh').onchange=e=>document.body.classList.toggle('hide-th',!e.target.checked);show();
 })();

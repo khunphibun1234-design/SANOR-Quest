@@ -4,15 +4,14 @@
 (()=>{
 const SQ=window.SQContent,R=window.SQ_RESULTS||{status:'pending'},$=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SHOTS={'01':'home','02':'school','03':'phibun','04':'market','05':'travel','06':'future'};
-const worlds=Object.keys(SQ.worlds).sort().map(id=>SQ.worlds[id]);
+const worlds=Object.values(SQ.worlds).sort((a,b)=>a.no.localeCompare(b.no));   // in map-number order
 const story=w=>w.missions.filter(m=>(w.missionOrder||[]).includes(m.id));
 const missions=worlds.reduce((n,w)=>n+story(w).length,0);
 $('missionCount').textContent=missions;
 const minutes=SQ.tests&&SQ.tests.minutes;if(minutes)$('testMinutes').textContent=minutes;
 $('facts').innerHTML=[[worlds.length,'โลก 3D'],[missions,'ภารกิจ'],[SQ.words.length,'คำศัพท์หลัก'],['A1–A2','ระดับ CEFR']].map(([n,l])=>`<li><strong>${esc(n)}</strong><span>${esc(l)}</span></li>`).join('');
-$('worlds').innerHTML=worlds.map(w=>`<li><img src="../images/worlds/${SHOTS[w.id]||w.slug}.jpg" width="820" height="580" alt="" loading="lazy">
- <div><p class="eyebrow">Map ${esc(w.id)} · ${esc(w.cefr||'A1')}</p><h4>${esc(w.title.en)} <small lang="th">${esc(w.title.th)}</small></h4>
+$('worlds').innerHTML=worlds.map(w=>`<li><img src="../images/worlds/${w.slug}.jpg" width="820" height="580" alt="" loading="lazy">
+ <div><p class="eyebrow">Map ${esc(w.no)} · ${esc(w.cefr||'A1')}</p><h4>${esc(w.title.en)} <small lang="th">${esc(w.title.th)}</small></h4>
  <ul>${story(w).map(m=>`<li>${esc(m.title.en)}${m.title.th?` <span lang="th">· ${esc(m.title.th)}</span>`:''}</li>`).join('')}</ul></div></li>`).join('');
 
 // ---- pilot results ----
@@ -35,7 +34,7 @@ else{const bar=(v,cls)=>`<span class="bar ${cls}" style="--v:${Math.max(0,Math.m
    [R.feedback&&R.feedback.fun!=null?R.feedback.fun+' / 3':'–','ความสนุก (นักเรียนให้คะแนน)'],[R.feedback&&R.feedback.learned!=null?R.feedback.learned+' / 3':'–','ได้เรียนรู้ (นักเรียนให้คะแนน)']].map(([v,l])=>`<div><strong>${esc(v)}</strong><span>${esc(l)}</span></div>`).join('')}</div>
  </div>
  <h3 class="sub">ร้อยละของนักเรียนที่จบภารกิจแรกในแต่ละโลก</h3>
- <div class="completion">${worlds.map(w=>{const v=(R.completion||{})[w.id];return`<div class="row"><span>Map ${esc(w.id)} · ${esc(w.title.en)}</span>${bar(v,'done')}<b>${v==null?'–':esc(v)+'%'}</b></div>`;}).join('')}</div>
+ <div class="completion">${worlds.map(w=>{const v=(R.completion||{})[w.id];return`<div class="row"><span>Map ${esc(w.no)} · ${esc(w.title.en)}</span>${bar(v,'done')}<b>${v==null?'–':esc(v)+'%'}</b></div>`;}).join('')}</div>
  ${(R.perSchool||[]).length?`<h3 class="sub">แยกตามโรงเรียน (ไม่ระบุชื่อ · แสดงเฉพาะกลุ่มที่มีนักเรียนครบคู่อย่างน้อย 10 คน)</h3><div class="table-wrap"><table><thead><tr><th>โรงเรียน</th><th>นักเรียนครบคู่</th><th>ก่อน %</th><th>หลัง %</th><th>เพิ่มขึ้น</th></tr></thead><tbody>${R.perSchool.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.paired.n)}</td><td>${esc(s.paired.pre)}</td><td>${esc(s.paired.post)}</td><td>${s.paired.gain>0?'+':''}${esc(s.paired.gain)}</td></tr>`).join('')}</tbody></table></div>`:''}
  <p class="note">วิธีวัด: แบบทดสอบก่อนและหลังเรียนเป็นชุดเดียวกัน (สลับลำดับข้อ) ไม่มีห้องเปรียบเทียบ คะแนนที่เพิ่มขึ้นจึงอาจมาจากการคุ้นเคยกับข้อสอบหรือการเรียนในห้องตามปกติด้วยบางส่วน</p>`;}
 const C=(window.SQ_CONFIG||{}).contact;if(C){$('contact').textContent='ติดต่อ: '+C;$('contact').hidden=false;}
