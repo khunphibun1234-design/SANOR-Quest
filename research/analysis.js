@@ -13,7 +13,7 @@ function pairedSummary(pairs,stats){const pre=pairs.map(p=>+p[0]),post=pairs.map
  const half=Number.isFinite(s.sd)&&s.sd>0?tCrit(s.df,stats.pTwoTailed)*s.sd/Math.sqrt(s.n):0;
  return{n:s.n,pre:r1(s.preMean),post:r1(s.postMean),gain:r1(s.gain),sd:r1(s.sd),dz:r2(s.dz),p:s.p,ciLow:r1(s.gain-half),ciHigh:r1(s.gain+half)};}
 // the first mission of each world counts as "started the world"; all its missions done = "finished the world"
-function worldsOf(SQ){return Object.keys(SQ.worlds).sort().map(id=>({id,title:SQ.worlds[id].title.en,missions:(SQ.worlds[id].missionOrder||SQ.worlds[id].missions.map(m=>m.id))}));}
+function worldsOf(SQ){return Object.keys(SQ.worlds).sort((a,b)=>(SQ.worlds[a].no||a).localeCompare(SQ.worlds[b].no||b)).map(id=>({id,no:SQ.worlds[id].no||id,title:SQ.worlds[id].title.en,missions:(SQ.worlds[id].missionOrder||SQ.worlds[id].missions.map(m=>m.id))}));}
 function group(rows,SQ,stats){const students=sum(rows,r=>r.students),fb=rows.filter(r=>r.feedback&&r.feedback.n);
  const fbAvg=k=>{const n=sum(fb,r=>r.feedback.n);return n?r2(sum(fb,r=>r.feedback[k]*r.feedback.n)/n):null;};
  const completion=Object.fromEntries(worldsOf(SQ).map(w=>{const first=sum(rows,r=>(r.done||{})[w.id+'/'+w.missions[0]]),last=sum(rows,r=>(r.done||{})[w.id+'/'+w.missions.at(-1)]);

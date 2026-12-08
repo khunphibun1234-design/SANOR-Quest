@@ -1,5 +1,5 @@
 'use strict';
-/* Map 05 · Around the World: a travel square with a departures board, an information desk, a train station,
+/* Map 07 · Around the World: a travel square with a departures board, an information desk, a train station,
  * a hotel, an airport terminal and a lost-and-found office. Places: content/worlds/05-travel.json */
 window.buildTravelWorld=function(e){
 const K=SQProps(e),{B,C,S,M,D,model,tri}=K;

@@ -1,5 +1,5 @@
 'use strict';
-/* Map 06 · Future Makers City: a robot lab, an energy park with solar panels and wind turbines, a makerspace,
+/* Map 08 · Future Makers City: a robot lab, an energy park with solar panels and wind turbines, a makerspace,
  * city hall, a green park and a presentation stage. Places: content/worlds/06-future.json */
 window.buildFutureWorld=function(e){
 const K=SQProps(e),{B,C,S,M,D,model,tri}=K;

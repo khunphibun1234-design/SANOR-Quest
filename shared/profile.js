@@ -15,16 +15,17 @@ const LEVELS={
  starter:{thai:'show',en:'Starter',th:'ผู้เริ่มต้น',about:'เห็นคำแปลภาษาไทยตลอด',icon:'🌱'},
  explorer:{thai:'tap',en:'Explorer',th:'นักสำรวจ',about:'ซ่อนคำแปลไว้ แตะเพื่อดูเมื่ออยากรู้',icon:'🧭'},
  challenger:{thai:'hide',en:'Challenger',th:'ผู้ท้าชิง',about:'ภาษาอังกฤษล้วน ไม่มีคำแปล',icon:'🏆'}};
-// listed in play order (A1 → A2); the ids stay the map numbers
+// listed in play order (A1 → A2). no = the map number people see; the id (key) never changes, so saved
+// progress, class settings and test results keep working
 const WORLDS={
- '01':{en:'My Home, My Story',th:'บ้านของฉัน เรื่องของฉัน',icon:'🏠',href:'home/'},
- '02':{en:'School of Adventures',th:'โรงเรียนแห่งการผจญภัย',icon:'🏫',href:'school/'},
- '07':{en:'Healthy Sports Day',th:'วันกีฬาสุขภาพดี',icon:'🏅',href:'sports/'},
- '03':{en:'Phibun Hometown Quest',th:'ภารกิจบ้านเกิดพิบูล',icon:'🏞️',href:'phibun/'},
- '04':{en:'Market & Food Street',th:'ตลาดและถนนอาหาร',icon:'🛒',href:'market/'},
- '08':{en:'Dream Jobs Day',th:'วันอาชีพในฝัน',icon:'💼',href:'jobs/'},
- '05':{en:'Around the World',th:'รอบโลก',icon:'✈️',href:'travel/'},
- '06':{en:'Future Makers City',th:'เมืองนักสร้างอนาคต',icon:'🤖',href:'future/'},
+ '01':{no:'01',en:'My Home, My Story',th:'บ้านของฉัน เรื่องของฉัน',icon:'🏠',href:'home/'},
+ '02':{no:'02',en:'School of Adventures',th:'โรงเรียนแห่งการผจญภัย',icon:'🏫',href:'school/'},
+ '07':{no:'03',en:'Healthy Sports Day',th:'วันกีฬาสุขภาพดี',icon:'🏅',href:'sports/'},
+ '03':{no:'04',en:'Phibun Hometown Quest',th:'ภารกิจบ้านเกิดพิบูล',icon:'🏞️',href:'phibun/'},
+ '04':{no:'05',en:'Market & Food Street',th:'ตลาดและถนนอาหาร',icon:'🛒',href:'market/'},
+ '08':{no:'06',en:'Dream Jobs Day',th:'วันอาชีพในฝัน',icon:'💼',href:'jobs/'},
+ '05':{no:'07',en:'Around the World',th:'รอบโลก',icon:'✈️',href:'travel/'},
+ '06':{no:'08',en:'Future Makers City',th:'เมืองนักสร้างอนาคต',icon:'🤖',href:'future/'},
  review:{en:'Daily Review',th:'ทบทวนประจำวัน',icon:'🔁',href:'review/',bonus:true}};
 // speaking results, best first; adaptive help looks at the last RECENT first-try answers
 const SPEECH_RANK={asr:4,self:3,'not-yet':2,skip:1},RECENT=20;
@@ -86,6 +87,7 @@ function mountLevelButton(host){if(!host)return;const b=root.document.createElem
  listeners.add(paint);paint();host.append(b);return b;}
 
 const api={XP,LEVELS,WORLDS,KEY,
+ mapNo:id=>(WORLDS[id]&&WORLDS[id].no)||id,   // the map number shown to people ("Map 03") for a world id
  get:()=>JSON.parse(JSON.stringify(state)),storageOK:()=>storageOK,
  name:()=>state.name,setName(n){const v=clean(n,20);if(v!==state.name){state.name=v;save();}},
  level:()=>state.classLevel||state.level,setLevel(l){if(state.classLevel)return;if(Object.hasOwn(LEVELS,l)&&l!==state.level){state.level=l;save();}},

@@ -62,7 +62,7 @@ test('teacher: an expired link explains what to do; a plain teacher has no admin
 
 test('experts: every world renders with answers; the test key needs a teacher sign-in',async({page})=>{const errors=watch(page);
   await page.goto('/experts/');
-  for(const w of ['01','02','03','04','05','06','07','08']){await page.selectOption('#part',w);await expect(page.locator('#out h2').first()).toContainText('Map '+w);
+  for(const [w,no] of [['01','01'],['02','02'],['03','04'],['04','05'],['05','07'],['06','08'],['07','03'],['08','06']]){await page.selectOption('#part',w);await expect(page.locator('#out h2').first()).toContainText('Map '+no);
     expect(await page.locator('#out .ok').count()).toBeGreaterThan(10);expect(await page.locator('#out').innerText()).not.toMatch(/undefined|\[object/);}
   await page.selectOption('#part','words');expect(await page.locator('#out tbody tr').count()).toBeGreaterThan(50);
   await page.selectOption('#part','tests');await expect(page.locator('.gate')).toBeVisible();await expect(page.locator('#out table')).toHaveCount(0);

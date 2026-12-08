@@ -1,5 +1,5 @@
 'use strict';
-/* Map 04 · Market & Food Street (3D). Story engine: shared/story.js · content: content/worlds/04-market.json */
+/* Map 05 · Market & Food Street (3D). Story engine: shared/story.js · content: content/worlds/04-market.json */
 (()=>{const T=Math.PI;
 SQStory.start({worldId:'04',slug:'market',icon:'🛒',build:e=>buildMarketWorld(e),
  cast:['player','alex','vendor','chef','clerk'],
