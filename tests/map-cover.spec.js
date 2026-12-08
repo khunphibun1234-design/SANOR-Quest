@@ -1,10 +1,10 @@
 const {test,expect}=require('./fixtures');const {watch}=require('./helpers');
 // The first card of every 3D world: picture, goal, missions with progress, start button and links to the next/previous map.
-const MAPS=[['home','01','My Home, My Story'],['school','02','School of Adventures'],['phibun','03','Phibun Hometown Quest'],['market','04','Market & Food Street'],['travel','05','Around the World'],['future','06','Future Makers City'],['sports','07','Healthy Sports Day']];
+const MAPS=[['home','01','My Home, My Story'],['school','02','School of Adventures'],['phibun','03','Phibun Hometown Quest'],['market','04','Market & Food Street'],['travel','05','Around the World'],['future','06','Future Makers City'],['sports','07','Healthy Sports Day'],['jobs','08','Dream Jobs Day']];
 for(const [slug,id,title] of MAPS)test(`Map ${id} cover shows the world, its goal and 3 missions`,async({page})=>{
   const errors=watch(page);await page.goto(`/${slug}/?quality=low`);
   const card=page.locator('#intro .map-intro');
-  await expect(card.locator('.map-no')).toHaveText(`Map ${id} / 07`);
+  await expect(card.locator('.map-no')).toHaveText(`Map ${id} / 08`);
   await expect(card.locator('#mapTitle')).toContainText(title);
   await expect(card.locator('.map-hero img')).toHaveAttribute('src',`../images/worlds/hero/${slug}.webp`);
   expect(await card.locator('.map-hero img').evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
@@ -14,7 +14,7 @@ for(const [slug,id,title] of MAPS)test(`Map ${id} cover shows the world, its goa
   await expect(card.locator('#missionCount')).toHaveText('0 of 3 completed');
   await expect(card.locator('#startBtn')).toHaveText('Start mission 1 →');
   const prev=card.locator('.map-nav a[aria-label^="Previous"]'),next=card.locator('.map-nav a[aria-label^="Next"]');
-  await expect(prev).toHaveCount(id==='01'?0:1);await expect(next).toHaveCount(id==='07'?0:1);
+  await expect(prev).toHaveCount(id==='01'?0:1);await expect(next).toHaveCount(id==='08'?0:1);
   expect(errors).toEqual([]);});
 test('the arrow on the cover goes to the next map',async({page})=>{
   await page.goto('/phibun/?quality=low');
@@ -26,8 +26,8 @@ test('the start button stays in view on a phone',async({page})=>{
   await expect(page.locator('#startBtn')).toBeInViewport();});
 test('the town page shows a painted card for each world and marks the chosen one',async({page})=>{
   const errors=watch(page);await page.goto('/');
-  const cards=page.locator('#mapCards .art-card');await expect(cards).toHaveCount(7);
-  for(let i=0;i<7;i++){const img=cards.nth(i).locator('.card-art img');await img.scrollIntoViewIfNeeded();
+  const cards=page.locator('#mapCards .art-card');await expect(cards).toHaveCount(8);
+  for(let i=0;i<8;i++){const img=cards.nth(i).locator('.card-art img');await img.scrollIntoViewIfNeeded();
     await expect.poll(()=>img.evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);}
   await expect(cards.nth(0).locator('.card-picked')).toBeVisible();await expect(cards.nth(1).locator('.card-picked')).toBeHidden();
   await cards.nth(1).click();await expect(cards.nth(1)).toHaveAttribute('aria-pressed','true');
