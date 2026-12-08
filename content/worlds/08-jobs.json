@@ -26,11 +26,11 @@
     5.2
    ]
   },
-  "fire": {
-   "name": "Fire station",
-   "en": "Firefighter",
-   "th": "สถานีดับเพลิง",
-   "icon": "🚒",
+  "health": {
+   "name": "Nurse's booth",
+   "en": "Nurse",
+   "th": "บูธพยาบาล",
+   "icon": "🩺",
    "pos": [
     -7.2,
     3.8,
@@ -41,11 +41,11 @@
     -3.8
    ]
   },
-  "lab": {
-   "name": "Science lab",
-   "en": "Scientist",
-   "th": "ห้องทดลองวิทยาศาสตร์",
-   "icon": "🔬",
+  "workshop": {
+   "name": "Engineer's booth",
+   "en": "Engineer",
+   "th": "บูธวิศวกร",
+   "icon": "👷",
    "pos": [
     7.2,
     3.8,
@@ -117,8 +117,8 @@
    },
    "icon": "🔎",
    "summary": {
-    "en": "Read the job fair map, meet a firefighter and a chef, and find out what they do every day.",
-    "th": "อ่านแผนผังงาน พบนักดับเพลิงและเชฟ แล้วค้นหาว่าพวกเขาทำอะไรทุกวัน"
+    "en": "Read the job fair map, meet a nurse and a chef, and find out what they do every day.",
+    "th": "อ่านแผนผังงาน พบพยาบาลและเชฟ แล้วค้นหาว่าพวกเขาทำอะไรทุกวัน"
    },
    "stages": [
     {
@@ -134,12 +134,12 @@
      ]
     },
     {
-     "id": "firefighter",
-     "title": "Meet a firefighter",
-     "subtitle": "At the fire station",
-     "th": "พบนักดับเพลิง",
-     "target": "fire",
-     "go": "Go to the fire station.",
+     "id": "nurse",
+     "title": "Meet a nurse",
+     "subtitle": "At the nurse's booth",
+     "th": "พบพยาบาล",
+     "target": "health",
+     "go": "Go to the nurse's booth.",
      "questions": [
       "ask",
       "every"
@@ -172,8 +172,8 @@
      "kind": "choice",
      "speaker": "Alex",
      "line": {
-      "en": "Welcome to Dream Jobs Day! Look at the map. What does a firefighter do?",
-      "th": "ยินดีต้อนรับสู่วันอาชีพในฝัน ดูแผนผังสิ นักดับเพลิงทำอะไร"
+      "en": "Welcome to Dream Jobs Day! Look at the map. What does a nurse do?",
+      "th": "ยินดีต้อนรับสู่วันอาชีพในฝัน ดูแผนผังสิ พยาบาลทำอะไร"
      },
      "prompt": {
       "en": "Answer Alex.",
@@ -184,21 +184,21 @@
       "th": "He หรือ she + กริยาเติม -s"
      },
      "why": {
-      "en": "A firefighter puts out fires. uses puts with -s",
-      "th": "A firefighter puts out fires. แปลว่า นักดับเพลิงดับไฟ"
+      "en": "A nurse looks after sick people. uses looks with -s",
+      "th": "A nurse looks after sick people. แปลว่า พยาบาลดูแลคนป่วย"
      },
      "reply": {
       "en": "Right! Let's go and meet one."
      },
      "choices": [
       {
-       "en": "A firefighter puts out fires."
+       "en": "A nurse looks after sick people."
       },
       {
-       "en": "A firefighter put out fires."
+       "en": "A nurse look after sick people."
       },
       {
-       "en": "A firefighter putting out fires."
+       "en": "A nurse looking after sick people."
       }
      ],
      "answer": 0
@@ -207,8 +207,8 @@
      "kind": "listen",
      "speaker": "Alex",
      "line": {
-      "en": "The chef works in the kitchen next to the gate. The scientist works in the lab at the back.",
-      "th": "เชฟทำงานในครัวข้างประตู นักวิทยาศาสตร์ทำงานในห้องทดลองด้านหลัง"
+      "en": "The chef works in the kitchen next to the gate. The engineer works in the blue tent at the back.",
+      "th": "เชฟทำงานในครัวข้างประตู วิศวกรทำงานในเต็นท์สีฟ้าด้านหลัง"
      },
      "prompt": {
       "en": "Listen. Where does the chef work?",
@@ -230,7 +230,7 @@
        "en": "In the kitchen."
       },
       {
-       "en": "In the lab."
+       "en": "In the blue tent."
       },
       {
        "en": "On the stage."
@@ -240,10 +240,10 @@
     },
     "ask": {
      "kind": "choice",
-     "speaker": "Firefighter",
+     "speaker": "Nurse",
      "line": {
-      "en": "Hello! I'm a firefighter. Ask me about my job.",
-      "th": "สวัสดี ฉันเป็นนักดับเพลิง ถามเกี่ยวกับงานของฉันได้เลย"
+      "en": "Hello! I'm a nurse. Ask me about my job.",
+      "th": "สวัสดี ฉันเป็นพยาบาล ถามเกี่ยวกับงานของฉันได้เลย"
      },
      "prompt": {
       "en": "Ask a good question.",
@@ -258,7 +258,7 @@
       "th": "What do you do every day? แปลว่า คุณทำอะไรทุกวัน"
      },
      "reply": {
-      "en": "I check the fire engine and practise with my team."
+      "en": "I check how people feel and help the doctors."
      },
      "choices": [
       {
@@ -275,10 +275,10 @@
     },
     "every": {
      "kind": "order",
-     "speaker": "Firefighter",
+     "speaker": "Nurse",
      "line": {
-      "en": "I also teach children about fire safety. Now tell Alex about my job.",
-      "th": "ฉันยังสอนเด็กๆ เรื่องความปลอดภัยจากไฟด้วย ทีนี้เล่าให้ Alex ฟังเกี่ยวกับงานของฉัน"
+      "en": "I also teach children to wash their hands. Now tell Alex about my job.",
+      "th": "ฉันยังสอนเด็กๆ ให้ล้างมือด้วย ทีนี้เล่าให้ Alex ฟังเกี่ยวกับงานของฉัน"
      },
      "prompt": {
       "en": "Put the words in order.",
@@ -390,7 +390,7 @@
        "th": "1. เขาหรือเธอทำอาชีพอะไร"
       },
       "example": {
-       "en": "She is a firefighter."
+       "en": "She is a nurse."
       },
       "help": {
        "en": "Start with He is or She is. At least 3 words.",
@@ -410,7 +410,7 @@
        "th": "2. เขาหรือเธอทำงานที่ไหน"
       },
       "example": {
-       "en": "She works at the fire station."
+       "en": "She works at a hospital."
       },
       "help": {
        "en": "Start with He works or She works. At least 3 words.",
@@ -451,8 +451,8 @@
    },
    "speaking": [
     {
-     "en": "A firefighter puts out fires.",
-     "th": "นักดับเพลิงดับไฟ"
+     "en": "A nurse looks after sick people.",
+     "th": "พยาบาลดูแลคนป่วย"
     },
     {
      "en": "What do you do every day?",
@@ -473,8 +473,8 @@
    },
    "icon": "💡",
    "summary": {
-    "en": "Find a job for Alex, visit the science lab and help in a busy kitchen.",
-    "th": "หางานที่เหมาะกับ Alex ไปเยี่ยมห้องทดลอง และช่วยงานในครัวที่วุ่นวาย"
+    "en": "Find a job for Alex, visit the engineer and help in a busy kitchen.",
+    "th": "หางานที่เหมาะกับ Alex ไปพบวิศวกร และช่วยงานในครัวที่วุ่นวาย"
    },
    "stages": [
     {
@@ -490,12 +490,12 @@
      ]
     },
     {
-     "id": "lab",
-     "title": "Visit the lab",
-     "subtitle": "In the science lab",
-     "th": "เยี่ยมห้องทดลอง",
-     "target": "lab",
-     "go": "Go to the science lab.",
+     "id": "engineer",
+     "title": "Meet an engineer",
+     "subtitle": "At the engineer's booth",
+     "th": "พบวิศวกร",
+     "target": "workshop",
+     "go": "Go to the engineer's booth.",
      "questions": [
       "maths",
       "rule"
@@ -596,25 +596,25 @@
     },
     "maths": {
      "kind": "listen",
-     "speaker": "Scientist",
+     "speaker": "Engineer",
      "line": {
-      "en": "Hi! I'm a scientist. I'm good at maths and I like asking questions.",
-      "th": "สวัสดี ฉันเป็นนักวิทยาศาสตร์ ฉันเก่งคณิตศาสตร์และชอบตั้งคำถาม"
+      "en": "Hi! I'm an engineer. I'm good at maths and I like building bridges.",
+      "th": "สวัสดี ฉันเป็นวิศวกร ฉันเก่งคณิตศาสตร์และชอบสร้างสะพาน"
      },
      "prompt": {
-      "en": "Listen. What is the scientist good at?",
-      "th": "ฟังแล้วตอบว่านักวิทยาศาสตร์เก่งเรื่องอะไร"
+      "en": "Listen. What is the engineer good at?",
+      "th": "ฟังแล้วตอบว่าวิศวกรเก่งเรื่องอะไร"
      },
      "hint": {
       "en": "Listen for good at.",
       "th": "ฟังคำว่า good at"
      },
      "why": {
-      "en": "The scientist is good at maths.",
-      "th": "นักวิทยาศาสตร์เก่งคณิตศาสตร์"
+      "en": "The engineer is good at maths.",
+      "th": "วิศวกรเก่งคณิตศาสตร์"
      },
      "reply": {
-      "en": "That's right. Numbers help us understand the world."
+      "en": "That's right. Numbers help us build strong bridges."
      },
      "choices": [
       {
@@ -631,10 +631,10 @@
     },
     "rule": {
      "kind": "choice",
-     "speaker": "Scientist",
+     "speaker": "Engineer",
      "line": {
-      "en": "Scientists must be careful. Which lab rule is right?",
-      "th": "นักวิทยาศาสตร์ต้องระมัดระวัง กฎในห้องทดลองข้อไหนถูก"
+      "en": "Engineers must be careful. Which rule is right at a building site?",
+      "th": "วิศวกรต้องระมัดระวัง กฎในไซต์ก่อสร้างข้อไหนถูก"
      },
      "prompt": {
       "en": "Choose the right rule.",
@@ -645,21 +645,21 @@
       "th": "must แปลว่า ต้องทำ"
      },
      "why": {
-      "en": "You must wear safety glasses. keeps your eyes safe",
-      "th": "You must wear safety glasses. แปลว่า คุณต้องใส่แว่นนิรภัย"
+      "en": "You must wear a hard hat. keeps your head safe",
+      "th": "You must wear a hard hat. แปลว่า คุณต้องสวมหมวกนิรภัย"
      },
      "reply": {
-      "en": "Good! Safety first in the lab."
+      "en": "Good! Safety first at work."
      },
      "choices": [
       {
-       "en": "You must wear safety glasses."
+       "en": "You must wear a hard hat."
       },
       {
-       "en": "You must eat snacks in the lab."
+       "en": "You must play with the tools."
       },
       {
-       "en": "You must runs in the lab."
+       "en": "You must wears a hard hat."
       }
      ],
      "answer": 0
@@ -811,8 +811,8 @@
      "th": "ฉันวาดรูปเก่ง"
     },
     {
-     "en": "You must wear safety glasses.",
-     "th": "คุณต้องใส่แว่นนิรภัย"
+     "en": "You must wear a hard hat.",
+     "th": "คุณต้องสวมหมวกนิรภัย"
     },
     {
      "en": "Can I help you?",
@@ -836,10 +836,10 @@
     {
      "id": "want",
      "title": "Share your dream",
-     "subtitle": "At the fire station",
+     "subtitle": "At the nurse's booth",
      "th": "บอกความฝัน",
-     "target": "fire",
-     "go": "Go back to the fire station.",
+     "target": "health",
+     "go": "Go back to the nurse's booth.",
      "questions": [
       "want",
       "because"
@@ -882,14 +882,14 @@
    "questions": {
     "want": {
      "kind": "choice",
-     "speaker": "Firefighter",
+     "speaker": "Nurse",
      "line": {
       "en": "Welcome back! Tell me, what do you want to be?",
       "th": "ยินดีต้อนรับกลับมา บอกหน่อยสิ คุณอยากเป็นอะไร"
      },
      "prompt": {
-      "en": "Answer the firefighter.",
-      "th": "ตอบนักดับเพลิง"
+      "en": "Answer the nurse.",
+      "th": "ตอบพยาบาล"
      },
      "hint": {
       "en": "I want to be a/an …",
@@ -900,7 +900,7 @@
       "th": "I want to be a doctor. แปลว่า ฉันอยากเป็นหมอ"
      },
      "reply": {
-      "en": "A doctor! You can help a lot of people."
+      "en": "A doctor! Doctors and nurses work together."
      },
      "choices": [
       {
@@ -954,20 +954,20 @@
      "kind": "choice",
      "speaker": "Alex",
      "line": {
-      "en": "Let's see a talk before your turn. What time is the scientist's talk?",
-      "th": "ไปฟังเสวนาก่อนถึงตาคุณกันเถอะ การเสวนาของนักวิทยาศาสตร์กี่โมง"
+      "en": "Let's see a talk before your turn. What time is the engineer's talk?",
+      "th": "ไปฟังเสวนาก่อนถึงตาคุณกันเถอะ การเสวนาของวิศวกรกี่โมง"
      },
      "prompt": {
       "en": "Read the table and answer.",
       "th": "อ่านตารางแล้วตอบ"
      },
      "hint": {
-      "en": "Find Scientist in the table.",
-      "th": "หาคำว่า Scientist ในตาราง"
+      "en": "Find Engineer in the table.",
+      "th": "หาคำว่า Engineer ในตาราง"
      },
      "why": {
-      "en": "The scientist's talk is at half past ten.",
-      "th": "การเสวนาของนักวิทยาศาสตร์เวลาสิบโมงครึ่ง"
+      "en": "The engineer's talk is at half past ten.",
+      "th": "การเสวนาของวิศวกรเวลาสิบโมงครึ่ง"
      },
      "reply": {
       "en": "Great, we have time!"
@@ -997,13 +997,13 @@
       "rows": [
        [
         "9:30",
-        "👩‍🚒 Firefighter",
-        "Fire station"
+        "🩺 Nurse",
+        "Nurse's booth"
        ],
        [
         "10:30",
-        "🔬 Scientist",
-        "Science lab"
+        "👷 Engineer",
+        "Engineer's booth"
        ],
        [
         "11:30",
@@ -1034,8 +1034,8 @@
       "th": "I'm going to + คำกริยา …"
      },
      "why": {
-      "en": "I'm going to see the science talk. is a plan",
-      "th": "I'm going to see the science talk. แปลว่า ฉันจะไปดูการเสวนาวิทยาศาสตร์"
+      "en": "I'm going to see the engineer's talk. is a plan",
+      "th": "I'm going to see the engineer's talk. แปลว่า ฉันจะไปดูการเสวนาของวิศวกร"
      },
      "reply": {
       "en": "Me too! Then it's your turn on the stage."
@@ -1046,11 +1046,11 @@
       "to",
       "see",
       "the",
-      "science",
+      "engineer's",
       "talk."
      ],
      "answerText": {
-      "en": "I'm going to see the science talk."
+      "en": "I'm going to see the engineer's talk."
      }
     },
     "hello": {
@@ -1202,8 +1202,8 @@
      "th": "ฉันอยากเป็นหมอ"
     },
     {
-     "en": "I'm going to see the science talk.",
-     "th": "ฉันจะไปดูการเสวนาวิทยาศาสตร์"
+     "en": "I'm going to see the engineer's talk.",
+     "th": "ฉันจะไปดูการเสวนาของวิศวกร"
     },
     {
      "en": "Thank you for listening.",

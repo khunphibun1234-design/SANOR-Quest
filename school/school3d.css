@@ -3,6 +3,6 @@ body{background:#e4ebe0}
 .portrait.teacher,.portrait.librarian{font-size:0}
 /* portraits for the speakers of Maps 03–06 */
 .portrait.grandma::before{content:"👵"}.portrait.boatman::before{content:"🚣"}.portrait.vendor::before{content:"🧑‍🌾"}.portrait.chef::before{content:"🧑‍🍳"}
-.portrait.clerk::before{content:"💁"}.portrait.officer::before{content:"👮"}.portrait.engineer::before{content:"🧑‍🔧"}.portrait.mayor::before{content:"🧑‍💼"}.portrait.coach::before{content:"🏃"}.portrait.nurse::before{content:"🧑‍⚕️"}.portrait.firefighter::before{content:"🧑‍🚒"}.portrait.scientist::before{content:"🧑‍🔬"}
-.portrait.grandma,.portrait.boatman,.portrait.vendor,.portrait.chef,.portrait.clerk,.portrait.officer,.portrait.engineer,.portrait.mayor,.portrait.coach,.portrait.nurse,.portrait.firefighter,.portrait.scientist{font-size:0;background:#e6def2}
-.portrait.grandma::before,.portrait.boatman::before,.portrait.vendor::before,.portrait.chef::before,.portrait.clerk::before,.portrait.officer::before,.portrait.engineer::before,.portrait.mayor::before,.portrait.coach::before,.portrait.nurse::before,.portrait.firefighter::before,.portrait.scientist::before{font-size:26px}
+.portrait.clerk::before{content:"💁"}.portrait.officer::before{content:"👮"}.portrait.engineer::before{content:"🧑‍🔧"}.portrait.mayor::before{content:"🧑‍💼"}.portrait.coach::before{content:"🏃"}.portrait.nurse::before{content:"🧑‍⚕️"}
+.portrait.grandma,.portrait.boatman,.portrait.vendor,.portrait.chef,.portrait.clerk,.portrait.officer,.portrait.engineer,.portrait.mayor,.portrait.coach,.portrait.nurse{font-size:0;background:#e6def2}
+.portrait.grandma::before,.portrait.boatman::before,.portrait.vendor::before,.portrait.chef::before,.portrait.clerk::before,.portrait.officer::before,.portrait.engineer::before,.portrait.mayor::before,.portrait.coach::before,.portrait.nurse::before{font-size:26px}

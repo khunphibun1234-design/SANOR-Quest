@@ -1,23 +1,23 @@
 'use strict';
-/* Map 08 · Dream Jobs Day: a job fair in a town square with a fire station, a science lab, a chef's kitchen,
+/* Map 08 · Dream Jobs Day: a job fair in a town square with a nurse's booth, an engineer's booth, a chef's kitchen,
  * an art studio, a talk stage and a job fair map at the gate. Places: content/worlds/08-jobs.json */
 window.buildJobsWorld=function(e){
 const K=SQProps(e),{B,C,S,M,D,model}=K;
 K.ground('#b2cd96');K.paving(0,.4,5.2,13.6,'#ece3cc');K.paving(-5.4,4.2,2.4,2.4);K.paving(5.4,4.2,2.4,2.4);K.paving(-5.4,-4.0,2.4,2.4);K.paving(5.4,-4.0,2.4,2.4);
 for(let z=-4.6;z<7.6;z+=1.4)B(0,.08,z,.9,.012,.5,'#d9cba8');K.finish();   // stepping stones along the square
 K.fence({color:'#f3ead6'});
-// fire station (west, back): a red building with a big garage door and a fire engine
-K.building({x:-7.6,z:-4.4,w:2.8,d:4.6,h:3.2,wall:'#c8504a',roof:'#7a3430',face:1,windows:2,door:'#f2c14e'});
-B(-6.17,1.05,-5.6,.05,1.9,1.5,'#e9e2d0');for(let i=0;i<4;i++)B(-6.15,.4+i*.42,-5.6,.05,.04,1.5,'#c9c0aa');
-B(-5.0,.62,-7.0,1.0,.8,2.0,'#d9534f');B(-5.0,.78,-5.8,1.0,1.1,.7,'#d9534f');B(-5.0,1.05,-5.47,.8,.4,.04,'#a9d3d6');
-B(-5.0,1.08,-7.0,.36,.06,1.8,'#d8dde4');for(const z of [-7.6,-6.6,-5.8])for(const x of [-5.52,-4.48])S(x,.26,z,.08,.26,.26,'#2b2522',10,6);
-S(-5.0,1.4,-5.8,.1,.07,.1,'#6fb0d6',8,4);K.solid(-5.0,-6.6,1.2,2.6);
-// science lab (east, back): a white building with a big flask on the roof and a test-tube table
-K.building({x:7.6,z:-4.4,w:2.8,d:4.6,h:3.2,wall:'#eef3f6',roof:'#5b8fb8',face:-1,windows:3,door:'#356f8a'});
-S(7.6,3.95,-4.4,.62,.55,.62,'#8fd3c7',12,8);C(7.6,4.65,-4.4,.18,.18,.6,'#cfe9ef',10);
-K.table(5.4,-7.0,'#dfe7ec');for(const [dx,c] of [[-.3,'#e9806e'],[0,'#6fb0d6'],[.3,'#7aa66e']])C(5.4+dx,.92,-7.0,.05,.05,.32,c,8);
+// nurse's booth (west, back): a pink tent with a red cross sign, a bed and a heart monitor
+K.stall({x:-7.4,z:-4.4,w:2.0,d:2.8,awning:['#e9a6c0','#f6f3ea'],goods:['#f4f7fa','#8fd3f0','#e9806e']});
+B(-6.3,3.25,-4.4,.06,.6,1.4,'#f6f3ea');B(-6.26,3.25,-4.4,.04,.42,.14,'#d9534f');B(-6.26,3.25,-4.4,.04,.14,.42,'#d9534f');
+B(-7.6,.42,-6.9,1.0,.3,1.7,'#f4f7fa');B(-7.6,.62,-7.55,.8,.1,.35,'#cfe3f0');for(const [x,z] of [[-8.05,-6.1],[-7.15,-6.1],[-8.05,-7.7],[-7.15,-7.7]])B(x,.14,z,.06,.28,.06,'#8b939b');
+C(-6.5,.65,-6.9,.04,.04,1.3,'#8b939b',6);B(-6.5,1.4,-6.9,.08,.34,.42,'#2f4f7a');B(-6.45,1.4,-6.9,.02,.2,.32,'#7ad3a0');K.solid(-7.4,-6.9,1.6,2.0);
+// engineer's booth (east, back): a blue tent with a hard hat sign, a crane and a model bridge
+K.stall({x:7.4,z:-4.4,w:2.0,d:2.8,awning:['#4f8fa8','#f6f3ea'],goods:['#f2c14e','#8b939b','#f2c14e']});
+B(6.3,3.25,-4.4,.06,.6,1.4,'#f6f3ea');S(6.26,3.22,-4.4,.05,.18,.26,'#f2c14e',10,6);B(6.26,3.1,-4.4,.04,.05,.5,'#e0a64b');
+C(8.5,1.7,-7.2,.07,.07,3.4,'#f2c14e',8);B(7.9,3.4,-7.2,1.6,.1,.1,'#f2c14e');B(7.3,3.0,-7.2,.02,.8,.02,'#5a6b78');B(7.3,2.55,-7.2,.25,.12,.25,'#8b939b');B(8.5,.12,-7.2,.6,.24,.6,'#5a6b78');K.solid(8.5,-7.2,.6,.6);
+K.table(5.6,-7.0,'#dfe7ec');B(5.6,.98,-7.0,.95,.05,.22,'#f2c14e');for(const dx of [-.3,0,.3])B(5.6+dx,.88,-7.0,.04,.16,.04,'#e0a64b');B(5.6,1.12,-7.0,.95,.03,.03,'#d9534f');
 // chef's kitchen (west, front): a food stall with pots and two tables
-K.stall({x:-7.6,z:4.2,w:2.2,d:1.4,awning:['#e0a64b','#f6f3ea'],goods:['#e9806e','#f2c14e','#7aa66e']});
+K.stall({x:-7.6,z:4.2,w:2.2,d:1.4,awning:['#d9534f','#f6f3ea'],goods:['#e9806e','#f2c14e','#7aa66e']});
 for(const z of [3.8,4.6])C(-6.9,1.2,z,.2,.18,.26,'#8b939b',10);K.table(-5.6,6.6);K.table(-7.6,6.9);
 // art studio (east, front): a purple stall and two easels with pictures
 K.stall({x:7.6,z:4.2,w:2.2,d:1.4,awning:['#b98bd1','#f6f3ea'],goods:['#e9806e','#6fb0d6','#f2c14e']});
