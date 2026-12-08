@@ -30,7 +30,7 @@ if (P.test(kind)) showResult(P.test(kind));
 else if (!K.info()) el('signin').hidden = false;   // tests are for logged-in students only
 else if (kind === 'post' ? !K.postReady() : !K.testOpen(kind)) {
   el('closed').hidden = false;
-  if (kind === 'post') el('closed').querySelector('p').innerHTML = esc(P.test('pre') ? 'The post-test opens when you finish every mission in the six study maps: 01, 02, 04, 05, 07, 08 (or when your teacher opens it).' : 'Do the pre-test first.') + th(P.test('pre') ? 'แบบทดสอบหลังเรียนจะเปิดเมื่อเล่นจบทุกภารกิจครบ 6 โลกหลัก (Map 01, 02, 04, 05, 07, 08) หรือเมื่อครูเปิดให้' : 'ทำแบบทดสอบก่อนเรียนก่อน');
+  if (kind === 'post') el('closed').querySelector('p').innerHTML = esc(P.test('pre') ? 'The post-test opens when you finish every mission in the six study maps: 01, 02, 04, 06, 09, 10 (or when your teacher opens it).' : 'Do the pre-test first.') + th(P.test('pre') ? 'แบบทดสอบหลังเรียนจะเปิดเมื่อเล่นจบทุกภารกิจครบ 6 โลกหลัก (Map 01, 02, 04, 06, 09, 10) หรือเมื่อครูเปิดให้' : 'ทำแบบทดสอบก่อนเรียนก่อน');
 }
 else { el('intro').hidden = false; el('count').textContent = total; el('minutes').textContent = T.minutes; el('firstNote').hidden = !first;
   const n = Object.keys(draft).length; if (n) { el('draftNote').hidden = false; el('draftNote').innerHTML = esc('Your answers were saved: ' + n + ' / ' + total + ' done.') + th('บันทึกคำตอบไว้แล้ว ' + n + ' จาก ' + total + ' ข้อ ทำต่อจากเดิมได้เลย'); el('begin').textContent = 'Continue the test →'; } }

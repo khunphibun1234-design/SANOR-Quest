@@ -1382,7 +1382,8 @@
    "cefr": "A2",
    "topic": "weather",
    "worlds": [
-    "07"
+    "07",
+    "09"
    ],
    "audio": null,
    "example": {
@@ -1598,6 +1599,201 @@
    "example": {
     "en": "Thank you for listening to my talk.",
     "th": "ขอบคุณที่ฟังการพูดของฉัน"
+   }
+  },
+  {
+   "id": "raincoat",
+   "en": "raincoat",
+   "th": "เสื้อกันฝน",
+   "cefr": "A1",
+   "topic": "weather",
+   "worlds": [
+    "09"
+   ],
+   "audio": null,
+   "example": {
+    "en": "I need a raincoat because it will rain.",
+    "th": "ฉันต้องใช้เสื้อกันฝนเพราะฝนจะตก"
+   }
+  },
+  {
+   "id": "sunscreen",
+   "en": "sunscreen",
+   "th": "ครีมกันแดด",
+   "cefr": "A2",
+   "topic": "weather",
+   "worlds": [
+    "09"
+   ],
+   "audio": null,
+   "example": {
+    "en": "We need sunscreen and a hat.",
+    "th": "เราต้องใช้ครีมกันแดดและหมวก"
+   }
+  },
+  {
+   "id": "torch",
+   "en": "torch",
+   "th": "ไฟฉาย",
+   "cefr": "A2",
+   "topic": "camp",
+   "worlds": [
+    "09"
+   ],
+   "audio": null,
+   "example": {
+    "en": "My torch is in my bag.",
+    "th": "ไฟฉายของฉันอยู่ในกระเป๋า"
+   }
+  },
+  {
+   "id": "tent",
+   "en": "tent",
+   "th": "เต็นท์",
+   "cefr": "A1",
+   "topic": "camp",
+   "worlds": [
+    "09"
+   ],
+   "audio": null,
+   "example": {
+    "en": "Let's close the tent.",
+    "th": "ปิดเต็นท์กันเถอะ"
+   }
+  },
+  {
+   "id": "ranger",
+   "en": "park ranger",
+   "th": "เจ้าหน้าที่อุทยาน",
+   "cefr": "A2",
+   "topic": "camp",
+   "worlds": [
+    "09"
+   ],
+   "audio": null,
+   "example": {
+    "en": "The park ranger knows the forest.",
+    "th": "เจ้าหน้าที่อุทยานรู้จักป่าดี"
+   }
+  },
+  {
+   "id": "path",
+   "en": "path",
+   "th": "ทางเดิน",
+   "cefr": "A2",
+   "topic": "nature",
+   "worlds": [
+    "09"
+   ],
+   "audio": null,
+   "example": {
+    "en": "Please stay on the path.",
+    "th": "กรุณาเดินบนทางเดิน"
+   }
+  },
+  {
+   "id": "waterfall",
+   "en": "waterfall",
+   "th": "น้ำตก",
+   "cefr": "A2",
+   "topic": "nature",
+   "worlds": [
+    "09"
+   ],
+   "audio": null,
+   "example": {
+    "en": "The best part was the waterfall.",
+    "th": "ช่วงที่ดีที่สุดคือน้ำตก"
+   }
+  },
+  {
+   "id": "storm",
+   "en": "storm",
+   "th": "พายุ",
+   "cefr": "A2",
+   "topic": "weather",
+   "worlds": [
+    "09"
+   ],
+   "audio": null,
+   "example": {
+    "en": "A storm is coming.",
+    "th": "พายุกำลังมา"
+   }
+  },
+  {
+   "id": "windy",
+   "en": "windy",
+   "th": "ลมแรง",
+   "cefr": "A1",
+   "topic": "weather",
+   "worlds": [
+    "09"
+   ],
+   "audio": null,
+   "example": {
+    "en": "It's getting dark and windy.",
+    "th": "ฟ้ามืดลงและลมแรงขึ้น"
+   }
+  },
+  {
+   "id": "degrees",
+   "en": "degrees",
+   "th": "องศา",
+   "cefr": "A2",
+   "topic": "weather",
+   "worlds": [
+    "09"
+   ],
+   "audio": null,
+   "example": {
+    "en": "It will be about twenty-two degrees.",
+    "th": "อากาศจะประมาณ 22 องศา"
+   }
+  },
+  {
+   "id": "taller-than",
+   "en": "taller than",
+   "th": "สูงกว่า",
+   "cefr": "A2",
+   "topic": "nature",
+   "worlds": [
+    "09"
+   ],
+   "audio": null,
+   "example": {
+    "en": "The tree is taller than the hall.",
+    "th": "ต้นไม้สูงกว่าศาลา"
+   }
+  },
+  {
+   "id": "the-best",
+   "en": "the best",
+   "th": "ดีที่สุด",
+   "cefr": "A2",
+   "topic": "camp",
+   "worlds": [
+    "09"
+   ],
+   "audio": null,
+   "example": {
+    "en": "The best part was the waterfall.",
+    "th": "ช่วงที่ดีที่สุดคือน้ำตก"
+   }
+  },
+  {
+   "id": "will-be",
+   "en": "it will be",
+   "th": "จะเป็น (อากาศ)",
+   "cefr": "A2",
+   "topic": "weather",
+   "worlds": [
+    "09"
+   ],
+   "audio": null,
+   "example": {
+    "en": "It will be sunny and hot.",
+    "th": "อากาศจะแดดจัดและร้อน"
    }
   }
  ]

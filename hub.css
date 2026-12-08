@@ -224,6 +224,6 @@ body{background:#fbf6ee}
 .scroll-card .detail-art.framed{margin:6px 0 0}
 .scroll-card .detail-art.framed img{-webkit-mask-image:none;mask-image:none;border-radius:12px;box-shadow:0 0 0 2px #fbf5e6,0 0 0 3.5px #d9bd7c,0 6px 16px #6b552426}
 .scroll-card .detail-art.plain img{-webkit-mask-image:none;mask-image:none}
-/* eight world cards (Maps 01–08): two rows of four; two per row on phones */
-.map-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:480px){.map-cards{grid-template-columns:repeat(2,1fr)}}
+/* ten world cards (Maps 01–10): two rows of five; two per row on tablets and phones */
+.map-cards{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:800px){.map-cards{grid-template-columns:repeat(2,1fr)}}

@@ -1,5 +1,5 @@
 'use strict';
-/* Map 06 · Dream Jobs Day (3D). Story engine: shared/story.js · content: content/worlds/08-jobs.json */
+/* Map 07 · Dream Jobs Day (3D). Story engine: shared/story.js · content: content/worlds/08-jobs.json */
 (()=>{const T=Math.PI;
 SQStory.start({worldId:'08',slug:'jobs',icon:'💼',build:e=>buildJobsWorld(e),
  cast:['player','alex','nurse','chef','engineer'],

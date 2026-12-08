@@ -1,5 +1,5 @@
 'use strict';
-/* Map 08 · Future Makers City (3D). Story engine: shared/story.js · content: content/worlds/06-future.json */
+/* Map 10 · Future Makers City (3D). Story engine: shared/story.js · content: content/worlds/06-future.json */
 (()=>{const T=Math.PI;
 SQStory.start({worldId:'06',slug:'future',icon:'🤖',build:e=>buildFutureWorld(e),
  cast:['player','alex','engineer','mayor'],
