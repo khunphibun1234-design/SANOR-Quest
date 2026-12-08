@@ -9,7 +9,7 @@
  *   SanorClass.status()   → {pending, lastSync, lastError, online, mode}
  *   SanorClass.worldOpen('02') → false when the teacher has closed that world
  *   SanorClass.testOpen('post')
- *   SanorClass.postReady()   → the post-test is open: pre-test done and all six worlds finished (or the teacher opened it)
+ *   SanorClass.postReady()   → the post-test is open: pre-test done and all six study worlds (Maps 01–06) finished; Map 07 is extra practice (or the teacher opened it)
  *   SanorClass.pretestDue()  → true until a student IN A CLASS has done the pre-test (the tests are for logged-in
  *                              students only; players without a class go straight to the worlds; a teacher can
  *                              switch the class's pre-test off in the dashboard)
@@ -57,7 +57,7 @@ const api={
  // post-test: after the pre-test, once every mission of every world is done (needs content/content.js), or earlier
  // when the teacher opens it for the class
  postReady(){if(!me||P.test('post')||!P.test('pre'))return false;if(me&&me.settings&&me.settings.testsOpen.includes('post'))return true;
-  const W=(root.SQContent||{}).worlds||{};return Object.keys(W).length>0&&Object.entries(W).every(([id,w])=>(w.missionOrder||[]).every(m=>P.activity(id,m).done));},
+  const W=(root.SQContent||{}).worlds||{};return Object.keys(W).length>0&&Object.entries(W).filter(([id])=>id<='06').every(([id,w])=>(w.missionOrder||[]).every(m=>P.activity(id,m).done));},
  flush,onChange(f){listeners.add(f);return()=>listeners.delete(f);}};
 root.addEventListener('online',()=>soon(200));
 root.addEventListener('pagehide',()=>{if(me&&outbox.length)flush();});

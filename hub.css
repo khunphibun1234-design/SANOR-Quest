@@ -224,3 +224,8 @@ body{background:#fbf6ee}
 .scroll-card .detail-art.framed{margin:6px 0 0}
 .scroll-card .detail-art.framed img{-webkit-mask-image:none;mask-image:none;border-radius:12px;box-shadow:0 0 0 2px #fbf5e6,0 0 0 3.5px #d9bd7c,0 6px 16px #6b552426}
 .scroll-card .detail-art.plain img{-webkit-mask-image:none;mask-image:none}
+/* seven world cards (Map 07): one row on wide screens; the last card is centred on its own row on smaller ones */
+.map-cards{grid-template-columns:repeat(7,minmax(0,1fr))}
+@media(max-width:1100px){.map-cards{grid-template-columns:repeat(8,minmax(0,1fr))}.map-cards .art-card{grid-column:span 2}.map-cards .art-card:nth-child(5){grid-column:2/span 2}}
+@media(max-width:800px){.map-cards{grid-template-columns:repeat(3,1fr)}.map-cards .art-card,.map-cards .art-card:nth-child(5){grid-column:auto}.map-cards .art-card:nth-child(7){grid-column:2}}
+@media(max-width:480px){.map-cards{grid-template-columns:repeat(2,1fr)}.map-cards .art-card:nth-child(7){grid-column:1/-1;justify-self:center;width:calc(50% - 5px)}}

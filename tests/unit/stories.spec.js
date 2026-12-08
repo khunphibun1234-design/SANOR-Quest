@@ -13,6 +13,6 @@ for(const [wid,world] of Object.entries(SQContent.worlds))for(const m of world.m
   const card=Object.fromEntries(C.card.fields.map(f=>[f.id,f.example.en]));
   expect(l.finish(card,'ready','speaking',[0]).ok).toBe(true);
   expect(l.xp).toBe(l.total*20+100);expect(l.firstTry).toBe(l.total);});
-test('all six worlds are playable and linked from the profile',()=>{const {SQContent:SQ,SanorProfile:P}=load(['content/content.js','shared/profile.js']);
- expect(Object.keys(SQ.worlds).sort()).toEqual(['01','02','03','04','05','06']);
- for(const id of ['03','04','05','06'])expect(P.WORLDS[id].href).toBe(SQ.worlds[id].slug+'/');});
+test('all seven worlds are playable and linked from the profile',()=>{const {SQContent:SQ,SanorProfile:P}=load(['content/content.js','shared/profile.js']);
+ expect(Object.keys(SQ.worlds).sort()).toEqual(['01','02','03','04','05','06','07']);
+ for(const id of ['03','04','05','06','07'])expect(P.WORLDS[id].href).toBe(SQ.worlds[id].slug+'/');});

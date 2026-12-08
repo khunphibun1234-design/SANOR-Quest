@@ -1178,6 +1178,216 @@
     "en": "Solar bus stops got the most votes.",
     "th": "ป้ายรถเมล์พลังงานแสงอาทิตย์ได้โหวตมากที่สุด"
    }
+  },
+  {
+   "id": "badminton",
+   "en": "badminton",
+   "th": "แบดมินตัน",
+   "cefr": "A1",
+   "topic": "sports",
+   "worlds": [
+    "07"
+   ],
+   "audio": null,
+   "example": {
+    "en": "I like playing badminton.",
+    "th": "ฉันชอบเล่นแบดมินตัน"
+   }
+  },
+  {
+   "id": "team",
+   "en": "team",
+   "th": "ทีม",
+   "cefr": "A1",
+   "topic": "sports",
+   "worlds": [
+    "07"
+   ],
+   "audio": null,
+   "example": {
+    "en": "Why don't you join our team?",
+    "th": "มาร่วมทีมเราไหม"
+   }
+  },
+  {
+   "id": "coach",
+   "en": "coach",
+   "th": "โค้ช ผู้ฝึกสอน",
+   "cefr": "A2",
+   "topic": "sports",
+   "worlds": [
+    "07"
+   ],
+   "audio": null,
+   "example": {
+    "en": "The coach helps us warm up.",
+    "th": "โค้ชช่วยพวกเราวอร์มอัพ"
+   }
+  },
+  {
+   "id": "warm-up",
+   "en": "warm up",
+   "th": "วอร์มอัพ อบอุ่นร่างกาย",
+   "cefr": "A2",
+   "topic": "sports",
+   "worlds": [
+    "07"
+   ],
+   "audio": null,
+   "example": {
+    "en": "Let's warm up before the race.",
+    "th": "มาวอร์มอัพก่อนวิ่งแข่งกันเถอะ"
+   }
+  },
+  {
+   "id": "headache",
+   "en": "headache",
+   "th": "อาการปวดหัว",
+   "cefr": "A1",
+   "topic": "health",
+   "worlds": [
+    "07"
+   ],
+   "audio": null,
+   "example": {
+    "en": "He has a headache.",
+    "th": "เขาปวดหัว"
+   }
+  },
+  {
+   "id": "fever",
+   "en": "fever",
+   "th": "ไข้",
+   "cefr": "A2",
+   "topic": "health",
+   "worlds": [
+    "07"
+   ],
+   "audio": null,
+   "example": {
+    "en": "He doesn't have a fever.",
+    "th": "เขาไม่มีไข้"
+   }
+  },
+  {
+   "id": "nurse",
+   "en": "nurse",
+   "th": "พยาบาล",
+   "cefr": "A1",
+   "topic": "health",
+   "worlds": [
+    "07"
+   ],
+   "audio": null,
+   "example": {
+    "en": "Let me take you to the nurse.",
+    "th": "ฉันพาไปหาคุณพยาบาลนะ"
+   }
+  },
+  {
+   "id": "rest",
+   "en": "rest",
+   "th": "พักผ่อน",
+   "cefr": "A2",
+   "topic": "health",
+   "worlds": [
+    "07"
+   ],
+   "audio": null,
+   "example": {
+    "en": "You should rest for twenty minutes.",
+    "th": "เธอควรพักผ่อนยี่สิบนาที"
+   }
+  },
+  {
+   "id": "should",
+   "en": "should",
+   "th": "ควร",
+   "cefr": "A2",
+   "topic": "health",
+   "worlds": [
+    "07"
+   ],
+   "audio": null,
+   "example": {
+    "en": "You should drink some water.",
+    "th": "เธอควรดื่มน้ำ"
+   }
+  },
+  {
+   "id": "healthy",
+   "en": "healthy",
+   "th": "ดีต่อสุขภาพ",
+   "cefr": "A1",
+   "topic": "health",
+   "worlds": [
+    "07"
+   ],
+   "audio": null,
+   "example": {
+    "en": "Vegetables are healthy.",
+    "th": "ผักดีต่อสุขภาพ"
+   }
+  },
+  {
+   "id": "exercise",
+   "en": "exercise",
+   "th": "ออกกำลังกาย",
+   "cefr": "A2",
+   "topic": "health",
+   "worlds": [
+    "07"
+   ],
+   "audio": null,
+   "example": {
+    "en": "I exercise three times a week.",
+    "th": "ฉันออกกำลังกายสัปดาห์ละสามครั้ง"
+   }
+  },
+  {
+   "id": "twice",
+   "en": "twice",
+   "th": "สองครั้ง",
+   "cefr": "A2",
+   "topic": "time",
+   "worlds": [
+    "07"
+   ],
+   "audio": null,
+   "example": {
+    "en": "We play badminton twice a week.",
+    "th": "เราเล่นแบดมินตันสัปดาห์ละสองครั้ง"
+   }
+  },
+  {
+   "id": "rainy",
+   "en": "rainy",
+   "th": "ฝนตก",
+   "cefr": "A1",
+   "topic": "weather",
+   "worlds": [
+    "07"
+   ],
+   "audio": null,
+   "example": {
+    "en": "It's rainy on Wednesday.",
+    "th": "วันพุธฝนตก"
+   }
+  },
+  {
+   "id": "forecast",
+   "en": "forecast",
+   "th": "พยากรณ์อากาศ",
+   "cefr": "A2",
+   "topic": "weather",
+   "worlds": [
+    "07"
+   ],
+   "audio": null,
+   "example": {
+    "en": "Let's look at the forecast.",
+    "th": "ดูพยากรณ์อากาศกัน"
+   }
   }
  ]
 }

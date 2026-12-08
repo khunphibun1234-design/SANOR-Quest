@@ -1,0 +1,860 @@
+{
+ "id": "07",
+ "slug": "sports",
+ "cefr": "A1-A2",
+ "title": {
+  "en": "Healthy Sports Day",
+  "th": "วันกีฬาสุขภาพดี"
+ },
+ "goal": {
+  "en": "Play sports, get help when you feel ill and plan a healthy week.",
+  "th": "เล่นกีฬา ขอความช่วยเหลือเมื่อไม่สบาย และวางแผนสัปดาห์สุขภาพดี"
+ },
+ "places": {
+  "board": {
+   "name": "Weather board",
+   "en": "Forecast",
+   "th": "ป้ายพยากรณ์อากาศ",
+   "icon": "🌦️",
+   "pos": [0, 3, 6.4],
+   "approach": [0, 5.2]
+  },
+  "field": {
+   "name": "Sports field",
+   "en": "Run",
+   "th": "สนามกีฬา",
+   "icon": "🏃",
+   "pos": [0, 2.6, -3.2],
+   "approach": [0, -1.4]
+  },
+  "hall": {
+   "name": "Sports hall",
+   "en": "Badminton",
+   "th": "โรงยิม",
+   "icon": "🏸",
+   "pos": [-7.2, 3.8, -4.4],
+   "approach": [-4.8, -3.8]
+  },
+  "clinic": {
+   "name": "Nurse's room",
+   "en": "Help",
+   "th": "ห้องพยาบาล",
+   "icon": "🩺",
+   "pos": [-7.2, 3.2, 4.2],
+   "approach": [-5, 4]
+  },
+  "canteen": {
+   "name": "Healthy canteen",
+   "en": "Food",
+   "th": "โรงอาหาร",
+   "icon": "🥗",
+   "pos": [7.2, 3.2, 4.2],
+   "approach": [5, 4]
+  },
+  "park": {
+   "name": "Fitness park",
+   "en": "Exercise",
+   "th": "สวนออกกำลังกาย",
+   "icon": "🌳",
+   "pos": [7, 3, -4.4],
+   "approach": [4.8, -4]
+  }
+ },
+ "missionOrder": ["team", "nurse", "week"],
+ "missions": [
+  {
+   "id": "team",
+   "type": "story",
+   "title": {
+    "en": "Sports Day Team",
+    "th": "ทีมวันกีฬาสี"
+   },
+   "icon": "🏅",
+   "summary": {
+    "en": "Choose a sport, warm up with the coach and invite Alex to join your team.",
+    "th": "เลือกกีฬา วอร์มอัพกับโค้ช และชวน Alex มาร่วมทีม"
+   },
+   "stages": [
+    {
+     "id": "choose",
+     "title": "Choose a sport",
+     "subtitle": "At the weather board",
+     "th": "เลือกกีฬา",
+     "target": "board",
+     "go": "Meet Alex at the weather board.",
+     "questions": ["like", "can"]
+    },
+    {
+     "id": "warmup",
+     "title": "Warm up",
+     "subtitle": "On the sports field",
+     "th": "วอร์มอัพ",
+     "target": "field",
+     "go": "Go to the sports field and find the coach.",
+     "questions": ["stretch", "start"]
+    },
+    {
+     "id": "join",
+     "title": "Join a team",
+     "subtitle": "In the sports hall",
+     "th": "เข้าร่วมทีม",
+     "target": "hall",
+     "go": "Go to the sports hall.",
+     "questions": ["invite", "cheer"]
+    },
+    {
+     "id": "profile",
+     "title": "My sports profile",
+     "subtitle": "I like, I can, let's",
+     "th": "โปรไฟล์นักกีฬาของฉัน",
+     "target": "hall",
+     "go": "Write your sports profile in the sports hall.",
+     "questions": []
+    }
+   ],
+   "questions": {
+    "like": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "It's Sports Day! What sport do you like?",
+      "th": "วันนี้วันกีฬาสี คุณชอบกีฬาอะไร"
+     },
+     "prompt": {
+      "en": "Tell Alex the sport you like.",
+      "th": "บอก Alex ว่าคุณชอบกีฬาอะไร"
+     },
+     "hint": {
+      "en": "Use I like + verb-ing.",
+      "th": "ใช้ I like + กริยาเติม -ing"
+     },
+     "why": {
+      "en": "I like playing badminton. uses like + playing",
+      "th": "I like playing badminton. แปลว่า ฉันชอบเล่นแบดมินตัน"
+     },
+     "reply": {
+      "en": "Me too! Badminton is fun."
+     },
+     "choices": [
+      {"en": "I like playing badminton."},
+      {"en": "I like play badminton."},
+      {"en": "I liking badminton."}
+     ],
+     "answer": 0
+    },
+    "can": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "Can you swim?",
+      "th": "คุณว่ายน้ำเป็นไหม"
+     },
+     "prompt": {
+      "en": "Answer Alex's question.",
+      "th": "ตอบคำถามของ Alex"
+     },
+     "hint": {
+      "en": "Answer Can you …? with Yes, I can. or No, I can't.",
+      "th": "ตอบ Can you …? ด้วย Yes, I can. หรือ No, I can't."
+     },
+     "why": {
+      "en": "Yes, I can. is the short answer to Can you …?",
+      "th": "Yes, I can. แปลว่า ใช่ ฉันทำได้"
+     },
+     "reply": {
+      "en": "Great! Let's swim together next week."
+     },
+     "choices": [
+      {"en": "Yes, I can."},
+      {"en": "Yes, I am."},
+      {"en": "Yes, I swim can."}
+     ],
+     "answer": 0
+    },
+    "stretch": {
+     "kind": "listen",
+     "speaker": "Coach",
+     "line": {
+      "en": "Good morning, team! First, touch your toes ten times.",
+      "th": "อรุณสวัสดิ์ทุกคน อันดับแรก ก้มแตะปลายเท้าสิบครั้ง"
+     },
+     "prompt": {
+      "en": "Listen. What does the coach want you to do?",
+      "th": "ฟังแล้วตอบว่าโค้ชให้ทำอะไร"
+     },
+     "hint": {
+      "en": "Listen for touch and ten.",
+      "th": "ฟังคำว่า touch และ ten"
+     },
+     "why": {
+      "en": "touch your toes ten times",
+      "th": "ก้มแตะปลายเท้าสิบครั้ง"
+     },
+     "reply": {
+      "en": "Well done! Now you're ready."
+     },
+     "choices": [
+      {"en": "Touch my toes ten times."},
+      {"en": "Run two laps."},
+      {"en": "Jump five times."}
+     ],
+     "answer": 0
+    },
+    "start": {
+     "kind": "order",
+     "speaker": "Coach",
+     "line": {
+      "en": "Now let's warm up. Tell your friends what to do.",
+      "th": "ทีนี้มาวอร์มอัพกัน บอกเพื่อนๆ ว่าต้องทำอะไร"
+     },
+     "prompt": {
+      "en": "Put the words in order.",
+      "th": "เรียงคำให้ถูก"
+     },
+     "hint": {
+      "en": "Let's + verb …",
+      "th": "Let's + คำกริยา …"
+     },
+     "why": {
+      "en": "Let's run around the field. invites everyone to do it together",
+      "th": "Let's run around the field. แปลว่า มาวิ่งรอบสนามกันเถอะ"
+     },
+     "reply": {
+      "en": "Great! One lap, everyone!"
+     },
+     "tokens": ["Let's", "run", "around", "the", "field."],
+     "answerText": {
+      "en": "Let's run around the field."
+     }
+    },
+    "invite": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "The badminton team needs one more player. I can't play well.",
+      "th": "ทีมแบดมินตันต้องการผู้เล่นอีกหนึ่งคน แต่ฉันเล่นไม่ค่อยเก่ง"
+     },
+     "prompt": {
+      "en": "Invite Alex to join your team.",
+      "th": "ชวน Alex มาร่วมทีมของคุณ"
+     },
+     "hint": {
+      "en": "Why don't you …? and Let's … are friendly invitations.",
+      "th": "Why don't you …? และ Let's … ใช้ชวนอย่างเป็นมิตร"
+     },
+     "why": {
+      "en": "Why don't you join our team? is a kind invitation",
+      "th": "Why don't you join our team? แปลว่า มาร่วมทีมเราไหม"
+     },
+     "reply": {
+      "en": "Really? Thank you! I'll try my best."
+     },
+     "choices": [
+      {"en": "Why don't you join our team?"},
+      {"en": "You can't play. Go home."},
+      {"en": "Why you don't join team?"}
+     ],
+     "answer": 0
+    },
+    "cheer": {
+     "kind": "choice",
+     "speaker": "Coach",
+     "line": {
+      "en": "Alex just missed the shuttlecock. What can you say to help?",
+      "th": "Alex เพิ่งตีลูกขนไก่พลาด คุณจะพูดอะไรเพื่อช่วยให้กำลังใจ"
+     },
+     "prompt": {
+      "en": "Encourage Alex.",
+      "th": "ให้กำลังใจ Alex"
+     },
+     "hint": {
+      "en": "Good teammates say kind words.",
+      "th": "เพื่อนร่วมทีมที่ดีพูดคำที่ให้กำลังใจ"
+     },
+     "why": {
+      "en": "Don't worry. You can do it! encourages a friend",
+      "th": "Don't worry. You can do it! แปลว่า ไม่ต้องห่วง เธอทำได้"
+     },
+     "reply": {
+      "en": "That's the spirit! Great teamwork."
+     },
+     "choices": [
+      {"en": "Don't worry. You can do it!"},
+      {"en": "You are bad at it."},
+      {"en": "Don't worry. You can doing it!"}
+     ],
+     "answer": 0
+    }
+   },
+   "card": {
+    "intro": {
+     "en": "Write your sports profile: 3 sentences.",
+     "th": "เขียนโปรไฟล์นักกีฬาของคุณ 3 ประโยค"
+    },
+    "fields": [
+     {
+      "id": "like",
+      "label": {"en": "1. What sport do you like?", "th": "1. คุณชอบกีฬาอะไร"},
+      "example": {"en": "I like playing football."},
+      "help": {"en": "Start with I like. At least 3 words.", "th": "ขึ้นต้นด้วย I like อย่างน้อย 3 คำ"},
+      "rules": {"minWords": 3, "all": ["^\\s*i\\s+like\\b"]}
+     },
+     {
+      "id": "can",
+      "label": {"en": "2. What can you do?", "th": "2. คุณทำอะไรได้บ้าง"},
+      "example": {"en": "I can run fast."},
+      "help": {"en": "Start with I can. At least 3 words.", "th": "ขึ้นต้นด้วย I can อย่างน้อย 3 คำ"},
+      "rules": {"minWords": 3, "all": ["^\\s*i\\s+can\\b"]}
+     },
+     {
+      "id": "lets",
+      "label": {"en": "3. Invite a friend.", "th": "3. ชวนเพื่อน"},
+      "example": {"en": "Let's play together after school."},
+      "help": {"en": "Start with Let's. At least 3 words.", "th": "ขึ้นต้นด้วย Let's อย่างน้อย 3 คำ"},
+      "rules": {"minWords": 3, "all": ["^\\s*let'?s\\b"]}
+     }
+    ]
+   },
+   "speakPrompt": {
+    "en": "Listen, then say each sentence aloud.",
+    "th": "ฟังแล้วพูดออกเสียงทีละประโยค"
+   },
+   "speaking": [
+    {"en": "I like playing badminton.", "th": "ฉันชอบเล่นแบดมินตัน"},
+    {"en": "Let's run around the field.", "th": "มาวิ่งรอบสนามกันเถอะ"},
+    {"en": "Don't worry. You can do it!", "th": "ไม่ต้องห่วง เธอทำได้"}
+   ]
+  },
+  {
+   "id": "nurse",
+   "type": "story",
+   "title": {
+    "en": "At the School Nurse",
+    "th": "ที่ห้องพยาบาล"
+   },
+   "icon": "🩺",
+   "summary": {
+    "en": "Alex feels ill after the race. Take him to the nurse, say what's wrong and listen to her advice.",
+    "th": "Alex ไม่สบายหลังวิ่งแข่ง พาไปห้องพยาบาล บอกอาการ และฟังคำแนะนำของคุณพยาบาล"
+   },
+   "stages": [
+    {
+     "id": "ill",
+     "title": "Alex feels ill",
+     "subtitle": "On the sports field",
+     "th": "Alex ไม่สบาย",
+     "target": "field",
+     "go": "Alex is on the sports field. Go and see him.",
+     "questions": ["matter", "take"]
+    },
+    {
+     "id": "clinic",
+     "title": "See the nurse",
+     "subtitle": "In the nurse's room",
+     "th": "พบคุณพยาบาล",
+     "target": "clinic",
+     "go": "Take Alex to the nurse's room.",
+     "questions": ["wrong", "advice"]
+    },
+    {
+     "id": "better",
+     "title": "Feel better",
+     "subtitle": "At the healthy canteen",
+     "th": "หายดีขึ้น",
+     "target": "canteen",
+     "go": "Get some water for Alex at the canteen.",
+     "questions": ["should", "shouldnt"]
+    },
+    {
+     "id": "note",
+     "title": "Health advice card",
+     "subtitle": "Problem and advice",
+     "th": "การ์ดคำแนะนำสุขภาพ",
+     "target": "canteen",
+     "go": "Write a health advice card at the canteen.",
+     "questions": []
+    }
+   ],
+   "questions": {
+    "matter": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "Oh… I don't feel well.",
+      "th": "โอ๊ย… ฉันรู้สึกไม่ค่อยสบาย"
+     },
+     "prompt": {
+      "en": "Ask Alex what's wrong.",
+      "th": "ถาม Alex ว่าเป็นอะไร"
+     },
+     "hint": {
+      "en": "What's the matter? asks about a problem.",
+      "th": "What's the matter? ใช้ถามว่าเป็นอะไร"
+     },
+     "why": {
+      "en": "What's the matter? asks what the problem is",
+      "th": "What's the matter? แปลว่า เป็นอะไรหรือเปล่า"
+     },
+     "reply": {
+      "en": "I have a headache, and I feel hot."
+     },
+     "choices": [
+      {"en": "What's the matter?"},
+      {"en": "What matter you?"},
+      {"en": "That's great!"}
+     ],
+     "answer": 0
+    },
+    "take": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "My head really hurts.",
+      "th": "ฉันปวดหัวมากเลย"
+     },
+     "prompt": {
+      "en": "Offer to help Alex.",
+      "th": "เสนอช่วย Alex"
+     },
+     "hint": {
+      "en": "Let me … offers help.",
+      "th": "Let me … ใช้เสนอความช่วยเหลือ"
+     },
+     "why": {
+      "en": "Let me take you to the nurse. offers help",
+      "th": "Let me take you to the nurse. แปลว่า ฉันพาไปหาคุณพยาบาลนะ"
+     },
+     "reply": {
+      "en": "Thank you. You're a good friend."
+     },
+     "choices": [
+      {"en": "Let me take you to the nurse."},
+      {"en": "Let me takes you to nurse."},
+      {"en": "Run another lap!"}
+     ],
+     "answer": 0
+    },
+    "wrong": {
+     "kind": "choice",
+     "speaker": "Nurse",
+     "line": {
+      "en": "Hello. What's wrong with your friend?",
+      "th": "สวัสดีจ้ะ เพื่อนของหนูเป็นอะไร"
+     },
+     "prompt": {
+      "en": "Tell the nurse about Alex.",
+      "th": "บอกคุณพยาบาลเกี่ยวกับอาการของ Alex"
+     },
+     "hint": {
+      "en": "He has a … tells the nurse the problem.",
+      "th": "He has a … ใช้บอกอาการ"
+     },
+     "why": {
+      "en": "He has a headache. uses has for he",
+      "th": "He has a headache. แปลว่า เขาปวดหัว"
+     },
+     "reply": {
+      "en": "I see. Let me check his temperature."
+     },
+     "choices": [
+      {"en": "He has a headache."},
+      {"en": "He have a headache."},
+      {"en": "He is headache."}
+     ],
+     "answer": 0
+    },
+    "advice": {
+     "kind": "listen",
+     "speaker": "Nurse",
+     "line": {
+      "en": "He doesn't have a fever. He should drink some water and rest for twenty minutes.",
+      "th": "เขาไม่มีไข้ เขาควรดื่มน้ำและพักผ่อนยี่สิบนาที"
+     },
+     "prompt": {
+      "en": "Listen. What should Alex do?",
+      "th": "ฟังแล้วตอบว่า Alex ควรทำอะไร"
+     },
+     "hint": {
+      "en": "Listen for should.",
+      "th": "ฟังคำว่า should"
+     },
+     "why": {
+      "en": "drink some water and rest for twenty minutes",
+      "th": "ดื่มน้ำและพักผ่อนยี่สิบนาที"
+     },
+     "reply": {
+      "en": "That's right. He'll feel better soon."
+     },
+     "choices": [
+      {"en": "Drink some water and rest."},
+      {"en": "Run in the race again."},
+      {"en": "Go to the hospital."}
+     ],
+     "answer": 0
+    },
+    "should": {
+     "kind": "order",
+     "speaker": "Alex",
+     "line": {
+      "en": "What did the nurse say? I forgot.",
+      "th": "คุณพยาบาลบอกว่าอะไรนะ ฉันลืมไปแล้ว"
+     },
+     "prompt": {
+      "en": "Put the words in order.",
+      "th": "เรียงคำให้ถูก"
+     },
+     "hint": {
+      "en": "You should + verb …",
+      "th": "You should + คำกริยา …"
+     },
+     "why": {
+      "en": "You should drink some water. gives advice",
+      "th": "You should drink some water. แปลว่า เธอควรดื่มน้ำ"
+     },
+     "reply": {
+      "en": "OK. Water first!"
+     },
+     "tokens": ["You", "should", "drink", "some", "water."],
+     "answerText": {
+      "en": "You should drink some water."
+     }
+    },
+    "shouldnt": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "I feel better now. Can I play football in the hot sun?",
+      "th": "ฉันรู้สึกดีขึ้นแล้ว ไปเล่นฟุตบอลกลางแดดร้อนๆ ได้ไหม"
+     },
+     "prompt": {
+      "en": "Give Alex good advice.",
+      "th": "ให้คำแนะนำที่ดีกับ Alex"
+     },
+     "hint": {
+      "en": "You shouldn't … means don't do it.",
+      "th": "You shouldn't … แปลว่า ไม่ควรทำ"
+     },
+     "why": {
+      "en": "You shouldn't play in the hot sun today. gives advice with shouldn't",
+      "th": "You shouldn't play in the hot sun today. แปลว่า วันนี้เธอไม่ควรเล่นกลางแดดร้อน"
+     },
+     "reply": {
+      "en": "You're right. I'll watch and cheer for you!"
+     },
+     "choices": [
+      {"en": "You shouldn't play in the hot sun today."},
+      {"en": "You should play all day!"},
+      {"en": "You don't should play."}
+     ],
+     "answer": 0
+    }
+   },
+   "card": {
+    "intro": {
+     "en": "Write a health advice card: a problem and two pieces of advice.",
+     "th": "เขียนการ์ดคำแนะนำสุขภาพ: อาการ 1 อย่าง และคำแนะนำ 2 ข้อ"
+    },
+    "fields": [
+     {
+      "id": "problem",
+      "label": {"en": "1. Write a problem.", "th": "1. เขียนอาการ"},
+      "example": {"en": "I have a stomachache."},
+      "help": {"en": "Start with I have a or I feel. At least 3 words.", "th": "ขึ้นต้นด้วย I have a หรือ I feel อย่างน้อย 3 คำ"},
+      "rules": {"minWords": 3, "any": ["^\\s*i\\s+have\\b", "^\\s*i\\s+feel\\b", "^\\s*i'?m\\b"]}
+     },
+     {
+      "id": "should",
+      "label": {"en": "2. What should you do?", "th": "2. ควรทำอะไร"},
+      "example": {"en": "You should rest at home."},
+      "help": {"en": "Use should. At least 3 words.", "th": "ใช้คำว่า should อย่างน้อย 3 คำ"},
+      "rules": {"minWords": 3, "all": ["\\bshould\\b"]}
+     },
+     {
+      "id": "shouldnt",
+      "label": {"en": "3. What shouldn't you do?", "th": "3. ไม่ควรทำอะไร"},
+      "example": {"en": "You shouldn't eat spicy food."},
+      "help": {"en": "Use shouldn't. At least 3 words.", "th": "ใช้คำว่า shouldn't อย่างน้อย 3 คำ"},
+      "rules": {"minWords": 3, "any": ["\\bshouldn'?t\\b", "\\bshould not\\b"]}
+     }
+    ]
+   },
+   "speakPrompt": {
+    "en": "Listen, then say each sentence aloud.",
+    "th": "ฟังแล้วพูดออกเสียงทีละประโยค"
+   },
+   "speaking": [
+    {"en": "What's the matter?", "th": "เป็นอะไรหรือเปล่า"},
+    {"en": "He has a headache.", "th": "เขาปวดหัว"},
+    {"en": "You should drink some water.", "th": "เธอควรดื่มน้ำ"}
+   ]
+  },
+  {
+   "id": "week",
+   "type": "story",
+   "title": {
+    "en": "My Healthy Week",
+    "th": "สัปดาห์สุขภาพดีของฉัน"
+   },
+   "icon": "📅",
+   "summary": {
+    "en": "Choose healthy food, read the weather forecast and plan when to exercise this week.",
+    "th": "เลือกอาหารที่ดีต่อสุขภาพ อ่านพยากรณ์อากาศ และวางแผนออกกำลังกายในสัปดาห์นี้"
+   },
+   "stages": [
+    {
+     "id": "food",
+     "title": "Healthy food",
+     "subtitle": "At the healthy canteen",
+     "th": "อาหารที่ดีต่อสุขภาพ",
+     "target": "canteen",
+     "go": "Have lunch with Alex at the healthy canteen.",
+     "questions": ["plate", "often"]
+    },
+    {
+     "id": "weather",
+     "title": "Check the weather",
+     "subtitle": "At the weather board",
+     "th": "ดูสภาพอากาศ",
+     "target": "board",
+     "go": "Check the forecast at the weather board.",
+     "questions": ["wednesday", "outside"]
+    },
+    {
+     "id": "plan",
+     "title": "Plan your exercise",
+     "subtitle": "In the fitness park",
+     "th": "วางแผนออกกำลังกาย",
+     "target": "park",
+     "go": "Meet the coach in the fitness park.",
+     "questions": ["howoften", "times"]
+    },
+    {
+     "id": "diary",
+     "title": "My healthy week",
+     "subtitle": "Every day, twice a week",
+     "th": "สัปดาห์สุขภาพดีของฉัน",
+     "target": "park",
+     "go": "Write your healthy week plan in the park.",
+     "questions": []
+    }
+   ],
+   "questions": {
+    "plate": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "I'm hungry! Which lunch is healthy?",
+      "th": "หิวแล้ว มื้อกลางวันแบบไหนดีต่อสุขภาพ"
+     },
+     "prompt": {
+      "en": "Choose the healthy lunch.",
+      "th": "เลือกมื้อกลางวันที่ดีต่อสุขภาพ"
+     },
+     "hint": {
+      "en": "Healthy food has vegetables and fruit.",
+      "th": "อาหารที่ดีต่อสุขภาพมีผักและผลไม้"
+     },
+     "why": {
+      "en": "Rice, chicken, vegetables and a banana is a healthy lunch",
+      "th": "ข้าว ไก่ ผัก และกล้วย เป็นมื้อกลางวันที่ดีต่อสุขภาพ"
+     },
+     "reply": {
+      "en": "Good choice! I'll have that too."
+     },
+     "choices": [
+      {"en": "Rice, chicken, vegetables and a banana."},
+      {"en": "Chips, cake and a cola."},
+      {"en": "Three bags of sweets."}
+     ],
+     "answer": 0
+    },
+    "often": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "How often do you eat fruit?",
+      "th": "คุณกินผลไม้บ่อยแค่ไหน"
+     },
+     "prompt": {
+      "en": "Answer Alex's question.",
+      "th": "ตอบคำถามของ Alex"
+     },
+     "hint": {
+      "en": "How often …? asks about every day, once a week …",
+      "th": "How often …? ถามความถี่ เช่น ทุกวัน สัปดาห์ละครั้ง"
+     },
+     "why": {
+      "en": "I eat fruit every day. says how often",
+      "th": "I eat fruit every day. แปลว่า ฉันกินผลไม้ทุกวัน"
+     },
+     "reply": {
+      "en": "Me too. Mangoes are my favourite!"
+     },
+     "choices": [
+      {"en": "I eat fruit every day."},
+      {"en": "I eat fruit yesterday."},
+      {"en": "I every day eat fruit."}
+     ],
+     "answer": 0
+    },
+    "wednesday": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "Let's look at the forecast. What's the weather like on Wednesday?",
+      "th": "ดูพยากรณ์อากาศกัน วันพุธอากาศเป็นอย่างไร"
+     },
+     "prompt": {
+      "en": "Read the forecast and answer.",
+      "th": "อ่านพยากรณ์อากาศแล้วตอบ"
+     },
+     "hint": {
+      "en": "Find Wednesday in the table.",
+      "th": "หาวันพุธในตาราง"
+     },
+     "why": {
+      "en": "It's rainy on Wednesday.",
+      "th": "วันพุธฝนตก"
+     },
+     "reply": {
+      "en": "Then we should play inside on Wednesday."
+     },
+     "choices": [
+      {"en": "It's rainy."},
+      {"en": "It's sunny and hot."},
+      {"en": "It's windy."}
+     ],
+     "answer": 0,
+     "table": {
+      "caption": {"en": "Weather this week", "th": "สภาพอากาศสัปดาห์นี้"},
+      "head": ["Day", "Weather"],
+      "rows": [["Monday", "☀️ sunny"], ["Tuesday", "⛅ cloudy"], ["Wednesday", "🌧️ rainy"], ["Thursday", "🌬️ windy"], ["Friday", "☀️ sunny and hot"]]
+     }
+    },
+    "outside": {
+     "kind": "listen",
+     "speaker": "Coach",
+     "line": {
+      "en": "On Thursday it will be windy but cool. It's a good day to run outside.",
+      "th": "วันพฤหัสบดีลมแรงแต่อากาศเย็นสบาย เป็นวันที่เหมาะจะวิ่งข้างนอก"
+     },
+     "prompt": {
+      "en": "Listen. Which day is good for running outside?",
+      "th": "ฟังแล้วตอบว่าวันไหนเหมาะจะวิ่งข้างนอก"
+     },
+     "hint": {
+      "en": "Listen for the day.",
+      "th": "ฟังชื่อวัน"
+     },
+     "why": {
+      "en": "On Thursday it will be windy but cool.",
+      "th": "วันพฤหัสบดีลมแรงแต่อากาศเย็นสบาย"
+     },
+     "reply": {
+      "en": "Yes! See you on Thursday."
+     },
+     "choices": [
+      {"en": "Thursday."},
+      {"en": "Wednesday."},
+      {"en": "Friday."}
+     ],
+     "answer": 0
+    },
+    "howoften": {
+     "kind": "choice",
+     "speaker": "Coach",
+     "line": {
+      "en": "How often do you exercise?",
+      "th": "หนูออกกำลังกายบ่อยแค่ไหน"
+     },
+     "prompt": {
+      "en": "Answer the coach.",
+      "th": "ตอบโค้ช"
+     },
+     "hint": {
+      "en": "Use a number + times a week.",
+      "th": "ใช้ตัวเลข + times a week"
+     },
+     "why": {
+      "en": "I exercise three times a week. says how often",
+      "th": "I exercise three times a week. แปลว่า ฉันออกกำลังกายสัปดาห์ละสามครั้ง"
+     },
+     "reply": {
+      "en": "Good! Try to move a little every day, too."
+     },
+     "choices": [
+      {"en": "I exercise three times a week."},
+      {"en": "I exercise three time week."},
+      {"en": "I am exercise in three."}
+     ],
+     "answer": 0
+    },
+    "times": {
+     "kind": "order",
+     "speaker": "Alex",
+     "line": {
+      "en": "I want to get fit too. Let's make a plan together!",
+      "th": "ฉันก็อยากแข็งแรงเหมือนกัน มาวางแผนด้วยกันเถอะ"
+     },
+     "prompt": {
+      "en": "Put the words in order.",
+      "th": "เรียงคำให้ถูก"
+     },
+     "hint": {
+      "en": "We play … twice a week.",
+      "th": "We play … twice a week."
+     },
+     "why": {
+      "en": "We play badminton twice a week. puts how often at the end",
+      "th": "We play badminton twice a week. แปลว่า เราเล่นแบดมินตันสัปดาห์ละสองครั้ง"
+     },
+     "reply": {
+      "en": "Deal! Tuesday and Thursday."
+     },
+     "tokens": ["We", "play", "badminton", "twice", "a", "week."],
+     "answerText": {
+      "en": "We play badminton twice a week."
+     }
+    }
+   },
+   "card": {
+    "intro": {
+     "en": "Write your healthy week plan: 3 sentences.",
+     "th": "เขียนแผนสัปดาห์สุขภาพดีของคุณ 3 ประโยค"
+    },
+    "fields": [
+     {
+      "id": "daily",
+      "label": {"en": "1. What do you do every day?", "th": "1. คุณทำอะไรทุกวัน"},
+      "example": {"en": "I eat vegetables every day."},
+      "help": {"en": "Use every day. At least 3 words.", "th": "ใช้ every day อย่างน้อย 3 คำ"},
+      "rules": {"minWords": 3, "all": ["\\bevery\\s+day\\b"]}
+     },
+     {
+      "id": "weekly",
+      "label": {"en": "2. What do you do once, twice or three times a week?", "th": "2. คุณทำอะไรสัปดาห์ละครั้ง สองครั้ง หรือสามครั้ง"},
+      "example": {"en": "I swim twice a week."},
+      "help": {"en": "Use once, twice or … times a week. At least 3 words.", "th": "ใช้ once, twice หรือ … times a week อย่างน้อย 3 คำ"},
+      "rules": {"minWords": 3, "all": ["\\ba\\s+week\\b"]}
+     },
+     {
+      "id": "day",
+      "label": {"en": "3. Choose a day for sport outside.", "th": "3. เลือกวันเล่นกีฬากลางแจ้ง"},
+      "example": {"en": "On Thursday I will run in the park."},
+      "help": {"en": "Start with On + a day. At least 4 words.", "th": "ขึ้นต้นด้วย On + ชื่อวัน อย่างน้อย 4 คำ"},
+      "rules": {"minWords": 4, "all": ["^\\s*on\\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b"]}
+     }
+    ]
+   },
+   "speakPrompt": {
+    "en": "Listen, then say each sentence aloud.",
+    "th": "ฟังแล้วพูดออกเสียงทีละประโยค"
+   },
+   "speaking": [
+    {"en": "I eat fruit every day.", "th": "ฉันกินผลไม้ทุกวัน"},
+    {"en": "It's rainy on Wednesday.", "th": "วันพุธฝนตก"},
+    {"en": "I exercise three times a week.", "th": "ฉันออกกำลังกายสัปดาห์ละสามครั้ง"}
+   ]
+  }
+ ]
+}
