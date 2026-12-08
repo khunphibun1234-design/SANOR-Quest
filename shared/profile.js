@@ -15,15 +15,16 @@ const LEVELS={
  starter:{thai:'show',en:'Starter',th:'ผู้เริ่มต้น',about:'เห็นคำแปลภาษาไทยตลอด',icon:'🌱'},
  explorer:{thai:'tap',en:'Explorer',th:'นักสำรวจ',about:'ซ่อนคำแปลไว้ แตะเพื่อดูเมื่ออยากรู้',icon:'🧭'},
  challenger:{thai:'hide',en:'Challenger',th:'ผู้ท้าชิง',about:'ภาษาอังกฤษล้วน ไม่มีคำแปล',icon:'🏆'}};
+// listed in play order (A1 → A2); the ids stay the map numbers
 const WORLDS={
  '01':{en:'My Home, My Story',th:'บ้านของฉัน เรื่องของฉัน',icon:'🏠',href:'home/'},
  '02':{en:'School of Adventures',th:'โรงเรียนแห่งการผจญภัย',icon:'🏫',href:'school/'},
+ '07':{en:'Healthy Sports Day',th:'วันกีฬาสุขภาพดี',icon:'🏅',href:'sports/'},
  '03':{en:'Phibun Hometown Quest',th:'ภารกิจบ้านเกิดพิบูล',icon:'🏞️',href:'phibun/'},
  '04':{en:'Market & Food Street',th:'ตลาดและถนนอาหาร',icon:'🛒',href:'market/'},
+ '08':{en:'Dream Jobs Day',th:'วันอาชีพในฝัน',icon:'💼',href:'jobs/'},
  '05':{en:'Around the World',th:'รอบโลก',icon:'✈️',href:'travel/'},
  '06':{en:'Future Makers City',th:'เมืองนักสร้างอนาคต',icon:'🤖',href:'future/'},
- '07':{en:'Healthy Sports Day',th:'วันกีฬาสุขภาพดี',icon:'🏅',href:'sports/'},
- '08':{en:'Dream Jobs Day',th:'วันอาชีพในฝัน',icon:'💼',href:'jobs/'},
  review:{en:'Daily Review',th:'ทบทวนประจำวัน',icon:'🔁',href:'review/',bonus:true}};
 // speaking results, best first; adaptive help looks at the last RECENT first-try answers
 const SPEECH_RANK={asr:4,self:3,'not-yet':2,skip:1},RECENT=20;

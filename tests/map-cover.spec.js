@@ -14,8 +14,14 @@ for(const [slug,id,title] of MAPS)test(`Map ${id} cover shows the world, its goa
   await expect(card.locator('#missionCount')).toHaveText('0 of 3 completed');
   await expect(card.locator('#startBtn')).toHaveText('Start mission 1 →');
   const prev=card.locator('.map-nav a[aria-label^="Previous"]'),next=card.locator('.map-nav a[aria-label^="Next"]');
-  await expect(prev).toHaveCount(id==='01'?0:1);await expect(next).toHaveCount(id==='08'?0:1);
+  await expect(prev).toHaveCount(id==='01'?0:1);await expect(next).toHaveCount(id==='06'?0:1);
   expect(errors).toEqual([]);});
+test('the town cards and the cover arrows follow the play order (A1 → A2), keeping the map numbers',async({page})=>{
+  await page.goto('/');
+  expect(await page.locator('#mapCards .art-card').evaluateAll(c=>c.map(x=>x.dataset.map))).toEqual(['01','02','07','03','04','08','05','06']);
+  await page.goto('/school/?quality=low');await page.locator('.map-nav a[aria-label^="Next"]').click();
+  await expect(page).toHaveURL(/\/sports\/$/);await expect(page.locator('.map-no')).toHaveText('Map 07 / 08');
+  await page.locator('.map-nav a[aria-label^="Next"]').click();await expect(page).toHaveURL(/\/phibun\/$/);});
 test('the arrow on the cover goes to the next map',async({page})=>{
   await page.goto('/phibun/?quality=low');
   await page.locator('.map-nav a[aria-label^="Next"]').click();
