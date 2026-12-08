@@ -12,6 +12,7 @@
 | `worlds/05-travel.json` | Map 05: `directions` (เวลา ถามทาง) → `hotel` (เช็กอิน) → `lostbag` (ขอความช่วยเหลือ) |
 | `worlds/06-future.json` | Map 06: `design` (First, then, finally) → `ideas` (เสนอความคิด) → `present` (นำเสนองาน) |
 | `worlds/07-sports.json` | Map 07: `team` (I like / I can / Let's) → `nurse` (What's the matter? · should / shouldn't) → `week` (every day · twice a week · the weather) |
+| `worlds/08-jobs.json` | Map 08: `jobs` (he works / she helps · every day) → `skills` (I'm good at · an artist · must) → `dream` (I want to be · because · I'm going to) |
 | `content.js` | **สร้างอัตโนมัติ** อย่าแก้เอง |
 
 ## แก้เนื้อหาอย่างไร

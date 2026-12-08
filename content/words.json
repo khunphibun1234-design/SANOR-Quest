@@ -1276,7 +1276,8 @@
    "cefr": "A1",
    "topic": "health",
    "worlds": [
-    "07"
+    "07",
+    "08"
    ],
    "audio": null,
    "example": {
@@ -1387,6 +1388,216 @@
    "example": {
     "en": "Let's look at the forecast.",
     "th": "ดูพยากรณ์อากาศกัน"
+   }
+  },
+  {
+   "id": "job",
+   "en": "job",
+   "th": "งาน อาชีพ",
+   "cefr": "A1",
+   "topic": "jobs",
+   "worlds": [
+    "08"
+   ],
+   "audio": null,
+   "example": {
+    "en": "What's your dream job?",
+    "th": "อาชีพในฝันของคุณคืออะไร"
+   }
+  },
+  {
+   "id": "engineer",
+   "en": "engineer",
+   "th": "วิศวกร",
+   "cefr": "A1",
+   "topic": "jobs",
+   "worlds": [
+    "08"
+   ],
+   "audio": null,
+   "example": {
+    "en": "The engineer builds bridges.",
+    "th": "วิศวกรสร้างสะพาน"
+   }
+  },
+  {
+   "id": "chef",
+   "en": "chef",
+   "th": "เชฟ พ่อครัว",
+   "cefr": "A1",
+   "topic": "jobs",
+   "worlds": [
+    "08"
+   ],
+   "audio": null,
+   "example": {
+    "en": "He cooks food for people.",
+    "th": "เขาทำอาหารให้ผู้คน"
+   }
+  },
+  {
+   "id": "hospital",
+   "en": "hospital",
+   "th": "โรงพยาบาล",
+   "cefr": "A1",
+   "topic": "places",
+   "worlds": [
+    "08"
+   ],
+   "audio": null,
+   "example": {
+    "en": "A nurse works at a hospital.",
+    "th": "พยาบาลทำงานที่โรงพยาบาล"
+   }
+  },
+  {
+   "id": "artist",
+   "en": "artist",
+   "th": "ศิลปิน",
+   "cefr": "A1",
+   "topic": "jobs",
+   "worlds": [
+    "08"
+   ],
+   "audio": null,
+   "example": {
+    "en": "You can be an artist.",
+    "th": "คุณเป็นศิลปินได้"
+   }
+  },
+  {
+   "id": "vet",
+   "en": "vet",
+   "th": "สัตวแพทย์",
+   "cefr": "A1",
+   "topic": "jobs",
+   "worlds": [
+    "08"
+   ],
+   "audio": null,
+   "example": {
+    "en": "I want to be a vet.",
+    "th": "ฉันอยากเป็นสัตวแพทย์"
+   }
+  },
+  {
+   "id": "doctor",
+   "en": "doctor",
+   "th": "หมอ แพทย์",
+   "cefr": "A1",
+   "topic": "jobs",
+   "worlds": [
+    "08"
+   ],
+   "audio": null,
+   "example": {
+    "en": "I want to be a doctor.",
+    "th": "ฉันอยากเป็นหมอ"
+   }
+  },
+  {
+   "id": "good-at",
+   "en": "good at",
+   "th": "เก่ง ถนัด",
+   "cefr": "A1",
+   "topic": "skills",
+   "worlds": [
+    "08"
+   ],
+   "audio": null,
+   "example": {
+    "en": "I'm good at drawing.",
+    "th": "ฉันวาดรูปเก่ง"
+   }
+  },
+  {
+   "id": "must",
+   "en": "must",
+   "th": "ต้อง",
+   "cefr": "A2",
+   "topic": "rules",
+   "worlds": [
+    "08"
+   ],
+   "audio": null,
+   "example": {
+    "en": "You must wear safety glasses.",
+    "th": "คุณต้องใส่แว่นนิรภัย"
+   }
+  },
+  {
+   "id": "safety",
+   "en": "safety",
+   "th": "ความปลอดภัย",
+   "cefr": "A2",
+   "topic": "rules",
+   "worlds": [
+    "08"
+   ],
+   "audio": null,
+   "example": {
+    "en": "Safety first at work.",
+    "th": "ความปลอดภัยมาก่อนในการทำงาน"
+   }
+  },
+  {
+   "id": "every-day",
+   "en": "every day",
+   "th": "ทุกวัน",
+   "cefr": "A1",
+   "topic": "time",
+   "worlds": [
+    "08"
+   ],
+   "audio": null,
+   "example": {
+    "en": "She helps people every day.",
+    "th": "เธอช่วยเหลือผู้คนทุกวัน"
+   }
+  },
+  {
+   "id": "going-to",
+   "en": "going to",
+   "th": "จะ (วางแผนไว้)",
+   "cefr": "A2",
+   "topic": "plans",
+   "worlds": [
+    "08"
+   ],
+   "audio": null,
+   "example": {
+    "en": "I'm going to study hard.",
+    "th": "ฉันจะเรียนอย่างตั้งใจ"
+   }
+  },
+  {
+   "id": "dream",
+   "en": "dream",
+   "th": "ความฝัน",
+   "cefr": "A1",
+   "topic": "jobs",
+   "worlds": [
+    "08"
+   ],
+   "audio": null,
+   "example": {
+    "en": "This is my dream job.",
+    "th": "นี่คืออาชีพในฝันของฉัน"
+   }
+  },
+  {
+   "id": "talk",
+   "en": "talk",
+   "th": "การพูด การเสวนา",
+   "cefr": "A1",
+   "topic": "school",
+   "worlds": [
+    "08"
+   ],
+   "audio": null,
+   "example": {
+    "en": "Thank you for listening to my talk.",
+    "th": "ขอบคุณที่ฟังการพูดของฉัน"
    }
   }
  ]

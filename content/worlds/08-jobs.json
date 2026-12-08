@@ -1,0 +1,1215 @@
+{
+ "id": "08",
+ "slug": "jobs",
+ "cefr": "A1-A2",
+ "title": {
+  "en": "Dream Jobs Day",
+  "th": "วันอาชีพในฝัน"
+ },
+ "goal": {
+  "en": "Meet people at work, talk about your skills and share your dream job.",
+  "th": "พบผู้คนในที่ทำงาน พูดถึงความสามารถ และเล่าอาชีพในฝันของคุณ"
+ },
+ "places": {
+  "board": {
+   "name": "Job fair map",
+   "en": "Map",
+   "th": "แผนผังงานอาชีพ",
+   "icon": "🗺️",
+   "pos": [
+    0,
+    3,
+    6.4
+   ],
+   "approach": [
+    0,
+    5.2
+   ]
+  },
+  "health": {
+   "name": "Nurse's booth",
+   "en": "Nurse",
+   "th": "บูธพยาบาล",
+   "icon": "🩺",
+   "pos": [
+    -7.2,
+    3.8,
+    -4.4
+   ],
+   "approach": [
+    -4.8,
+    -3.8
+   ]
+  },
+  "workshop": {
+   "name": "Engineer's booth",
+   "en": "Engineer",
+   "th": "บูธวิศวกร",
+   "icon": "👷",
+   "pos": [
+    7.2,
+    3.8,
+    -4.4
+   ],
+   "approach": [
+    4.8,
+    -3.8
+   ]
+  },
+  "kitchen": {
+   "name": "Chef's kitchen",
+   "en": "Chef",
+   "th": "ครัวของเชฟ",
+   "icon": "🍳",
+   "pos": [
+    -7.2,
+    3.2,
+    4.2
+   ],
+   "approach": [
+    -5,
+    4
+   ]
+  },
+  "studio": {
+   "name": "Art studio",
+   "en": "Artist",
+   "th": "สตูดิโอศิลปะ",
+   "icon": "🎨",
+   "pos": [
+    7.2,
+    3.2,
+    4.2
+   ],
+   "approach": [
+    5,
+    4
+   ]
+  },
+  "stage": {
+   "name": "Talk stage",
+   "en": "Talks",
+   "th": "เวทีเสวนา",
+   "icon": "🎤",
+   "pos": [
+    0,
+    3.2,
+    -5.8
+   ],
+   "approach": [
+    0,
+    -3.6
+   ]
+  }
+ },
+ "missionOrder": [
+  "jobs",
+  "skills",
+  "dream"
+ ],
+ "missions": [
+  {
+   "id": "jobs",
+   "type": "story",
+   "title": {
+    "en": "Job Fair Explorer",
+    "th": "นักสำรวจงานอาชีพ"
+   },
+   "icon": "🔎",
+   "summary": {
+    "en": "Read the job fair map, meet a nurse and a chef, and find out what they do every day.",
+    "th": "อ่านแผนผังงาน พบพยาบาลและเชฟ แล้วค้นหาว่าพวกเขาทำอะไรทุกวัน"
+   },
+   "stages": [
+    {
+     "id": "map",
+     "title": "Read the map",
+     "subtitle": "At the job fair gate",
+     "th": "อ่านแผนผัง",
+     "target": "board",
+     "go": "Meet Alex at the job fair map.",
+     "questions": [
+      "whatjob",
+      "where"
+     ]
+    },
+    {
+     "id": "nurse",
+     "title": "Meet a nurse",
+     "subtitle": "At the nurse's booth",
+     "th": "พบพยาบาล",
+     "target": "health",
+     "go": "Go to the nurse's booth.",
+     "questions": [
+      "ask",
+      "every"
+     ]
+    },
+    {
+     "id": "chef",
+     "title": "Meet a chef",
+     "subtitle": "In the chef's kitchen",
+     "th": "พบเชฟ",
+     "target": "kitchen",
+     "go": "Go to the chef's kitchen.",
+     "questions": [
+      "cooks",
+      "start"
+     ]
+    },
+    {
+     "id": "jobcard",
+     "title": "My job card",
+     "subtitle": "He is, he works, he …s",
+     "th": "บัตรอาชีพของฉัน",
+     "target": "kitchen",
+     "go": "Write a job card in the kitchen.",
+     "questions": []
+    }
+   ],
+   "questions": {
+    "whatjob": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "Welcome to Dream Jobs Day! Look at the map. What does a nurse do?",
+      "th": "ยินดีต้อนรับสู่วันอาชีพในฝัน ดูแผนผังสิ พยาบาลทำอะไร"
+     },
+     "prompt": {
+      "en": "Answer Alex.",
+      "th": "ตอบ Alex"
+     },
+     "hint": {
+      "en": "He or she + verb with -s.",
+      "th": "He หรือ she + กริยาเติม -s"
+     },
+     "why": {
+      "en": "A nurse looks after sick people. uses looks with -s",
+      "th": "A nurse looks after sick people. แปลว่า พยาบาลดูแลคนป่วย"
+     },
+     "reply": {
+      "en": "Right! Let's go and meet one."
+     },
+     "choices": [
+      {
+       "en": "A nurse looks after sick people."
+      },
+      {
+       "en": "A nurse look after sick people."
+      },
+      {
+       "en": "A nurse looking after sick people."
+      }
+     ],
+     "answer": 0
+    },
+    "where": {
+     "kind": "listen",
+     "speaker": "Alex",
+     "line": {
+      "en": "The chef works in the kitchen next to the gate. The engineer works in the blue tent at the back.",
+      "th": "เชฟทำงานในครัวข้างประตู วิศวกรทำงานในเต็นท์สีฟ้าด้านหลัง"
+     },
+     "prompt": {
+      "en": "Listen. Where does the chef work?",
+      "th": "ฟังแล้วตอบว่าเชฟทำงานที่ไหน"
+     },
+     "hint": {
+      "en": "Listen for chef and works.",
+      "th": "ฟังคำว่า chef และ works"
+     },
+     "why": {
+      "en": "The chef works in the kitchen.",
+      "th": "เชฟทำงานในครัว"
+     },
+     "reply": {
+      "en": "Good listening! Let's visit them all."
+     },
+     "choices": [
+      {
+       "en": "In the kitchen."
+      },
+      {
+       "en": "In the blue tent."
+      },
+      {
+       "en": "On the stage."
+      }
+     ],
+     "answer": 0
+    },
+    "ask": {
+     "kind": "choice",
+     "speaker": "Nurse",
+     "line": {
+      "en": "Hello! I'm a nurse. Ask me about my job.",
+      "th": "สวัสดี ฉันเป็นพยาบาล ถามเกี่ยวกับงานของฉันได้เลย"
+     },
+     "prompt": {
+      "en": "Ask a good question.",
+      "th": "ถามคำถามที่ถูกต้อง"
+     },
+     "hint": {
+      "en": "What do you … every day?",
+      "th": "What do you … every day?"
+     },
+     "why": {
+      "en": "What do you do every day? asks about a daily routine",
+      "th": "What do you do every day? แปลว่า คุณทำอะไรทุกวัน"
+     },
+     "reply": {
+      "en": "I check how people feel and help the doctors."
+     },
+     "choices": [
+      {
+       "en": "What do you do every day?"
+      },
+      {
+       "en": "What you do every day?"
+      },
+      {
+       "en": "What does you do every day?"
+      }
+     ],
+     "answer": 0
+    },
+    "every": {
+     "kind": "order",
+     "speaker": "Nurse",
+     "line": {
+      "en": "I also teach children to wash their hands. Now tell Alex about my job.",
+      "th": "ฉันยังสอนเด็กๆ ให้ล้างมือด้วย ทีนี้เล่าให้ Alex ฟังเกี่ยวกับงานของฉัน"
+     },
+     "prompt": {
+      "en": "Put the words in order.",
+      "th": "เรียงคำให้ถูก"
+     },
+     "hint": {
+      "en": "She helps …",
+      "th": "She helps …"
+     },
+     "why": {
+      "en": "She helps people every day. uses helps with -s",
+      "th": "She helps people every day. แปลว่า เธอช่วยเหลือผู้คนทุกวัน"
+     },
+     "reply": {
+      "en": "That's right. Helping people is the best part!"
+     },
+     "tokens": [
+      "She",
+      "helps",
+      "people",
+      "every",
+      "day."
+     ],
+     "answerText": {
+      "en": "She helps people every day."
+     }
+    },
+    "cooks": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "Look at the chef! What does the chef do?",
+      "th": "ดูเชฟสิ เชฟทำอะไร"
+     },
+     "prompt": {
+      "en": "Answer Alex.",
+      "th": "ตอบ Alex"
+     },
+     "hint": {
+      "en": "He + verb with -s.",
+      "th": "He + กริยาเติม -s"
+     },
+     "why": {
+      "en": "He cooks food for people. uses cooks with -s",
+      "th": "He cooks food for people. แปลว่า เขาทำอาหารให้ผู้คน"
+     },
+     "reply": {
+      "en": "Mmm, it smells good!"
+     },
+     "choices": [
+      {
+       "en": "He cooks food for people."
+      },
+      {
+       "en": "He cook food for people."
+      },
+      {
+       "en": "He is cook food for people."
+      }
+     ],
+     "answer": 0
+    },
+    "start": {
+     "kind": "listen",
+     "speaker": "Chef",
+     "line": {
+      "en": "I start work at six o'clock in the morning and I finish at two in the afternoon.",
+      "th": "ฉันเริ่มงานตอนหกโมงเช้า และเลิกงานตอนบ่ายสองโมง"
+     },
+     "prompt": {
+      "en": "Listen. When does the chef start work?",
+      "th": "ฟังแล้วตอบว่าเชฟเริ่มงานกี่โมง"
+     },
+     "hint": {
+      "en": "Listen for start.",
+      "th": "ฟังคำว่า start"
+     },
+     "why": {
+      "en": "The chef starts work at six o'clock in the morning.",
+      "th": "เชฟเริ่มงานตอนหกโมงเช้า"
+     },
+     "reply": {
+      "en": "Yes! Chefs get up very early."
+     },
+     "choices": [
+      {
+       "en": "At six o'clock in the morning."
+      },
+      {
+       "en": "At two in the afternoon."
+      },
+      {
+       "en": "At six o'clock in the evening."
+      }
+     ],
+     "answer": 0
+    }
+   },
+   "card": {
+    "intro": {
+     "en": "Write a job card about a person you met: 3 sentences.",
+     "th": "เขียนบัตรอาชีพเกี่ยวกับคนที่คุณพบ 3 ประโยค"
+    },
+    "fields": [
+     {
+      "id": "is",
+      "label": {
+       "en": "1. What is his or her job?",
+       "th": "1. เขาหรือเธอทำอาชีพอะไร"
+      },
+      "example": {
+       "en": "She is a nurse."
+      },
+      "help": {
+       "en": "Start with He is or She is. At least 3 words.",
+       "th": "ขึ้นต้นด้วย He is หรือ She is อย่างน้อย 3 คำ"
+      },
+      "rules": {
+       "minWords": 3,
+       "all": [
+        "^\\s*(he|she)\\s+is\\s+an?\\b"
+       ]
+      }
+     },
+     {
+      "id": "works",
+      "label": {
+       "en": "2. Where does he or she work?",
+       "th": "2. เขาหรือเธอทำงานที่ไหน"
+      },
+      "example": {
+       "en": "She works at a hospital."
+      },
+      "help": {
+       "en": "Start with He works or She works. At least 3 words.",
+       "th": "ขึ้นต้นด้วย He works หรือ She works อย่างน้อย 3 คำ"
+      },
+      "rules": {
+       "minWords": 3,
+       "all": [
+        "^\\s*(he|she)\\s+works\\b"
+       ]
+      }
+     },
+     {
+      "id": "every",
+      "label": {
+       "en": "3. What does he or she do every day?",
+       "th": "3. เขาหรือเธอทำอะไรทุกวัน"
+      },
+      "example": {
+       "en": "She helps people every day."
+      },
+      "help": {
+       "en": "Use every day. At least 4 words.",
+       "th": "ใช้ every day อย่างน้อย 4 คำ"
+      },
+      "rules": {
+       "minWords": 4,
+       "all": [
+        "\\bevery\\s+day\\b"
+       ]
+      }
+     }
+    ]
+   },
+   "speakPrompt": {
+    "en": "Listen, then say each sentence aloud.",
+    "th": "ฟังแล้วพูดออกเสียงทีละประโยค"
+   },
+   "speaking": [
+    {
+     "en": "A nurse looks after sick people.",
+     "th": "พยาบาลดูแลคนป่วย"
+    },
+    {
+     "en": "What do you do every day?",
+     "th": "คุณทำอะไรทุกวัน"
+    },
+    {
+     "en": "He cooks food for people.",
+     "th": "เขาทำอาหารให้ผู้คน"
+    }
+   ]
+  },
+  {
+   "id": "skills",
+   "type": "story",
+   "title": {
+    "en": "What Are You Good At?",
+    "th": "คุณเก่งเรื่องอะไร"
+   },
+   "icon": "💡",
+   "summary": {
+    "en": "Find a job for Alex, visit the engineer and help in a busy kitchen.",
+    "th": "หางานที่เหมาะกับ Alex ไปพบวิศวกร และช่วยงานในครัวที่วุ่นวาย"
+   },
+   "stages": [
+    {
+     "id": "studio",
+     "title": "Talk about skills",
+     "subtitle": "In the art studio",
+     "th": "พูดถึงความสามารถ",
+     "target": "studio",
+     "go": "Go to the art studio with Alex.",
+     "questions": [
+      "goodat",
+      "artist"
+     ]
+    },
+    {
+     "id": "engineer",
+     "title": "Meet an engineer",
+     "subtitle": "At the engineer's booth",
+     "th": "พบวิศวกร",
+     "target": "workshop",
+     "go": "Go to the engineer's booth.",
+     "questions": [
+      "maths",
+      "rule"
+     ]
+    },
+    {
+     "id": "help",
+     "title": "Help the chef",
+     "subtitle": "In the chef's kitchen",
+     "th": "ช่วยเชฟ",
+     "target": "kitchen",
+     "go": "The kitchen is busy. Go and help!",
+     "questions": [
+      "offer",
+      "fast"
+     ]
+    },
+    {
+     "id": "skillcard",
+     "title": "My skills card",
+     "subtitle": "I'm good at, I like, I can be",
+     "th": "บัตรความสามารถของฉัน",
+     "target": "kitchen",
+     "go": "Write your skills card in the kitchen.",
+     "questions": []
+    }
+   ],
+   "questions": {
+    "goodat": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "I love this studio! What are you good at?",
+      "th": "ฉันชอบสตูดิโอนี้มาก คุณเก่งเรื่องอะไร"
+     },
+     "prompt": {
+      "en": "Answer Alex.",
+      "th": "ตอบ Alex"
+     },
+     "hint": {
+      "en": "I'm good at + verb-ing.",
+      "th": "I'm good at + กริยาเติม -ing"
+     },
+     "why": {
+      "en": "I'm good at drawing. uses good at + drawing",
+      "th": "I'm good at drawing. แปลว่า ฉันวาดรูปเก่ง"
+     },
+     "reply": {
+      "en": "Cool! Can you draw me later?"
+     },
+     "choices": [
+      {
+       "en": "I'm good at drawing."
+      },
+      {
+       "en": "I'm good in draw."
+      },
+      {
+       "en": "I good at drawing."
+      }
+     ],
+     "answer": 0
+    },
+    "artist": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "I love painting pictures and colours. What job is good for me?",
+      "th": "ฉันชอบวาดภาพระบายสีมาก อาชีพอะไรเหมาะกับฉัน"
+     },
+     "prompt": {
+      "en": "Give Alex an idea.",
+      "th": "เสนอความคิดให้ Alex"
+     },
+     "hint": {
+      "en": "Use an before a vowel sound: an artist.",
+      "th": "ใช้ an หน้าคำที่ขึ้นต้นด้วยเสียงสระ: an artist"
+     },
+     "why": {
+      "en": "You can be an artist. uses an before artist",
+      "th": "You can be an artist. แปลว่า คุณเป็นศิลปินได้"
+     },
+     "reply": {
+      "en": "An artist! That's my dream job."
+     },
+     "choices": [
+      {
+       "en": "You can be an artist."
+      },
+      {
+       "en": "You can be a artist."
+      },
+      {
+       "en": "You can an artist."
+      }
+     ],
+     "answer": 0
+    },
+    "maths": {
+     "kind": "listen",
+     "speaker": "Engineer",
+     "line": {
+      "en": "Hi! I'm an engineer. I'm good at maths and I like building bridges.",
+      "th": "สวัสดี ฉันเป็นวิศวกร ฉันเก่งคณิตศาสตร์และชอบสร้างสะพาน"
+     },
+     "prompt": {
+      "en": "Listen. What is the engineer good at?",
+      "th": "ฟังแล้วตอบว่าวิศวกรเก่งเรื่องอะไร"
+     },
+     "hint": {
+      "en": "Listen for good at.",
+      "th": "ฟังคำว่า good at"
+     },
+     "why": {
+      "en": "The engineer is good at maths.",
+      "th": "วิศวกรเก่งคณิตศาสตร์"
+     },
+     "reply": {
+      "en": "That's right. Numbers help us build strong bridges."
+     },
+     "choices": [
+      {
+       "en": "Maths."
+      },
+      {
+       "en": "Music."
+      },
+      {
+       "en": "Cooking."
+      }
+     ],
+     "answer": 0
+    },
+    "rule": {
+     "kind": "choice",
+     "speaker": "Engineer",
+     "line": {
+      "en": "Engineers must be careful. Which rule is right at a building site?",
+      "th": "วิศวกรต้องระมัดระวัง กฎในไซต์ก่อสร้างข้อไหนถูก"
+     },
+     "prompt": {
+      "en": "Choose the right rule.",
+      "th": "เลือกกฎที่ถูกต้อง"
+     },
+     "hint": {
+      "en": "must = you have to do it.",
+      "th": "must แปลว่า ต้องทำ"
+     },
+     "why": {
+      "en": "You must wear a hard hat. keeps your head safe",
+      "th": "You must wear a hard hat. แปลว่า คุณต้องสวมหมวกนิรภัย"
+     },
+     "reply": {
+      "en": "Good! Safety first at work."
+     },
+     "choices": [
+      {
+       "en": "You must wear a hard hat."
+      },
+      {
+       "en": "You must play with the tools."
+      },
+      {
+       "en": "You must wears a hard hat."
+      }
+     ],
+     "answer": 0
+    },
+    "offer": {
+     "kind": "choice",
+     "speaker": "Chef",
+     "line": {
+      "en": "Oh no, lunch time is so busy! I have too many plates.",
+      "th": "แย่แล้ว ช่วงพักกลางวันวุ่นมาก ฉันมีจานเยอะเกินไป"
+     },
+     "prompt": {
+      "en": "Offer to help the chef.",
+      "th": "เสนอช่วยเชฟ"
+     },
+     "hint": {
+      "en": "Can I …? is a polite offer.",
+      "th": "Can I …? ใช้เสนอความช่วยเหลืออย่างสุภาพ"
+     },
+     "why": {
+      "en": "Can I help you? is a polite offer",
+      "th": "Can I help you? แปลว่า ให้ฉันช่วยไหม"
+     },
+     "reply": {
+      "en": "Yes, please! Can you carry these plates?"
+     },
+     "choices": [
+      {
+       "en": "Can I help you?"
+      },
+      {
+       "en": "You help me?"
+      },
+      {
+       "en": "Can I helping you?"
+      }
+     ],
+     "answer": 0
+    },
+    "fast": {
+     "kind": "order",
+     "speaker": "Chef",
+     "line": {
+      "en": "Thank you! Chefs work in a team. Tell Alex one thing a chef must do.",
+      "th": "ขอบคุณนะ เชฟทำงานเป็นทีม บอก Alex ว่าเชฟต้องทำอะไรหนึ่งอย่าง"
+     },
+     "prompt": {
+      "en": "Put the words in order.",
+      "th": "เรียงคำให้ถูก"
+     },
+     "hint": {
+      "en": "A chef must …",
+      "th": "A chef must …"
+     },
+     "why": {
+      "en": "A chef must work fast. uses must + verb",
+      "th": "A chef must work fast. แปลว่า เชฟต้องทำงานเร็ว"
+     },
+     "reply": {
+      "en": "Exactly! Fast and careful."
+     },
+     "tokens": [
+      "A",
+      "chef",
+      "must",
+      "work",
+      "fast."
+     ],
+     "answerText": {
+      "en": "A chef must work fast."
+     }
+    }
+   },
+   "card": {
+    "intro": {
+     "en": "Write your skills card: 3 sentences.",
+     "th": "เขียนบัตรความสามารถของคุณ 3 ประโยค"
+    },
+    "fields": [
+     {
+      "id": "good",
+      "label": {
+       "en": "1. What are you good at?",
+       "th": "1. คุณเก่งเรื่องอะไร"
+      },
+      "example": {
+       "en": "I'm good at singing."
+      },
+      "help": {
+       "en": "Start with I'm good at. At least 4 words.",
+       "th": "ขึ้นต้นด้วย I'm good at อย่างน้อย 4 คำ"
+      },
+      "rules": {
+       "minWords": 4,
+       "all": [
+        "^\\s*(i'?m|i\\s+am)\\s+good\\s+at\\b"
+       ]
+      }
+     },
+     {
+      "id": "like",
+      "label": {
+       "en": "2. What do you like?",
+       "th": "2. คุณชอบอะไร"
+      },
+      "example": {
+       "en": "I like helping people."
+      },
+      "help": {
+       "en": "Start with I like. At least 3 words.",
+       "th": "ขึ้นต้นด้วย I like อย่างน้อย 3 คำ"
+      },
+      "rules": {
+       "minWords": 3,
+       "all": [
+        "^\\s*i\\s+like\\b"
+       ]
+      }
+     },
+     {
+      "id": "canbe",
+      "label": {
+       "en": "3. What job can you do?",
+       "th": "3. คุณทำอาชีพอะไรได้"
+      },
+      "example": {
+       "en": "I can be a singer."
+      },
+      "help": {
+       "en": "Start with I can be a or an. At least 4 words.",
+       "th": "ขึ้นต้นด้วย I can be a หรือ an อย่างน้อย 4 คำ"
+      },
+      "rules": {
+       "minWords": 4,
+       "all": [
+        "^\\s*i\\s+can\\s+be\\s+an?\\b"
+       ]
+      }
+     }
+    ]
+   },
+   "speakPrompt": {
+    "en": "Listen, then say each sentence aloud.",
+    "th": "ฟังแล้วพูดออกเสียงทีละประโยค"
+   },
+   "speaking": [
+    {
+     "en": "I'm good at drawing.",
+     "th": "ฉันวาดรูปเก่ง"
+    },
+    {
+     "en": "You must wear a hard hat.",
+     "th": "คุณต้องสวมหมวกนิรภัย"
+    },
+    {
+     "en": "Can I help you?",
+     "th": "ให้ฉันช่วยไหม"
+    }
+   ]
+  },
+  {
+   "id": "dream",
+   "type": "story",
+   "title": {
+    "en": "My Dream Job Talk",
+    "th": "เล่าอาชีพในฝันของฉัน"
+   },
+   "icon": "🎤",
+   "summary": {
+    "en": "Say what you want to be and why, plan your day and give a short talk on the stage.",
+    "th": "บอกว่าอยากเป็นอะไรเพราะอะไร วางแผนวันของคุณ และพูดสั้นๆ บนเวที"
+   },
+   "stages": [
+    {
+     "id": "want",
+     "title": "Share your dream",
+     "subtitle": "At the nurse's booth",
+     "th": "บอกความฝัน",
+     "target": "health",
+     "go": "Go back to the nurse's booth.",
+     "questions": [
+      "want",
+      "because"
+     ]
+    },
+    {
+     "id": "plan",
+     "title": "Plan your day",
+     "subtitle": "At the job fair map",
+     "th": "วางแผนวันของคุณ",
+     "target": "board",
+     "go": "Read the talk times on the job fair map.",
+     "questions": [
+      "schedule",
+      "going"
+     ]
+    },
+    {
+     "id": "talk",
+     "title": "Give your talk",
+     "subtitle": "On the talk stage",
+     "th": "พูดบนเวที",
+     "target": "stage",
+     "go": "Go to the talk stage. It's your turn!",
+     "questions": [
+      "hello",
+      "thanks"
+     ]
+    },
+    {
+     "id": "dreamcard",
+     "title": "My dream job",
+     "subtitle": "I want to be, because, I'm going to",
+     "th": "อาชีพในฝันของฉัน",
+     "target": "stage",
+     "go": "Write your dream job card on the stage.",
+     "questions": []
+    }
+   ],
+   "questions": {
+    "want": {
+     "kind": "choice",
+     "speaker": "Nurse",
+     "line": {
+      "en": "Welcome back! Tell me, what do you want to be?",
+      "th": "ยินดีต้อนรับกลับมา บอกหน่อยสิ คุณอยากเป็นอะไร"
+     },
+     "prompt": {
+      "en": "Answer the nurse.",
+      "th": "ตอบพยาบาล"
+     },
+     "hint": {
+      "en": "I want to be a/an …",
+      "th": "I want to be a/an …"
+     },
+     "why": {
+      "en": "I want to be a doctor. uses want to be",
+      "th": "I want to be a doctor. แปลว่า ฉันอยากเป็นหมอ"
+     },
+     "reply": {
+      "en": "A doctor! Doctors and nurses work together."
+     },
+     "choices": [
+      {
+       "en": "I want to be a doctor."
+      },
+      {
+       "en": "I want be a doctor."
+      },
+      {
+       "en": "I want to a doctor."
+      }
+     ],
+     "answer": 0
+    },
+    "because": {
+     "kind": "listen",
+     "speaker": "Alex",
+     "line": {
+      "en": "I want to be a vet because I love animals. I have two cats and a dog.",
+      "th": "ฉันอยากเป็นสัตวแพทย์เพราะฉันรักสัตว์ ฉันมีแมวสองตัวและสุนัขหนึ่งตัว"
+     },
+     "prompt": {
+      "en": "Listen. Why does Alex want to be a vet?",
+      "th": "ฟังแล้วตอบว่าทำไม Alex อยากเป็นสัตวแพทย์"
+     },
+     "hint": {
+      "en": "Listen for because.",
+      "th": "ฟังคำว่า because"
+     },
+     "why": {
+      "en": "Alex wants to be a vet because he loves animals.",
+      "th": "Alex อยากเป็นสัตวแพทย์เพราะเขารักสัตว์"
+     },
+     "reply": {
+      "en": "Yes! Animals are my best friends."
+     },
+     "choices": [
+      {
+       "en": "Because he loves animals."
+      },
+      {
+       "en": "Because he loves cooking."
+      },
+      {
+       "en": "Because he has a car."
+      }
+     ],
+     "answer": 0
+    },
+    "schedule": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "Let's see a talk before your turn. What time is the engineer's talk?",
+      "th": "ไปฟังเสวนาก่อนถึงตาคุณกันเถอะ การเสวนาของวิศวกรกี่โมง"
+     },
+     "prompt": {
+      "en": "Read the table and answer.",
+      "th": "อ่านตารางแล้วตอบ"
+     },
+     "hint": {
+      "en": "Find Engineer in the table.",
+      "th": "หาคำว่า Engineer ในตาราง"
+     },
+     "why": {
+      "en": "The engineer's talk is at half past ten.",
+      "th": "การเสวนาของวิศวกรเวลาสิบโมงครึ่ง"
+     },
+     "reply": {
+      "en": "Great, we have time!"
+     },
+     "choices": [
+      {
+       "en": "At half past ten."
+      },
+      {
+       "en": "At half past nine."
+      },
+      {
+       "en": "At one o'clock."
+      }
+     ],
+     "answer": 0,
+     "table": {
+      "caption": {
+       "en": "Career talks today",
+       "th": "การเสวนาอาชีพวันนี้"
+      },
+      "head": [
+       "Time",
+       "Talk",
+       "Place"
+      ],
+      "rows": [
+       [
+        "9:30",
+        "🩺 Nurse",
+        "Nurse's booth"
+       ],
+       [
+        "10:30",
+        "👷 Engineer",
+        "Engineer's booth"
+       ],
+       [
+        "11:30",
+        "🎨 Artist",
+        "Art studio"
+       ],
+       [
+        "1:00",
+        "🍳 Chef",
+        "Chef's kitchen"
+       ]
+      ]
+     }
+    },
+    "going": {
+     "kind": "order",
+     "speaker": "Alex",
+     "line": {
+      "en": "Our plan is ready. Tell me what you are going to do.",
+      "th": "แผนของเราพร้อมแล้ว บอกฉันหน่อยว่าคุณจะทำอะไร"
+     },
+     "prompt": {
+      "en": "Put the words in order.",
+      "th": "เรียงคำให้ถูก"
+     },
+     "hint": {
+      "en": "I'm going to + verb …",
+      "th": "I'm going to + คำกริยา …"
+     },
+     "why": {
+      "en": "I'm going to see the engineer's talk. is a plan",
+      "th": "I'm going to see the engineer's talk. แปลว่า ฉันจะไปดูการเสวนาของวิศวกร"
+     },
+     "reply": {
+      "en": "Me too! Then it's your turn on the stage."
+     },
+     "tokens": [
+      "I'm",
+      "going",
+      "to",
+      "see",
+      "the",
+      "engineer's",
+      "talk."
+     ],
+     "answerText": {
+      "en": "I'm going to see the engineer's talk."
+     }
+    },
+    "hello": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "Everyone is waiting. How do you start your talk?",
+      "th": "ทุกคนกำลังรอ คุณจะเริ่มพูดอย่างไร"
+     },
+     "prompt": {
+      "en": "Choose a good start.",
+      "th": "เลือกการเริ่มต้นที่ดี"
+     },
+     "hint": {
+      "en": "Say hello and your name first.",
+      "th": "ทักทายและบอกชื่อก่อน"
+     },
+     "why": {
+      "en": "Hello, everyone. My name is Mali. is a friendly start",
+      "th": "Hello, everyone. My name is Mali. แปลว่า สวัสดีทุกคน ฉันชื่อมะลิ"
+     },
+     "reply": {
+      "en": "Great start! Everyone is smiling."
+     },
+     "choices": [
+      {
+       "en": "Hello, everyone. My name is Mali."
+      },
+      {
+       "en": "Goodbye, everyone. My name Mali."
+      },
+      {
+       "en": "Hello, everyone. I name is Mali."
+      }
+     ],
+     "answer": 0
+    },
+    "thanks": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "Your talk was great! How do you finish?",
+      "th": "คุณพูดได้ดีมาก คุณจะจบอย่างไร"
+     },
+     "prompt": {
+      "en": "Choose a good ending.",
+      "th": "เลือกการจบที่ดี"
+     },
+     "hint": {
+      "en": "Thank people for listening.",
+      "th": "ขอบคุณผู้ฟัง"
+     },
+     "why": {
+      "en": "Thank you for listening. is a polite ending",
+      "th": "Thank you for listening. แปลว่า ขอบคุณที่ตั้งใจฟัง"
+     },
+     "reply": {
+      "en": "Everyone is clapping for you!"
+     },
+     "choices": [
+      {
+       "en": "Thank you for listening."
+      },
+      {
+       "en": "Thank you for listen."
+      },
+      {
+       "en": "Thanks you listening."
+      }
+     ],
+     "answer": 0
+    }
+   },
+   "card": {
+    "intro": {
+     "en": "Write about your dream job: 3 sentences.",
+     "th": "เขียนเกี่ยวกับอาชีพในฝันของคุณ 3 ประโยค"
+    },
+    "fields": [
+     {
+      "id": "want",
+      "label": {
+       "en": "1. What do you want to be?",
+       "th": "1. คุณอยากเป็นอะไร"
+      },
+      "example": {
+       "en": "I want to be a teacher."
+      },
+      "help": {
+       "en": "Start with I want to be. At least 5 words.",
+       "th": "ขึ้นต้นด้วย I want to be อย่างน้อย 5 คำ"
+      },
+      "rules": {
+       "minWords": 5,
+       "all": [
+        "^\\s*i\\s+want\\s+to\\s+be\\b"
+       ]
+      }
+     },
+     {
+      "id": "because",
+      "label": {
+       "en": "2. Why?",
+       "th": "2. เพราะอะไร"
+      },
+      "example": {
+       "en": "Because I like helping children."
+      },
+      "help": {
+       "en": "Start with Because. At least 3 words.",
+       "th": "ขึ้นต้นด้วย Because อย่างน้อย 3 คำ"
+      },
+      "rules": {
+       "minWords": 3,
+       "all": [
+        "^\\s*because\\b"
+       ]
+      }
+     },
+     {
+      "id": "going",
+      "label": {
+       "en": "3. What are you going to do?",
+       "th": "3. คุณจะทำอะไร"
+      },
+      "example": {
+       "en": "I'm going to study hard."
+      },
+      "help": {
+       "en": "Start with I'm going to. At least 4 words.",
+       "th": "ขึ้นต้นด้วย I'm going to อย่างน้อย 4 คำ"
+      },
+      "rules": {
+       "minWords": 4,
+       "all": [
+        "^\\s*(i'?m|i\\s+am)\\s+going\\s+to\\b"
+       ]
+      }
+     }
+    ]
+   },
+   "speakPrompt": {
+    "en": "Listen, then say each sentence aloud.",
+    "th": "ฟังแล้วพูดออกเสียงทีละประโยค"
+   },
+   "speaking": [
+    {
+     "en": "I want to be a doctor.",
+     "th": "ฉันอยากเป็นหมอ"
+    },
+    {
+     "en": "I'm going to see the engineer's talk.",
+     "th": "ฉันจะไปดูการเสวนาของวิศวกร"
+    },
+    {
+     "en": "Thank you for listening.",
+     "th": "ขอบคุณที่ตั้งใจฟัง"
+    }
+   ]
+  }
+ ]
+}

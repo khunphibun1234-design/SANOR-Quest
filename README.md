@@ -12,6 +12,7 @@
 | Map 05 · Around the World (3D) · 3 ภารกิจ | `travel/` |
 | Map 06 · Future Makers City (3D) · 3 ภารกิจ | `future/` |
 | Map 07 · Healthy Sports Day (3D) · 3 ภารกิจ (ฝึกเพิ่ม ไม่นับในแบบทดสอบก่อน/หลังเรียน) | `sports/` |
+| Map 08 · Dream Jobs Day (3D) · 3 ภารกิจ (ฝึกเพิ่ม ไม่นับในแบบทดสอบก่อน/หลังเรียน) | `jobs/` |
 | หน้าเว็บสำหรับครูและผู้บริหารโรงเรียน | `schools/` (ผลการทดลอง: `schools/results.js`) |
 | ผลการทดลองทุกโรงเรียน (ผู้ประสานงาน) | `research/` |
 | ทบทวนประจำวัน 3 นาที | `review/` |
