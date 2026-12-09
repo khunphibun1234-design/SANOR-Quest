@@ -73,7 +73,7 @@ $('nightBtn').addEventListener('click',()=>{nightGoal=nightGoal?0:1;const b=$('n
  b.textContent=nightGoal?'☀️':'🌙';b.setAttribute('aria-label',nightGoal?'Switch to day':'Switch to night');document.body.classList.toggle('is-night',!!nightGoal);});
 // ---------- frame loop ----------
 let last=performance.now(),clock=0;
-function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;clock+=dt;
+function frame(now){const dt=Math.min(.1,(now-last)/1000),rdt=Math.min(1,Math.max(0,(now-last)/1000));last=now;clock+=dt;   // rdt: real time, for races on slow devices
  const p=PLACES[selected];if(p.at){const f=p.at();goal.x=f[0];goal.y=p.lookY||2.5;goal.z=f[2];}
  const k=calm?1:Math.min(1,dt*4);for(const key of ['x','y','z','yaw','pitch','dist'])cam[key]+=(goal[key]-cam[key])*k;
  if(Math.abs(nightGoal-night)>.001){night+=(nightGoal-night)*(calm?1:Math.min(1,dt*2.5));if(Math.abs(nightGoal-night)<.01)night=nightGoal;e.setNight(night,GLOW);}
@@ -81,7 +81,7 @@ function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;clock+=dt;
  const proj=e.perspective(.8,innerWidth/innerHeight,.5,cfg.far||320);
  if(narrow())proj[9]=-.2;else proj[8]=-.22;   // keep the place in view beside / above the info card
  e.begin(e.mul(proj,e.lookAt(eye,[cam.x,cam.y,cam.z])));e.setTime(clock);
- W.render(clock,{calm,night,dt});
+ W.render(clock,{calm,night,dt,rdt});
  PLACES.forEach((q,i)=>{const b=pinEls[i];if(!b)return;const at=q.at?q.at():q.pos;
   const s=e.project(at[0],at[1],at[2]);b.hidden=!s.visible;if(s.visible)b.style.transform=`translate(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px) translate(-50%,-100%)`;});
  e.end();requestAnimationFrame(frame);}

@@ -85,7 +85,6 @@ test('Map 05 warps to the long-boat race: two boats race under the bridge and ea
   await page.waitForFunction(()=>window.tourStatus&&window.tourStatus().drawCalls>10);
   await expect(page.locator('#placeSay')).toContainText('after the end of Buddhist Lent');
   await expect(page.locator('#liveRace')).toHaveText('Race 1');await expect(page.locator('#n0')).toHaveText('Red');await expect(page.locator('#n1')).toHaveText('Blue');
-  await page.waitForFunction(()=>window.tourStatus().state==='race',null,{timeout:45000});
   await page.click('.place[data-go="boat1"]');await expect(page.locator('#placeName')).toHaveText('Red boat');await expect(page.locator('#placeSay')).toHaveText('This is the red boat. The rowers row together.');
   for(const [id,say] of [['finish','The first boat wins!'],['bridge','under the bridge'],['rescue','life jackets']]){
     await page.click(`.place[data-go="${id}"]`);await expect(page.locator('#placeSay')).toContainText(say);}

@@ -105,7 +105,7 @@ const PLACES=[
 const GLOW={'#fff1b8':2.2,'#bfe3ff':1.4,'#e8bd4a':.6};
 return{places:PLACES,follow:'boat1',glow:GLOW,view:{yaw:.55,pitch:.45,dist:84,target:[0,2,0]},
  status:()=>({race:race.no,state:race.state}),
- render(clock,{calm,dt}){
+ render(clock,{calm,rdt:dt}){   // the race follows real time, so it keeps going at the same pace on slow devices
  K.render(clock);
  if(!calm){race.t+=dt;
   if(race.state==='ready'&&race.t>4){race.state='race';race.t=0;}
