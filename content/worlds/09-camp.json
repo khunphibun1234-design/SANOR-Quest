@@ -1,0 +1,1249 @@
+{
+ "id": "09",
+ "no": "08",
+ "slug": "camp",
+ "cefr": "A2",
+ "title": {
+  "en": "Weather & Nature Camp",
+  "th": "ค่ายธรรมชาติและสภาพอากาศ"
+ },
+ "goal": {
+  "en": "Read the forecast, explore nature and keep everyone safe when the weather changes.",
+  "th": "อ่านพยากรณ์อากาศ สำรวจธรรมชาติ และดูแลทุกคนให้ปลอดภัยเมื่ออากาศเปลี่ยน"
+ },
+ "places": {
+  "board": {
+   "name": "Weather board",
+   "en": "Forecast",
+   "th": "ป้ายพยากรณ์อากาศ",
+   "icon": "🌦️",
+   "pos": [
+    0,
+    3,
+    6.4
+   ],
+   "approach": [
+    0,
+    5.2
+   ]
+  },
+  "tents": {
+   "name": "Campsite",
+   "en": "Tents",
+   "th": "ลานเต็นท์",
+   "icon": "⛺",
+   "pos": [
+    -6.6,
+    3.2,
+    4.4
+   ],
+   "approach": [
+    -4.6,
+    3.8
+   ]
+  },
+  "ranger": {
+   "name": "Ranger station",
+   "en": "Ranger",
+   "th": "ป้อมเจ้าหน้าที่อุทยาน",
+   "icon": "🧭",
+   "pos": [
+    6.8,
+    3.6,
+    4.2
+   ],
+   "approach": [
+    4.8,
+    3.8
+   ]
+  },
+  "trail": {
+   "name": "Nature trail",
+   "en": "Trail",
+   "th": "เส้นทางศึกษาธรรมชาติ",
+   "icon": "🌳",
+   "pos": [
+    -6.8,
+    3.6,
+    -4.4
+   ],
+   "approach": [
+    -4.8,
+    -3.6
+   ]
+  },
+  "river": {
+   "name": "Waterfall",
+   "en": "Waterfall",
+   "th": "น้ำตก",
+   "icon": "💧",
+   "pos": [
+    6.8,
+    3.6,
+    -5.2
+   ],
+   "approach": [
+    4.6,
+    -4.0
+   ]
+  },
+  "hall": {
+   "name": "Camp hall",
+   "en": "Shelter",
+   "th": "ศาลาค่าย",
+   "icon": "🛖",
+   "pos": [
+    0,
+    3.4,
+    -6.4
+   ],
+   "approach": [
+    0,
+    -4.4
+   ]
+  },
+  "fire": {
+   "name": "Campfire",
+   "en": "Campfire",
+   "th": "ลานกองไฟ",
+   "icon": "🔥",
+   "pos": [
+    0,
+    2.2,
+    0.4
+   ],
+   "approach": [
+    0,
+    1.8
+   ]
+  }
+ },
+ "missionOrder": [
+  "pack",
+  "trail",
+  "storm"
+ ],
+ "missions": [
+  {
+   "id": "pack",
+   "type": "story",
+   "title": {
+    "en": "Pack for Camp",
+    "th": "จัดกระเป๋าไปค่าย"
+   },
+   "icon": "🎒",
+   "summary": {
+    "en": "Read the camp forecast, pack the right things and check in with the park ranger.",
+    "th": "อ่านพยากรณ์อากาศ จัดของให้เหมาะ และรายงานตัวกับเจ้าหน้าที่อุทยาน"
+   },
+   "stages": [
+    {
+     "id": "forecast",
+     "title": "Read the forecast",
+     "subtitle": "At the weather board",
+     "th": "อ่านพยากรณ์อากาศ",
+     "target": "board",
+     "go": "Meet Alex at the weather board.",
+     "questions": [
+      "saturday",
+      "sunday"
+     ]
+    },
+    {
+     "id": "pack",
+     "title": "Pack your bags",
+     "subtitle": "At the campsite",
+     "th": "จัดกระเป๋า",
+     "target": "tents",
+     "go": "Go to the campsite and pack.",
+     "questions": [
+      "need",
+      "raincoat"
+     ]
+    },
+    {
+     "id": "checkin",
+     "title": "Check in",
+     "subtitle": "At the ranger station",
+     "th": "รายงานตัว",
+     "target": "ranger",
+     "go": "Check in at the ranger station.",
+     "questions": [
+      "torch",
+      "tonight"
+     ]
+    },
+    {
+     "id": "packcard",
+     "title": "My packing list",
+     "subtitle": "It will be … · I need …",
+     "th": "รายการของที่ต้องใช้",
+     "target": "tents",
+     "go": "Write your packing list at the campsite.",
+     "questions": []
+    }
+   ],
+   "questions": {
+    "saturday": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "Welcome to Nature Camp! Let's read the forecast. What will the weather be like on Saturday?",
+      "th": "ยินดีต้อนรับสู่ค่ายธรรมชาติ มาอ่านพยากรณ์อากาศกัน วันเสาร์อากาศจะเป็นอย่างไร"
+     },
+     "prompt": {
+      "en": "Read the forecast and answer.",
+      "th": "อ่านพยากรณ์อากาศแล้วตอบ"
+     },
+     "hint": {
+      "en": "It will be + weather.",
+      "th": "It will be + สภาพอากาศ"
+     },
+     "why": {
+      "en": "It will be sunny and hot. uses will be for the future",
+      "th": "It will be sunny and hot. แปลว่า อากาศจะแดดจัดและร้อน"
+     },
+     "reply": {
+      "en": "Then we need water and hats!"
+     },
+     "choices": [
+      {
+       "en": "It will be sunny and hot."
+      },
+      {
+       "en": "It will sunny and hot."
+      },
+      {
+       "en": "It was sunny and hot."
+      }
+     ],
+     "answer": 0,
+     "table": {
+      "caption": {
+       "en": "Camp weather",
+       "th": "พยากรณ์อากาศช่วงเข้าค่าย"
+      },
+      "head": [
+       "Day",
+       "Weather"
+      ],
+      "rows": [
+       [
+        "Saturday",
+        "☀️ sunny and hot · 34°C"
+       ],
+       [
+        "Saturday night",
+        "🌙 cool · 22°C"
+       ],
+       [
+        "Sunday",
+        "🌧️ rainy in the afternoon · 27°C"
+       ]
+      ]
+     }
+    },
+    "sunday": {
+     "kind": "listen",
+     "speaker": "Ranger",
+     "line": {
+      "en": "Good morning, campers! On Sunday it will rain in the afternoon, so bring a raincoat.",
+      "th": "สวัสดีตอนเช้า ชาวค่าย วันอาทิตย์ฝนจะตกตอนบ่าย เพราะฉะนั้นเอาเสื้อกันฝนมาด้วยนะ"
+     },
+     "prompt": {
+      "en": "Listen. When will it rain?",
+      "th": "ฟังแล้วตอบว่าฝนจะตกเมื่อไร"
+     },
+     "hint": {
+      "en": "Listen for will rain.",
+      "th": "ฟังคำว่า will rain"
+     },
+     "why": {
+      "en": "It will rain on Sunday afternoon.",
+      "th": "ฝนจะตกบ่ายวันอาทิตย์"
+     },
+     "reply": {
+      "en": "Good listening! Let's pack."
+     },
+     "choices": [
+      {
+       "en": "On Sunday afternoon."
+      },
+      {
+       "en": "On Saturday morning."
+      },
+      {
+       "en": "On Saturday night."
+      }
+     ],
+     "answer": 0
+    },
+    "need": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "It will be very hot on Saturday. What do we need?",
+      "th": "วันเสาร์จะร้อนมาก เราต้องใช้อะไรบ้าง"
+     },
+     "prompt": {
+      "en": "Answer Alex.",
+      "th": "ตอบ Alex"
+     },
+     "hint": {
+      "en": "We need + things.",
+      "th": "We need + สิ่งของ"
+     },
+     "why": {
+      "en": "We need sunscreen and a hat. Sunscreen and a hat help on a hot day.",
+      "th": "We need sunscreen and a hat. แปลว่า เราต้องใช้ครีมกันแดดและหมวก"
+     },
+     "reply": {
+      "en": "Good idea. I don't want a sunburn!"
+     },
+     "choices": [
+      {
+       "en": "We need sunscreen and a hat."
+      },
+      {
+       "en": "We need a scarf and gloves."
+      },
+      {
+       "en": "We needs sunscreen and a hat."
+      }
+     ],
+     "answer": 0
+    },
+    "raincoat": {
+     "kind": "order",
+     "speaker": "Alex",
+     "line": {
+      "en": "And what about Sunday? Tell me why you are packing a raincoat.",
+      "th": "แล้ววันอาทิตย์ล่ะ บอกหน่อยว่าทำไมถึงใส่เสื้อกันฝนลงกระเป๋า"
+     },
+     "prompt": {
+      "en": "Put the words in order.",
+      "th": "เรียงคำให้ถูก"
+     },
+     "hint": {
+      "en": "I need … because …",
+      "th": "I need … because …"
+     },
+     "why": {
+      "en": "I need a raincoat because it will rain. because gives the reason",
+      "th": "I need a raincoat because it will rain. แปลว่า ฉันต้องใช้เสื้อกันฝนเพราะฝนจะตก"
+     },
+     "reply": {
+      "en": "Smart! I'm packing one too."
+     },
+     "tokens": [
+      "I",
+      "need",
+      "a",
+      "raincoat",
+      "because",
+      "it",
+      "will",
+      "rain."
+     ],
+     "answerText": {
+      "en": "I need a raincoat because it will rain."
+     }
+    },
+    "torch": {
+     "kind": "choice",
+     "speaker": "Ranger",
+     "line": {
+      "en": "Welcome! There are no lights on the trail at night. Did you bring a torch?",
+      "th": "ยินดีต้อนรับ เส้นทางเดินไม่มีไฟตอนกลางคืน เอาไฟฉายมาไหม"
+     },
+     "prompt": {
+      "en": "Answer the ranger.",
+      "th": "ตอบเจ้าหน้าที่อุทยาน"
+     },
+     "hint": {
+      "en": "Yes, I did. It's …",
+      "th": "Yes, I did. It's …"
+     },
+     "why": {
+      "en": "Yes, I did. It's in my bag. answers a Did you …? question",
+      "th": "Yes, I did. It's in my bag. แปลว่า เอามาครับ/ค่ะ อยู่ในกระเป๋า"
+     },
+     "reply": {
+      "en": "Great. You will need it tonight."
+     },
+     "choices": [
+      {
+       "en": "Yes, I did. It's in my bag."
+      },
+      {
+       "en": "Yes, I do. It's in my bag."
+      },
+      {
+       "en": "Yes, I bringed it."
+      }
+     ],
+     "answer": 0
+    },
+    "tonight": {
+     "kind": "listen",
+     "speaker": "Ranger",
+     "line": {
+      "en": "Tonight it will be cool, about twenty-two degrees. It will be windy near the river.",
+      "th": "คืนนี้อากาศจะเย็น ประมาณ 22 องศา และลมจะแรงใกล้แม่น้ำ"
+     },
+     "prompt": {
+      "en": "Listen. How cold will it be tonight?",
+      "th": "ฟังแล้วตอบว่าคืนนี้อากาศจะเย็นแค่ไหน"
+     },
+     "hint": {
+      "en": "Listen for degrees.",
+      "th": "ฟังคำว่า degrees (องศา)"
+     },
+     "why": {
+      "en": "It will be about twenty-two degrees tonight.",
+      "th": "คืนนี้จะประมาณ 22 องศา"
+     },
+     "reply": {
+      "en": "So bring a jacket for the campfire!"
+     },
+     "choices": [
+      {
+       "en": "About twenty-two degrees."
+      },
+      {
+       "en": "About thirty-four degrees."
+      },
+      {
+       "en": "About twelve degrees."
+      }
+     ],
+     "answer": 0
+    }
+   },
+   "card": {
+    "intro": {
+     "en": "Write your packing list for camp: 3 sentences.",
+     "th": "เขียนรายการของที่จะเอาไปค่าย 3 ประโยค"
+    },
+    "fields": [
+     {
+      "id": "weather",
+      "label": {
+       "en": "1. What will the weather be like?",
+       "th": "1. อากาศจะเป็นอย่างไร"
+      },
+      "example": {
+       "en": "It will be sunny and hot on Saturday."
+      },
+      "help": {
+       "en": "Start with It will be. At least 4 words.",
+       "th": "ขึ้นต้นด้วย It will be อย่างน้อย 4 คำ"
+      },
+      "rules": {
+       "minWords": 4,
+       "all": [
+        "^\\s*it\\s+will\\s+be\\b"
+       ]
+      }
+     },
+     {
+      "id": "need",
+      "label": {
+       "en": "2. What do you need?",
+       "th": "2. คุณต้องใช้อะไร"
+      },
+      "example": {
+       "en": "I need sunscreen and a hat."
+      },
+      "help": {
+       "en": "Start with I need or We need. At least 3 words.",
+       "th": "ขึ้นต้นด้วย I need หรือ We need อย่างน้อย 3 คำ"
+      },
+      "rules": {
+       "minWords": 3,
+       "all": [
+        "^\\s*(i|we)\\s+need\\b"
+       ]
+      }
+     },
+     {
+      "id": "because",
+      "label": {
+       "en": "3. Why do you need it?",
+       "th": "3. ทำไมจึงต้องใช้"
+      },
+      "example": {
+       "en": "I need a raincoat because it will rain."
+      },
+      "help": {
+       "en": "Use because. At least 5 words.",
+       "th": "ใช้ because อย่างน้อย 5 คำ"
+      },
+      "rules": {
+       "minWords": 5,
+       "all": [
+        "\\bbecause\\b"
+       ]
+      }
+     }
+    ]
+   },
+   "speakPrompt": {
+    "en": "Listen, then say each sentence aloud.",
+    "th": "ฟังแล้วพูดออกเสียงทีละประโยค"
+   },
+   "speaking": [
+    {
+     "en": "It will be sunny and hot.",
+     "th": "อากาศจะแดดจัดและร้อน"
+    },
+    {
+     "en": "I need a raincoat because it will rain.",
+     "th": "ฉันต้องใช้เสื้อกันฝนเพราะฝนจะตก"
+    },
+    {
+     "en": "We need sunscreen and a hat.",
+     "th": "เราต้องใช้ครีมกันแดดและหมวก"
+    }
+   ]
+  },
+  {
+   "id": "trail",
+   "type": "story",
+   "title": {
+    "en": "Nature Trail",
+    "th": "เดินป่าศึกษาธรรมชาติ"
+   },
+   "icon": "🌳",
+   "summary": {
+    "en": "Learn the trail rules, compare trees and animals, and find the waterfall with the ranger.",
+    "th": "เรียนรู้กฎของเส้นทาง เปรียบเทียบต้นไม้และสัตว์ แล้วไปน้ำตกกับเจ้าหน้าที่อุทยาน"
+   },
+   "stages": [
+    {
+     "id": "rules",
+     "title": "Learn the rules",
+     "subtitle": "At the ranger station",
+     "th": "เรียนรู้กฎ",
+     "target": "ranger",
+     "go": "Go to the ranger station with Alex.",
+     "questions": [
+      "monkey",
+      "path"
+     ]
+    },
+    {
+     "id": "trees",
+     "title": "Big old trees",
+     "subtitle": "On the nature trail",
+     "th": "ต้นไม้ใหญ่",
+     "target": "trail",
+     "go": "Walk to the nature trail.",
+     "questions": [
+      "taller",
+      "older"
+     ]
+    },
+    {
+     "id": "animals",
+     "title": "Animals by the water",
+     "subtitle": "At the waterfall",
+     "th": "สัตว์ริมน้ำ",
+     "target": "river",
+     "go": "Follow the trail to the waterfall.",
+     "questions": [
+      "hornbill",
+      "colder"
+     ]
+    },
+    {
+     "id": "naturecard",
+     "title": "My nature card",
+     "subtitle": "I saw … · -er than",
+     "th": "การ์ดธรรมชาติของฉัน",
+     "target": "river",
+     "go": "Write a nature card at the waterfall.",
+     "questions": []
+    }
+   ],
+   "questions": {
+    "monkey": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "Look at the sign! And look, a monkey! Can I give it my banana?",
+      "th": "ดูป้ายสิ แล้วก็ดูนั่น ลิง ฉันให้กล้วยมันได้ไหม"
+     },
+     "prompt": {
+      "en": "Read the rules and answer Alex.",
+      "th": "อ่านกฎแล้วตอบ Alex"
+     },
+     "hint": {
+      "en": "Don't + verb.",
+      "th": "Don't + กริยา"
+     },
+     "why": {
+      "en": "No, don't feed the monkeys. Don't + verb tells someone not to do something.",
+      "th": "No, don't feed the monkeys. แปลว่า ไม่ได้ อย่าให้อาหารลิง"
+     },
+     "reply": {
+      "en": "Oh, OK. I'll keep my banana in my bag."
+     },
+     "choices": [
+      {
+       "en": "No, don't feed the monkeys."
+      },
+      {
+       "en": "No, don't feeding the monkeys."
+      },
+      {
+       "en": "No, not feed the monkeys."
+      }
+     ],
+     "answer": 0,
+     "table": {
+      "caption": {
+       "en": "Nature trail rules",
+       "th": "กฎของเส้นทางศึกษาธรรมชาติ"
+      },
+      "head": [
+       "Rule"
+      ],
+      "rows": [
+       [
+        "🚶 Stay on the path."
+       ],
+       [
+        "🐒 Don't feed the monkeys."
+       ],
+       [
+        "🗑️ Take your rubbish home."
+       ],
+       [
+        "🌸 Don't pick the flowers."
+       ]
+      ]
+     }
+    },
+    "path": {
+     "kind": "order",
+     "speaker": "Ranger",
+     "line": {
+      "en": "The forest is home to many animals. Tell your friends the first rule.",
+      "th": "ป่าเป็นบ้านของสัตว์มากมาย บอกเพื่อนๆ ถึงกฎข้อแรก"
+     },
+     "prompt": {
+      "en": "Put the words in order.",
+      "th": "เรียงคำให้ถูก"
+     },
+     "hint": {
+      "en": "Please stay …",
+      "th": "Please stay …"
+     },
+     "why": {
+      "en": "Please stay on the path.",
+      "th": "Please stay on the path. แปลว่า กรุณาเดินบนทางเดิน"
+     },
+     "reply": {
+      "en": "Thank you. Let's go!"
+     },
+     "tokens": [
+      "Please",
+      "stay",
+      "on",
+      "the",
+      "path."
+     ],
+     "answerText": {
+      "en": "Please stay on the path."
+     }
+    },
+    "taller": {
+     "kind": "choice",
+     "speaker": "Ranger",
+     "line": {
+      "en": "This tree is thirty metres tall. The camp hall is only six metres tall.",
+      "th": "ต้นไม้ต้นนี้สูง 30 เมตร ศาลาค่ายสูงแค่ 6 เมตร"
+     },
+     "prompt": {
+      "en": "Compare the tree and the hall.",
+      "th": "เปรียบเทียบต้นไม้กับศาลา"
+     },
+     "hint": {
+      "en": "Short adjective + -er + than.",
+      "th": "คำคุณศัพท์สั้น + -er + than"
+     },
+     "why": {
+      "en": "The tree is taller than the hall. tall → taller than",
+      "th": "The tree is taller than the hall. แปลว่า ต้นไม้สูงกว่าศาลา"
+     },
+     "reply": {
+      "en": "Yes! Five times taller."
+     },
+     "choices": [
+      {
+       "en": "The tree is taller than the hall."
+      },
+      {
+       "en": "The tree is more tall than the hall."
+      },
+      {
+       "en": "The tree is taller the hall."
+      }
+     ],
+     "answer": 0
+    },
+    "older": {
+     "kind": "listen",
+     "speaker": "Ranger",
+     "line": {
+      "en": "This big tree is two hundred years old. That small tree is only fifty years old.",
+      "th": "ต้นไม้ใหญ่ต้นนี้อายุ 200 ปี ต้นเล็กต้นนั้นอายุแค่ 50 ปี"
+     },
+     "prompt": {
+      "en": "Listen. Which tree is older?",
+      "th": "ฟังแล้วตอบว่าต้นไหนอายุมากกว่า"
+     },
+     "hint": {
+      "en": "Listen for years old.",
+      "th": "ฟังคำว่า years old"
+     },
+     "why": {
+      "en": "The big tree is older than the small tree.",
+      "th": "ต้นไม้ใหญ่อายุมากกว่าต้นเล็ก"
+     },
+     "reply": {
+      "en": "It's older than my great-grandma's house!"
+     },
+     "choices": [
+      {
+       "en": "The big tree."
+      },
+      {
+       "en": "The small tree."
+      },
+      {
+       "en": "They are the same age."
+      }
+     ],
+     "answer": 0
+    },
+    "hornbill": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "Look up! A hornbill is in the tree, and a little sparrow is next to it.",
+      "th": "มองขึ้นไปสิ นกเงือกเกาะอยู่บนต้นไม้ และมีนกกระจอกตัวเล็กอยู่ข้างๆ"
+     },
+     "prompt": {
+      "en": "Which sentence is right?",
+      "th": "ประโยคไหนถูกต้อง"
+     },
+     "hint": {
+      "en": "big → bigger than",
+      "th": "big → bigger than"
+     },
+     "why": {
+      "en": "A hornbill is bigger than a sparrow. big doubles the g: bigger",
+      "th": "A hornbill is bigger than a sparrow. แปลว่า นกเงือกตัวใหญ่กว่านกกระจอก"
+     },
+     "reply": {
+      "en": "Wow, look at its big yellow beak!"
+     },
+     "choices": [
+      {
+       "en": "A hornbill is bigger than a sparrow."
+      },
+      {
+       "en": "A hornbill is big than a sparrow."
+      },
+      {
+       "en": "A sparrow is bigger than a hornbill."
+      }
+     ],
+     "answer": 0
+    },
+    "colder": {
+     "kind": "order",
+     "speaker": "Alex",
+     "line": {
+      "en": "I put my hand in the waterfall. Brr! Tell me about the water.",
+      "th": "ฉันเอามือจุ่มน้ำตก บรื๋อ บอกหน่อยสิว่าน้ำเป็นอย่างไร"
+     },
+     "prompt": {
+      "en": "Put the words in order.",
+      "th": "เรียงคำให้ถูก"
+     },
+     "hint": {
+      "en": "The water is … than …",
+      "th": "The water is … than …"
+     },
+     "why": {
+      "en": "The water is colder than the air. cold → colder than",
+      "th": "The water is colder than the air. แปลว่า น้ำเย็นกว่าอากาศ"
+     },
+     "reply": {
+      "en": "It is! But it feels good on a hot day."
+     },
+     "tokens": [
+      "The",
+      "water",
+      "is",
+      "colder",
+      "than",
+      "the",
+      "air."
+     ],
+     "answerText": {
+      "en": "The water is colder than the air."
+     }
+    }
+   },
+   "card": {
+    "intro": {
+     "en": "Write a nature card about the trail: 3 sentences.",
+     "th": "เขียนการ์ดธรรมชาติเกี่ยวกับเส้นทางเดิน 3 ประโยค"
+    },
+    "fields": [
+     {
+      "id": "saw",
+      "label": {
+       "en": "1. What did you see?",
+       "th": "1. คุณเห็นอะไร"
+      },
+      "example": {
+       "en": "I saw a hornbill."
+      },
+      "help": {
+       "en": "Start with I saw a or I saw an. At least 3 words.",
+       "th": "ขึ้นต้นด้วย I saw a หรือ I saw an อย่างน้อย 3 คำ"
+      },
+      "rules": {
+       "minWords": 3,
+       "all": [
+        "^\\s*i\\s+saw\\s+(a|an|the|some|two|three|many)\\b"
+       ]
+      }
+     },
+     {
+      "id": "compare",
+      "label": {
+       "en": "2. Compare two things.",
+       "th": "2. เปรียบเทียบสองสิ่ง"
+      },
+      "example": {
+       "en": "The hornbill is bigger than the sparrow."
+      },
+      "help": {
+       "en": "Use -er than. At least 5 words.",
+       "th": "ใช้ -er than อย่างน้อย 5 คำ"
+      },
+      "rules": {
+       "minWords": 5,
+       "all": [
+        "\\b\\w+er\\s+than\\b"
+       ]
+      }
+     },
+     {
+      "id": "rule",
+      "label": {
+       "en": "3. Write a nature rule.",
+       "th": "3. เขียนกฎการรักษาธรรมชาติ 1 ข้อ"
+      },
+      "example": {
+       "en": "Don't pick the flowers."
+      },
+      "help": {
+       "en": "Start with Don't or Please. At least 3 words.",
+       "th": "ขึ้นต้นด้วย Don't หรือ Please อย่างน้อย 3 คำ"
+      },
+      "rules": {
+       "minWords": 3,
+       "all": [
+        "^\\s*(don'?t|don’t|do\\s+not|please)\\b"
+       ]
+      }
+     }
+    ]
+   },
+   "speakPrompt": {
+    "en": "Listen, then say each sentence aloud.",
+    "th": "ฟังแล้วพูดออกเสียงทีละประโยค"
+   },
+   "speaking": [
+    {
+     "en": "Don't feed the monkeys.",
+     "th": "อย่าให้อาหารลิง"
+    },
+    {
+     "en": "The tree is taller than the hall.",
+     "th": "ต้นไม้สูงกว่าศาลา"
+    },
+    {
+     "en": "A hornbill is bigger than a sparrow.",
+     "th": "นกเงือกตัวใหญ่กว่านกกระจอก"
+    }
+   ]
+  },
+  {
+   "id": "storm",
+   "type": "story",
+   "title": {
+    "en": "Storm at the Campsite",
+    "th": "พายุที่ลานกางเต็นท์"
+   },
+   "icon": "⛈️",
+   "summary": {
+    "en": "The sky changes: listen to the warning, keep your friends safe in the hall, then share the best part of camp.",
+    "th": "ท้องฟ้าเปลี่ยน ฟังประกาศเตือน พาเพื่อนไปหลบที่ศาลา แล้วเล่าช่วงที่ดีที่สุดของค่าย"
+   },
+   "stages": [
+    {
+     "id": "sky",
+     "title": "Watch the sky",
+     "subtitle": "At the campsite",
+     "th": "ดูท้องฟ้า",
+     "target": "tents",
+     "go": "Go back to the tents. Look at the sky!",
+     "questions": [
+      "soon",
+      "warning"
+     ]
+    },
+    {
+     "id": "shelter",
+     "title": "Stay safe",
+     "subtitle": "In the camp hall",
+     "th": "หลบในศาลา",
+     "target": "hall",
+     "go": "Hurry to the camp hall!",
+     "questions": [
+      "should",
+      "coldest"
+     ]
+    },
+    {
+     "id": "best",
+     "title": "After the storm",
+     "subtitle": "At the campfire",
+     "th": "หลังพายุ",
+     "target": "fire",
+     "go": "The storm is over. Go to the campfire.",
+     "questions": [
+      "bestpart",
+      "hardest"
+     ]
+    },
+    {
+     "id": "postcard",
+     "title": "My camp postcard",
+     "subtitle": "was · the best · will",
+     "th": "ไปรษณียบัตรจากค่าย",
+     "target": "fire",
+     "go": "Write a postcard by the campfire.",
+     "questions": []
+    }
+   ],
+   "questions": {
+    "soon": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "Look at the sky! It's getting dark and very windy.",
+      "th": "ดูท้องฟ้าสิ มืดลงแล้ว ลมก็แรงมาก"
+     },
+     "prompt": {
+      "en": "What do you say?",
+      "th": "คุณจะพูดว่าอะไร"
+     },
+     "hint": {
+      "en": "I think it will …",
+      "th": "I think it will …"
+     },
+     "why": {
+      "en": "I think it will rain soon. will + verb for a guess about the future",
+      "th": "I think it will rain soon. แปลว่า ฉันคิดว่าฝนจะตกในไม่ช้า"
+     },
+     "reply": {
+      "en": "Me too. Let's close the tent."
+     },
+     "choices": [
+      {
+       "en": "I think it will rain soon."
+      },
+      {
+       "en": "I think it will raining soon."
+      },
+      {
+       "en": "I think it rained soon."
+      }
+     ],
+     "answer": 0
+    },
+    "warning": {
+     "kind": "listen",
+     "speaker": "Ranger",
+     "line": {
+      "en": "Attention, campers! A storm is coming. Please go to the camp hall now. Don't stay near the river.",
+      "th": "ขอความสนใจ ชาวค่ายทุกคน พายุกำลังมา กรุณาไปที่ศาลาค่ายเดี๋ยวนี้ อย่าอยู่ใกล้แม่น้ำ"
+     },
+     "prompt": {
+      "en": "Listen. Where should the campers go?",
+      "th": "ฟังแล้วตอบว่าชาวค่ายควรไปที่ไหน"
+     },
+     "hint": {
+      "en": "Listen for Please go to …",
+      "th": "ฟังคำว่า Please go to …"
+     },
+     "why": {
+      "en": "The campers should go to the camp hall.",
+      "th": "ชาวค่ายควรไปที่ศาลาค่าย"
+     },
+     "reply": {
+      "en": "Quick, let's go together!"
+     },
+     "choices": [
+      {
+       "en": "To the camp hall."
+      },
+      {
+       "en": "To the river."
+      },
+      {
+       "en": "To the nature trail."
+      }
+     ],
+     "answer": 0
+    },
+    "should": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "Listen to that thunder! I'm scared. What should we do?",
+      "th": "ฟังเสียงฟ้าร้องสิ ฉันกลัว เราควรทำอย่างไรดี"
+     },
+     "prompt": {
+      "en": "Help Alex feel safe.",
+      "th": "ช่วยให้ Alex รู้สึกปลอดภัย"
+     },
+     "hint": {
+      "en": "We should + verb.",
+      "th": "We should + กริยา"
+     },
+     "why": {
+      "en": "We should stay inside until the storm stops. should + verb gives good advice",
+      "th": "We should stay inside until the storm stops. แปลว่า เราควรอยู่ข้างในจนกว่าพายุจะหยุด"
+     },
+     "reply": {
+      "en": "OK. I feel better with you here."
+     },
+     "choices": [
+      {
+       "en": "We should stay inside until the storm stops."
+      },
+      {
+       "en": "We should to stay inside until the storm stops."
+      },
+      {
+       "en": "We should staying inside until the storm stops."
+      }
+     ],
+     "answer": 0
+    },
+    "coldest": {
+     "kind": "order",
+     "speaker": "Ranger",
+     "line": {
+      "en": "Brr! The rain is cold and the wind is strong. Tell Alex about tonight.",
+      "th": "บรื๋อ ฝนเย็นและลมแรง บอก Alex เกี่ยวกับคืนนี้"
+     },
+     "prompt": {
+      "en": "Put the words in order.",
+      "th": "เรียงคำให้ถูก"
+     },
+     "hint": {
+      "en": "This is the …est night …",
+      "th": "This is the …est night …"
+     },
+     "why": {
+      "en": "This is the coldest night of the camp. the + -est compares three or more",
+      "th": "This is the coldest night of the camp. แปลว่า นี่คือคืนที่หนาวที่สุดของค่าย"
+     },
+     "reply": {
+      "en": "Here, have a blanket and some hot milk."
+     },
+     "tokens": [
+      "This",
+      "is",
+      "the",
+      "coldest",
+      "night",
+      "of",
+      "the",
+      "camp."
+     ],
+     "answerText": {
+      "en": "This is the coldest night of the camp."
+     }
+    },
+    "bestpart": {
+     "kind": "choice",
+     "speaker": "Ranger",
+     "line": {
+      "en": "The storm is over and the stars are out! What was the best part of the camp?",
+      "th": "พายุผ่านไปแล้ว ดาวขึ้นแล้ว ช่วงไหนของค่ายที่ดีที่สุด"
+     },
+     "prompt": {
+      "en": "Answer the ranger.",
+      "th": "ตอบเจ้าหน้าที่อุทยาน"
+     },
+     "hint": {
+      "en": "The best part was …",
+      "th": "The best part was …"
+     },
+     "why": {
+      "en": "The best part was the waterfall. good → better → the best",
+      "th": "The best part was the waterfall. แปลว่า ช่วงที่ดีที่สุดคือน้ำตก"
+     },
+     "reply": {
+      "en": "I love the waterfall too!"
+     },
+     "choices": [
+      {
+       "en": "The best part was the waterfall."
+      },
+      {
+       "en": "The goodest part was the waterfall."
+      },
+      {
+       "en": "The better part was the waterfall."
+      }
+     ],
+     "answer": 0
+    },
+    "hardest": {
+     "kind": "listen",
+     "speaker": "Alex",
+     "line": {
+      "en": "The waterfall was the most beautiful place, but the nature trail was the hardest walk. My legs are tired!",
+      "th": "น้ำตกเป็นที่ที่สวยที่สุด แต่เส้นทางศึกษาธรรมชาติเดินยากที่สุด ขาฉันล้าไปหมดแล้ว"
+     },
+     "prompt": {
+      "en": "Listen. What was the hardest for Alex?",
+      "th": "ฟังแล้วตอบว่าอะไรยากที่สุดสำหรับ Alex"
+     },
+     "hint": {
+      "en": "Listen for the hardest.",
+      "th": "ฟังคำว่า the hardest"
+     },
+     "why": {
+      "en": "The nature trail was the hardest walk for Alex.",
+      "th": "เส้นทางศึกษาธรรมชาติเดินยากที่สุดสำหรับ Alex"
+     },
+     "reply": {
+      "en": "But it was worth it. What a great camp!"
+     },
+     "choices": [
+      {
+       "en": "The nature trail."
+      },
+      {
+       "en": "The waterfall."
+      },
+      {
+       "en": "The storm."
+      }
+     ],
+     "answer": 0
+    }
+   },
+   "card": {
+    "intro": {
+     "en": "Write a postcard from camp to your family: 3 sentences.",
+     "th": "เขียนไปรษณียบัตรจากค่ายถึงครอบครัว 3 ประโยค"
+    },
+    "fields": [
+     {
+      "id": "weather",
+      "label": {
+       "en": "1. What was the weather like?",
+       "th": "1. อากาศเป็นอย่างไร"
+      },
+      "example": {
+       "en": "The weather was sunny, but there was a big storm."
+      },
+      "help": {
+       "en": "Use the weather was. At least 4 words.",
+       "th": "ใช้ the weather was อย่างน้อย 4 คำ"
+      },
+      "rules": {
+       "minWords": 4,
+       "all": [
+        "\\bweather\\s+was\\b"
+       ]
+      }
+     },
+     {
+      "id": "best",
+      "label": {
+       "en": "2. What was the best part?",
+       "th": "2. ช่วงไหนดีที่สุด"
+      },
+      "example": {
+       "en": "The best part was the waterfall."
+      },
+      "help": {
+       "en": "Use the best. At least 4 words.",
+       "th": "ใช้ the best อย่างน้อย 4 คำ"
+      },
+      "rules": {
+       "minWords": 4,
+       "all": [
+        "\\bthe\\s+best\\b"
+       ]
+      }
+     },
+     {
+      "id": "next",
+      "label": {
+       "en": "3. What will you do next time?",
+       "th": "3. ครั้งหน้าคุณจะทำอะไร"
+      },
+      "example": {
+       "en": "Next time, I will bring a bigger raincoat."
+      },
+      "help": {
+       "en": "Use will. At least 4 words.",
+       "th": "ใช้ will อย่างน้อย 4 คำ"
+      },
+      "rules": {
+       "minWords": 4,
+       "all": [
+        "\\bwill\\b"
+       ]
+      }
+     }
+    ]
+   },
+   "speakPrompt": {
+    "en": "Listen, then say each sentence aloud.",
+    "th": "ฟังแล้วพูดออกเสียงทีละประโยค"
+   },
+   "speaking": [
+    {
+     "en": "I think it will rain soon.",
+     "th": "ฉันคิดว่าฝนจะตกในไม่ช้า"
+    },
+    {
+     "en": "We should stay inside until the storm stops.",
+     "th": "เราควรอยู่ข้างในจนกว่าพายุจะหยุด"
+    },
+    {
+     "en": "The best part was the waterfall.",
+     "th": "ช่วงที่ดีที่สุดคือน้ำตก"
+    }
+   ]
+  }
+ ]
+}

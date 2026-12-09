@@ -22,10 +22,12 @@ const WORLDS={
  '02':{no:'02',en:'School of Adventures',th:'โรงเรียนแห่งการผจญภัย',icon:'🏫',href:'school/'},
  '07':{no:'03',en:'Healthy Sports Day',th:'วันกีฬาสุขภาพดี',icon:'🏅',href:'sports/'},
  '03':{no:'04',en:'Phibun Hometown Quest',th:'ภารกิจบ้านเกิดพิบูล',icon:'🏞️',href:'phibun/'},
- '04':{no:'05',en:'Market & Food Street',th:'ตลาดและถนนอาหาร',icon:'🛒',href:'market/'},
- '08':{no:'06',en:'Dream Jobs Day',th:'วันอาชีพในฝัน',icon:'💼',href:'jobs/'},
- '05':{no:'07',en:'Around the World',th:'รอบโลก',icon:'✈️',href:'travel/'},
- '06':{no:'08',en:'Future Makers City',th:'เมืองนักสร้างอนาคต',icon:'🤖',href:'future/'},
+ '10':{no:'05',en:'Festivals Around Thailand',th:'เทศกาลทั่วไทย',icon:'🏮',href:'festivals/'},
+ '04':{no:'06',en:'Market & Food Street',th:'ตลาดและถนนอาหาร',icon:'🛒',href:'market/'},
+ '08':{no:'07',en:'Dream Jobs Day',th:'วันอาชีพในฝัน',icon:'💼',href:'jobs/'},
+ '09':{no:'08',en:'Weather & Nature Camp',th:'ค่ายธรรมชาติและสภาพอากาศ',icon:'⛺',href:'camp/'},
+ '05':{no:'09',en:'Around the World',th:'รอบโลก',icon:'✈️',href:'travel/'},
+ '06':{no:'10',en:'Future Makers City',th:'เมืองนักสร้างอนาคต',icon:'🤖',href:'future/'},
  review:{en:'Daily Review',th:'ทบทวนประจำวัน',icon:'🔁',href:'review/',bonus:true}};
 // speaking results, best first; adaptive help looks at the last RECENT first-try answers
 const SPEECH_RANK={asr:4,self:3,'not-yet':2,skip:1},RECENT=20;

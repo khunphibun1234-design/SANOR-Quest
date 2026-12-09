@@ -18,8 +18,8 @@ test('research page: sample classes, launch criteria and an anonymous export',as
   const [dl]=await Promise.all([page.waitForEvent('download'),page.click('#publishDownload')]);expect(dl.suggestedFilename()).toBe('results.js');
   expect(errors).toEqual([]);});
 test('schools page lists every world and shows results only when they are published',async({page})=>{const errors=watch(page);
-  await page.goto('/schools/');await expect(page.locator('#worlds > li')).toHaveCount(8);
+  await page.goto('/schools/');await expect(page.locator('#worlds > li')).toHaveCount(10);
   await expect(page.locator('#resultsBox')).toContainText('กำลังดำเนินการ');
   await page.route('**/schools/results.js',r=>r.fulfill({contentType:'text/javascript',body:'window.SQ_RESULTS={"status":"ready","round":"R2","updated":"2027-01-01","schools":3,"classes":9,"students":400,"minutesPerStudent":120,"firstTryPct":70,"paired":{"n":350,"pre":45,"post":60,"gain":15,"dz":0.8,"p":"<.001","ciLow":13,"ciHigh":17},"completion":{"01":90},"feedback":{"n":300,"fun":2.6,"easy":2.1,"learned":2.5},"perSchool":[]}'}));
-  await page.reload();await expect(page.locator('.prepost')).toContainText('350');await expect(page.locator('.completion .row')).toHaveCount(8);
+  await page.reload();await expect(page.locator('.prepost')).toContainText('350');await expect(page.locator('.completion .row')).toHaveCount(10);
   expect(errors).toEqual([]);});
