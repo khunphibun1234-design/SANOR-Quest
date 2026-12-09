@@ -4,12 +4,12 @@
  "slug": "festivals",
  "cefr": "A1-A2",
  "title": {
-  "en": "Festivals Around Thailand",
-  "th": "เทศกาลทั่วไทย"
+  "en": "Ubon Festivals",
+  "th": "ประเพณีเมืองอุบลฯ"
  },
  "goal": {
-  "en": "Visit festivals from every region, make a krathong and report live from a parade.",
-  "th": "เที่ยวงานเทศกาลจากทุกภาค ทำกระทง และรายงานสดจากขบวนแห่"
+  "en": "Visit the festivals of Ubon, make a krathong and report live from a parade.",
+  "th": "เที่ยวงานประเพณีเมืองอุบลฯ ทำกระทง และรายงานสดจากขบวนแห่"
  },
  "places": {
   "board": {
@@ -57,11 +57,11 @@
     4.0
    ]
   },
-  "lanterns": {
-   "name": "Yi Peng lanterns",
-   "en": "Lanterns",
-   "th": "ลานโคมยี่เป็ง",
-   "icon": "🏮",
+  "boats": {
+   "name": "Long-boat race",
+   "en": "Boat race",
+   "th": "แข่งเรือยาว",
+   "icon": "🚣",
    "pos": [
     -6.8,
     3.8,
@@ -118,8 +118,8 @@
    },
    "icon": "📅",
    "summary": {
-    "en": "Read the festival calendar with Alex, then visit the Yi Peng lanterns and the candle carvers of Ubon to find out what people do.",
-    "th": "อ่านปฏิทินเทศกาลกับ Alex แล้วไปลานโคมยี่เป็งและลานแกะสลักเทียนเมืองอุบลฯ เพื่อดูว่าผู้คนทำอะไร"
+    "en": "Read the festival calendar with Alex, then visit the long-boat race on the Mun River and the candle carvers of Ubon to find out what people do.",
+    "th": "อ่านปฏิทินเทศกาลกับ Alex แล้วไปดูการแข่งเรือยาวที่แม่น้ำมูลและลานแกะสลักเทียนเมืองอุบลฯ เพื่อดูว่าผู้คนทำอะไร"
    },
    "stages": [
     {
@@ -135,15 +135,15 @@
      ]
     },
     {
-     "id": "north",
-     "title": "Lanterns of the north",
-     "subtitle": "At the Yi Peng zone",
-     "th": "โคมล้านนา",
-     "target": "lanterns",
-     "go": "Go to the Yi Peng lanterns.",
+     "id": "boats",
+     "title": "Boats on the Mun River",
+     "subtitle": "At the boat race",
+     "th": "แข่งเรือยาวแม่น้ำมูล",
+     "target": "boats",
+     "go": "Go to the boat race.",
      "questions": [
-      "light",
-      "chiangmai"
+      "rowing",
+      "river"
      ]
     },
     {
@@ -173,8 +173,8 @@
      "kind": "choice",
      "speaker": "Alex",
      "line": {
-      "en": "Welcome to Thai Festivals Week! There are so many festivals. When is Loy Krathong?",
-      "th": "ยินดีต้อนรับสู่สัปดาห์เทศกาลไทย มีเทศกาลเยอะมากเลย ลอยกระทงจัดเมื่อไร"
+      "en": "Welcome to Ubon Festivals Week! There are so many festivals. When is Loy Krathong?",
+      "th": "ยินดีต้อนรับสู่สัปดาห์ประเพณีเมืองอุบลฯ มีงานประเพณีเยอะมากเลย ลอยกระทงจัดเมื่อไร"
      },
      "prompt": {
       "en": "Read the calendar and answer.",
@@ -205,8 +205,8 @@
      "answer": 0,
      "table": {
       "caption": {
-       "en": "Thai festivals calendar",
-       "th": "ปฏิทินเทศกาลไทย"
+       "en": "Ubon festivals calendar",
+       "th": "ปฏิทินงานประเพณีเมืองอุบลฯ"
       },
       "head": [
        "Festival",
@@ -217,22 +217,22 @@
        [
         "💦 Songkran",
         "April",
-        "Everywhere"
+        "All over Ubon"
        ],
        [
         "🕯️ Candle Festival",
         "July",
-        "Ubon Ratchathani"
+        "Thung Si Mueang"
+       ],
+       [
+        "🚣 Boat Race",
+        "October",
+        "Mun River"
        ],
        [
         "🪷 Loy Krathong",
         "November",
-        "Everywhere"
-       ],
-       [
-        "🏮 Yi Peng",
-        "November",
-        "Chiang Mai"
+        "Mun River"
        ]
       ]
      }
@@ -272,12 +272,12 @@
      ],
      "answer": 0
     },
-    "light": {
+    "rowing": {
      "kind": "choice",
      "speaker": "Alex",
      "line": {
-      "en": "Look at all the lanterns! What do people do at Yi Peng?",
-      "th": "ดูโคมพวกนี้สิ คนทำอะไรกันในงานยี่เป็ง"
+      "en": "Look at the long boats! What do the people in the boats do?",
+      "th": "ดูเรือยาวสิ คนในเรือทำอะไรกัน"
      },
      "prompt": {
       "en": "Answer Alex.",
@@ -288,59 +288,59 @@
       "th": "People + กริยาไม่เติม -s"
      },
      "why": {
-      "en": "People light lanterns at night. People is plural, so light has no -s",
-      "th": "People light lanterns at night. แปลว่า ผู้คนจุดโคมตอนกลางคืน"
+      "en": "People row the boats very fast. People is plural, so row has no -s",
+      "th": "People row the boats very fast. แปลว่า ผู้คนพายเรืออย่างเร็วมาก"
      },
      "reply": {
-      "en": "I want to see that one day!"
+      "en": "Wow, they are so fast!"
      },
      "choices": [
       {
-       "en": "People light lanterns at night."
+       "en": "People row the boats very fast."
       },
       {
-       "en": "People lights lanterns at night."
+       "en": "People rows the boats very fast."
       },
       {
-       "en": "People lighting lanterns at night."
+       "en": "People rowing the boats very fast."
       }
      ],
      "answer": 0
     },
-    "chiangmai": {
+    "river": {
      "kind": "order",
      "speaker": "Teacher",
      "line": {
-      "en": "Yi Peng is a festival from Lanna. Tell Alex where it is.",
-      "th": "ยี่เป็งเป็นเทศกาลของล้านนา บอก Alex ว่าจัดที่ไหน"
+      "en": "The boat race is after Buddhist Lent. Tell Alex where it is.",
+      "th": "การแข่งเรือยาวจัดหลังออกพรรษา บอก Alex ว่าจัดที่ไหน"
      },
      "prompt": {
       "en": "Put the words in order.",
       "th": "เรียงคำให้ถูก"
      },
      "hint": {
-      "en": "Yi Peng is in …",
-      "th": "Yi Peng is in …"
+      "en": "The boat race is on …",
+      "th": "The boat race is on …"
      },
      "why": {
-      "en": "Yi Peng is in the north of Thailand.",
-      "th": "Yi Peng is in the north of Thailand. แปลว่า ยี่เป็งจัดในภาคเหนือของไทย"
+      "en": "The boat race is on the Mun River.",
+      "th": "The boat race is on the Mun River. แปลว่า การแข่งเรือยาวจัดที่แม่น้ำมูล"
      },
      "reply": {
-      "en": "Right. In Chiang Mai, the sky is full of lanterns!"
+      "en": "Right. Teams from many villages race on the river!"
      },
      "tokens": [
-      "Yi",
-      "Peng",
+      "The",
+      "boat",
+      "race",
       "is",
-      "in",
+      "on",
       "the",
-      "north",
-      "of",
-      "Thailand."
+      "Mun",
+      "River."
      ],
      "answerText": {
-      "en": "Yi Peng is in the north of Thailand."
+      "en": "The boat race is on the Mun River."
      }
     },
     "ubon": {
@@ -370,7 +370,7 @@
        "en": "In Ubon Ratchathani."
       },
       {
-       "en": "In Chiang Mai."
+       "en": "In Bangkok."
       },
       {
        "en": "In Bangkok."
@@ -492,8 +492,8 @@
      "th": "ลอยกระทงจัดในเดือนพฤศจิกายน"
     },
     {
-     "en": "People light lanterns at night.",
-     "th": "ผู้คนจุดโคมตอนกลางคืน"
+     "en": "People row the boats very fast.",
+     "th": "ผู้คนพายเรืออย่างเร็วมาก"
     },
     {
      "en": "My favourite festival is Loy Krathong.",
@@ -870,8 +870,8 @@
    },
    "icon": "🎤",
    "summary": {
-    "en": "Be the school's festival reporter: describe the candle parade, the candle carvers of Ubon and the lanterns as they happen.",
-    "th": "เป็นนักข่าวเทศกาลของโรงเรียน บรรยายขบวนแห่เทียน ช่างแกะสลักเทียนเมืองอุบลฯ และโคมลอยที่กำลังเกิดขึ้นตรงหน้า"
+    "en": "Be the school's festival reporter: describe the candle parade, the candle carvers of Ubon and the boat race as they happen.",
+    "th": "เป็นนักข่าวเทศกาลของโรงเรียน บรรยายขบวนแห่เทียน ช่างแกะสลักเทียนเมืองอุบลฯ และการแข่งเรือยาวที่กำลังเกิดขึ้นตรงหน้า"
    },
    "stages": [
     {
@@ -900,11 +900,11 @@
     },
     {
      "id": "live",
-     "title": "Live from the lanterns",
-     "subtitle": "At the Yi Peng zone",
+     "title": "Live from the boat race",
+     "subtitle": "At the boat race",
      "th": "รายงานสด",
-     "target": "lanterns",
-     "go": "Go to the lanterns for your live report.",
+     "target": "boats",
+     "go": "Go to the boat race for your live report.",
      "questions": [
       "hello",
       "watching"
@@ -915,8 +915,8 @@
      "title": "My festival news",
      "subtitle": "People are …ing",
      "th": "ข่าวเทศกาลของฉัน",
-     "target": "lanterns",
-     "go": "Write your news report under the lanterns.",
+     "target": "boats",
+     "go": "Write your news report by the river.",
      "questions": []
     }
    ],
@@ -1076,21 +1076,21 @@
       "th": "Hello from … ! People are …ing."
      },
      "why": {
-      "en": "Hello from Yi Peng! People are lighting lanterns. greets the viewers and says what is happening now",
-      "th": "Hello from Yi Peng! People are lighting lanterns. แปลว่า สวัสดีจากงานยี่เป็ง ผู้คนกำลังจุดโคม"
+      "en": "Hello from the boat race! People are rowing the boats. greets the viewers and says what is happening now",
+      "th": "Hello from the boat race! People are rowing the boats. แปลว่า สวัสดีจากงานแข่งเรือ ผู้คนกำลังพายเรือ"
      },
      "reply": {
       "en": "Wonderful start!"
      },
      "choices": [
       {
-       "en": "Hello from Yi Peng! People are lighting lanterns."
+       "en": "Hello from the boat race! People are rowing the boats."
       },
       {
-       "en": "Hello from Yi Peng! People is lighting lanterns."
+       "en": "Hello from the boat race! People is rowing the boats."
       },
       {
-       "en": "Hello from Yi Peng! People lighting lanterns."
+       "en": "Hello from the boat race! People rowing the boats."
       }
      ],
      "answer": 0
@@ -1099,8 +1099,8 @@
      "kind": "listen",
      "speaker": "Teacher",
      "line": {
-      "en": "Thank you! Lots of families are watching the lanterns, and children are making wishes. It's beautiful tonight!",
-      "th": "ขอบคุณ มีครอบครัวมากมายกำลังดูโคม และเด็กๆ กำลังอธิษฐาน คืนนี้สวยงามมาก"
+      "en": "Thank you! Lots of families are watching the boats, and children are cheering. It's exciting today!",
+      "th": "ขอบคุณ มีครอบครัวมากมายกำลังดูเรือ และเด็กๆ กำลังส่งเสียงเชียร์ วันนี้สนุกตื่นเต้นมาก"
      },
      "prompt": {
       "en": "Listen. What are the families doing?",
@@ -1111,15 +1111,15 @@
       "th": "ฟังคำว่า families"
      },
      "why": {
-      "en": "The families are watching the lanterns.",
-      "th": "ครอบครัวต่างๆ กำลังดูโคม"
+      "en": "The families are watching the boats.",
+      "th": "ครอบครัวต่างๆ กำลังดูเรือ"
      },
      "reply": {
-      "en": "And that's the news from Thai Festivals Week!"
+      "en": "And that's the news from Ubon Festivals Week!"
      },
      "choices": [
       {
-       "en": "Watching the lanterns."
+       "en": "Watching the boats."
       },
       {
        "en": "Making krathongs."
@@ -1213,8 +1213,8 @@
      "th": "พวกเขากำลังแกะสลักลวดลายบนต้นเทียน"
     },
     {
-     "en": "Hello from Yi Peng! People are lighting lanterns.",
-     "th": "สวัสดีจากงานยี่เป็ง ผู้คนกำลังจุดโคม"
+     "en": "Hello from the boat race! People are rowing the boats.",
+     "th": "สวัสดีจากงานแข่งเรือ ผู้คนกำลังพายเรือ"
     }
    ]
   }

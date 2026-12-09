@@ -9,7 +9,7 @@
 | Map 02 · School of Adventures (3D) · 3 ภารกิจ | `school/` (2D สำรอง: `school/quiz.html`) |
 | Map 03 · Healthy Sports Day (3D) · 3 ภารกิจ (ฝึกเพิ่ม ไม่นับในแบบทดสอบก่อน/หลังเรียน) | `sports/` |
 | Map 04 · Phibun Hometown (3D) · 3 ภารกิจ | `phibun/` |
-| Map 05 · Festivals Around Thailand (3D) · 3 ภารกิจ (ฝึกเพิ่ม ไม่นับในแบบทดสอบก่อน/หลังเรียน) | `festivals/` |
+| Map 05 · Ubon Festivals (3D) · 3 ภารกิจ (ฝึกเพิ่ม ไม่นับในแบบทดสอบก่อน/หลังเรียน) | `festivals/` |
 | Map 06 · Market & Food Street (3D) · 3 ภารกิจ | `market/` |
 | Map 07 · Dream Jobs Day (3D) · 3 ภารกิจ (ฝึกเพิ่ม ไม่นับในแบบทดสอบก่อน/หลังเรียน) | `jobs/` |
 | Map 08 · Weather & Nature Camp (3D) · 3 ภารกิจ (ฝึกเพิ่ม ไม่นับในแบบทดสอบก่อน/หลังเรียน) | `camp/` |

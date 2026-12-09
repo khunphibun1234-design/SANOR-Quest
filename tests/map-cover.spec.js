@@ -1,7 +1,7 @@
 const {test,expect}=require('./fixtures');const {watch}=require('./helpers');
 // The first card of every 3D world: picture, goal, missions with progress, start button and links to the next/previous map.
 // [slug, map number shown to players, title] — internal ids stay 01–08 by folder; the shown number follows play order.
-const MAPS=[['home','01','My Home, My Story'],['school','02','School of Adventures'],['sports','03','Healthy Sports Day'],['phibun','04','Phibun Hometown Quest'],['festivals','05','Festivals Around Thailand'],['market','06','Market & Food Street'],['jobs','07','Dream Jobs Day'],['camp','08','Weather & Nature Camp'],['travel','09','Around the World'],['future','10','Future Makers City']];
+const MAPS=[['home','01','My Home, My Story'],['school','02','School of Adventures'],['sports','03','Healthy Sports Day'],['phibun','04','Phibun Hometown Quest'],['festivals','05','Ubon Festivals'],['market','06','Market & Food Street'],['jobs','07','Dream Jobs Day'],['camp','08','Weather & Nature Camp'],['travel','09','Around the World'],['future','10','Future Makers City']];
 for(const [slug,no,title] of MAPS)test(`Map ${no} cover shows the world, its goal and 3 missions`,async({page})=>{
   const errors=watch(page);await page.goto(`/${slug}/?quality=low`);
   const card=page.locator('#intro .map-intro');
@@ -65,3 +65,27 @@ test('Map 05 has a day / night button that switches the festival to night and ba
   const nb=page.locator('#nightBtn');await expect(nb).toHaveAttribute('aria-pressed','false');
   await nb.click();await expect(nb).toHaveAttribute('aria-pressed','true');await expect(nb).toHaveAttribute('aria-label','Switch to day');
   await page.waitForTimeout(600);await nb.click();await expect(nb).toHaveAttribute('aria-pressed','false');expect(errors).toEqual([]);});
+test('Map 05 warps to the Thung Si Mueang Candle Festival tour, and each place shows an English sentence',async({page})=>{
+  const errors=watch(page);await page.goto('/festivals/?quality=low');
+  await page.click('.warp-link[href="tour.html"]');await expect(page).toHaveURL(/\/festivals\/tour\.html/);
+  await page.goto('/festivals/tour.html?quality=low');   // automated tests use the lightest 3D setting
+  await page.waitForFunction(()=>window.tourStatus&&window.tourStatus().drawCalls>10);
+  const s=await page.evaluate(()=>window.tourStatus());expect(s.renderer).toBe('three.js r187');
+  await expect(page.locator('#placeName')).toHaveText('Thung Si Mueang');await expect(page.locator('#placeSay')).toContainText('Candle Festival is in July');
+  for(const [id,name,say] of [['monument','Candle monument','golden boat'],['stamped','Stamped candle float','moulds'],['carved','Carved candle float','carve'],['hotrai','Ho Trai (old library)','pond']]){
+    await page.click(`.place[data-go="${id}"]`);await expect(page.locator(`.place[data-go="${id}"]`)).toHaveAttribute('aria-pressed','true');
+    await expect(page.locator('#placeName')).toHaveText(name);await expect(page.locator('#placeSay')).toContainText(say);}
+  await page.click('#nightBtn');await expect(page.locator('#nightBtn')).toHaveAttribute('aria-pressed','true');
+  await page.click('#homeBtn');await expect(page.locator('#homeBtn')).toBeHidden();
+  await expect(page.locator('.back')).toHaveAttribute('href','./');expect(errors).toEqual([]);});
+test('Map 05 warps to the long-boat race: two boats race under the bridge and each place shows an English sentence',async({page})=>{
+  const errors=watch(page);await page.goto('/festivals/?quality=low');
+  await page.click('.warp-link[href="boat-tour.html"]');await expect(page).toHaveURL(/\/festivals\/boat-tour\.html/);
+  await page.goto('/festivals/boat-tour.html?quality=low');
+  await page.waitForFunction(()=>window.tourStatus&&window.tourStatus().drawCalls>10);
+  await expect(page.locator('#placeSay')).toContainText('after the end of Buddhist Lent');
+  await expect(page.locator('#liveRace')).toHaveText('Race 1');await expect(page.locator('#n0')).toHaveText('Red');await expect(page.locator('#n1')).toHaveText('Blue');
+  await page.click('.place[data-go="boat1"]');await expect(page.locator('#placeName')).toHaveText('Red boat');await expect(page.locator('#placeSay')).toHaveText('This is the red boat. The rowers row together.');
+  for(const [id,say] of [['finish','The first boat wins!'],['bridge','under the bridge'],['rescue','life jackets']]){
+    await page.click(`.place[data-go="${id}"]`);await expect(page.locator('#placeSay')).toContainText(say);}
+  await expect(page.locator('.acts a[href="tour.html"]')).toBeVisible();expect(errors).toEqual([]);});
