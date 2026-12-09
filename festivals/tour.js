@@ -44,6 +44,14 @@ B(0,4.9,GZ+1.85,23,.25,6,'#c8434b');B(0,4.75,GZ-1.15,23.2,.3,.2,'#e0a64b');
 for(let i=0;i<4;i++)for(let x=-10;x<=10;x+=.8)if(rnd()<.72)person(x+(rnd()-.5)*.2,GZ+i*1.1,PI,SHIRTS[(rnd()*SHIRTS.length)|0],(i+1)*.55-.2);
 for(const x of [-11.2,11.2])K.flag(x,GZ-1.2);
 K.finish();
+// ---------- Ubon Ratchathani National Museum (south): the old city hall, a long cream building with a porch and a red hipped roof ----------
+const UX=-13,UZ=27;
+B(UX,.3,UZ,15,.6,6.4,'#e9e1cc');B(UX,2.1,UZ,13.6,3.0,5,'#f4ead2');B(UX,3.65,UZ,14,.12,5.4,'#e0a64b');
+for(let i=0;i<9;i++)B(UX-5.6+i*1.4,2.1,UZ-2.52,.6,1.3,.04,'#6b8c7f');   // windows on the park side
+B(UX,1.9,UZ-3.1,4,2.6,1.4,'#f8f2e2');for(const dx of [-1.6,-.55,.55,1.6])C(UX+dx,1.9,UZ-3.8,.13,.13,2.6,'#fbf7ee',10);B(UX,3.3,UZ-3.1,4.4,.2,1.8,'#e0a64b');
+gable(UX,3.7,UZ,5.6,14.4,1.8,'#b5533c',1);gable(UX,3.4,UZ-3.1,4.6,1.9,1.0,'#b5533c',0);
+for(const dx of [-3,3])K.planter(UX+dx,UZ-5,'#7aa66e');K.solid(UX,UZ,15,6.4);
+K.finish();
 // ---------- City Pillar Shrine (north-east): a white hall with a red stepped roof and a gold top ----------
 const SX=20,SZ=-16;
 B(SX,.4,SZ,6,.8,6,'#f1ead8');B(SX,.85,SZ,6.3,.1,6.3,'#e0a64b');for(const s of [-1,1])B(SX,.45,SZ+s*3.4,2,.3,.9,'#e6dfcc');
@@ -134,6 +142,9 @@ const PLACES=[
  {id:'hotrai',icon:'📜',name:'Ho Trai (old library)',th:'หอไตรวัดทุ่งศรีเมือง',tag:'Near the park · ใกล้ทุ่งศรีเมือง',pos:[HX,8.6,HZ],look:[HX,3,HZ],zoom:26,
   en:'This is an old library on a pond. The water keeps insects away from the old books.',
   thSay:'นี่คือหอไตรเก่าแก่กลางสระน้ำ น้ำช่วยกันแมลงไม่ให้เข้าไปกัดคัมภีร์ใบลาน',words:[['library','ห้องสมุด / หอไตร'],['pond','สระน้ำ']]},
+ {id:'museum',icon:'🏛️',name:'National Museum',th:'พิพิธภัณฑสถานแห่งชาติ อุบลราชธานี',tag:'Near the park · ใกล้ทุ่งศรีเมือง',pos:[UX,5.8,UZ],look:[UX,2,UZ],zoom:28,yaw:Math.PI+.35,
+  en:'This is the Ubon Ratchathani National Museum. You can see old things from Ubon here.',
+  thSay:'นี่คือพิพิธภัณฑสถานแห่งชาติ อุบลราชธานี ที่นี่มีของเก่าของเมืองอุบลฯ ให้ชม',words:[['museum','พิพิธภัณฑ์'],['old','เก่า']]},
  {id:'wat',icon:'🛕',name:'Wat Si Ubon Rattanaram',th:'วัดศรีอุบลรัตนาราม',tag:'Near the park · ใกล้ทุ่งศรีเมือง',pos:[WX,9.6,WZ],look:[WX,3,WZ],zoom:30,
   en:'This is Wat Si Ubon Rattanaram. It has a famous Buddha image.',
   thSay:'นี่คือวัดศรีอุบลรัตนาราม มีพระแก้วบุษราคัม พระพุทธรูปที่มีชื่อเสียง',words:[['temple','วัด'],['famous','มีชื่อเสียง']]}];
