@@ -241,8 +241,8 @@
      "kind": "listen",
      "speaker": "Teacher",
      "line": {
-      "en": "The Candle Festival is in July, at the start of Buddhist Lent. People make very big candles from wax.",
-      "th": "งานแห่เทียนพรรษาจัดในเดือนกรกฎาคม ช่วงวันเข้าพรรษา ผู้คนทำเทียนต้นใหญ่มากจากขี้ผึ้ง"
+      "en": "The Candle Festival is in July, the day before Buddhist Lent. People make very big candles from wax.",
+      "th": "งานแห่เทียนพรรษาจัดในเดือนกรกฎาคม ก่อนวันเข้าพรรษา 1 วัน ผู้คนทำเทียนต้นใหญ่มากจากขี้ผึ้ง"
      },
      "prompt": {
       "en": "Listen. When is the Candle Festival?",
