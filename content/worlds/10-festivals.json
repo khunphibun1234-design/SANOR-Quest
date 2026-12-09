@@ -960,8 +960,8 @@
      "kind": "listen",
      "speaker": "Teacher",
      "line": {
-      "en": "There are two kinds of candles. Carved candles: people carve the wax. Stamped candles: people press wax into moulds and stick the patterns on.",
-      "th": "ต้นเทียนมีสองประเภท ประเภทแกะสลัก: ช่างแกะเนื้อเทียนโดยตรง ประเภทติดพิมพ์: ผู้คนกดขี้ผึ้งลงแม่พิมพ์แล้วนำลวดลายมาติดบนต้นเทียน"
+      "en": "There are two kinds of candles. Carved candles: people carve the wax. Stamped candles: people press wax sheets onto moulds with Thai patterns, cut out the patterns and stick them on the candle.",
+      "th": "ต้นเทียนมีสองประเภท ประเภทแกะสลัก: ช่างแกะเนื้อเทียนโดยตรง ประเภทติดพิมพ์: นำแผ่นขี้ผึ้งกดลงบนแม่พิมพ์ลวดลายไทย ตัดแต่ง แล้วนำไปติดเรียงต่อกันบนลำต้นเทียน"
      },
      "prompt": {
       "en": "Listen. How do people make a stamped candle?",
@@ -972,15 +972,15 @@
       "th": "ฟังช่วงที่พูดว่า Stamped candles"
      },
      "why": {
-      "en": "Stamped candles: people press wax into moulds.",
-      "th": "ต้นเทียนติดพิมพ์ ทำโดยกดขี้ผึ้งลงแม่พิมพ์"
+      "en": "Stamped candles: people press wax onto moulds and stick the patterns on the candle.",
+      "th": "ต้นเทียนติดพิมพ์ ทำโดยกดแผ่นขี้ผึ้งลงบนแม่พิมพ์ลวดลายไทย แล้วตัดลวดลายมาติดบนต้นเทียน"
      },
      "reply": {
       "en": "Two kinds of candles! I didn't know that."
      },
      "choices": [
       {
-       "en": "They press wax into moulds."
+       "en": "They press wax onto moulds and stick the patterns on."
       },
       {
        "en": "They carve the wax."
