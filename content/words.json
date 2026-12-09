@@ -1842,9 +1842,9 @@
    }
   },
   {
-   "id": "mask",
-   "en": "mask",
-   "th": "หน้ากาก",
+   "id": "wax",
+   "en": "wax",
+   "th": "ขี้ผึ้ง",
    "cefr": "A2",
    "topic": "festivals",
    "worlds": [
@@ -1852,8 +1852,23 @@
    ],
    "audio": null,
    "example": {
-    "en": "They are wearing masks and dancing.",
-    "th": "พวกเขากำลังสวมหน้ากากและเต้นรำ"
+    "en": "The candles are made of wax.",
+    "th": "ต้นเทียนทำจากขี้ผึ้ง"
+   }
+  },
+  {
+   "id": "carve",
+   "en": "carve",
+   "th": "แกะสลัก",
+   "cefr": "A2",
+   "topic": "festivals",
+   "worlds": [
+    "10"
+   ],
+   "audio": null,
+   "example": {
+    "en": "They are carving pictures on the candles.",
+    "th": "พวกเขากำลังแกะสลักลวดลายบนต้นเทียน"
    }
   },
   {

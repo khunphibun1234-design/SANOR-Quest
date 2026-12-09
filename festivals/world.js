@@ -1,6 +1,6 @@
 'use strict';
 /* Map 05 · Festivals Around Thailand: a school festival fair with a festival calendar at the gate, a Thai sweets stall,
- * a river pier for Loy Krathong, Yi Peng lanterns (north), a Candle Festival float (Ubon) and a Phi Ta Khon stage (Loei).
+ * a river pier for Loy Krathong, Yi Peng lanterns (north), a Candle Festival float and a candle carving yard (Ubon Ratchathani).
  * Places: content/worlds/10-festivals.json */
 window.buildFestivalsWorld=function(e){
 const K=SQProps(e),{B,C,S,M,D,model,tri}=K;
@@ -34,23 +34,27 @@ for(const s of [-1,1]){C(s*1.05,1.5,-6.4,.16,.24,1.1,'#e8bd4a',10);S(s*1.05,2.15
  S(s*.9,1.3,-5.6,.16,.16,.34,'#e8bd4a',8,4);S(s*.9,1.55,-5.32,.12,.14,.14,'#f2c14e',8,4);B(s*.9,1.62,-5.22,.02,.06,.08,'#d9a33a');}   // naga heads at the front
 K.solid(0,-6.4,3.2,2.0);
 for(const x of [-2.2,2.2]){C(x,1.3,-5.0,.03,.03,2.6,'#c9a24a',6);B(x+.2,2.2,-5.0,.36,.7,.02,'#8a6fb0');B(x+.2,2.2,-4.99,.2,.4,.02,'#f2c14e');K.solid(x,-5.0,.3,.3);}   // parade banners
-// Phi Ta Khon stage (east, back): a platform with a painted backdrop and two masked dancers
-B(6.8,.3,-6.4,3.6,.6,2.4,'#8e6a4c');B(6.8,.62,-6.4,3.6,.04,2.4,'#c19a70');B(6.8,2.0,-7.55,3.6,2.4,.12,'#2f4f7a');
-for(const [i,c] of ['#d9534f','#f2c14e','#6fb0a8','#b98bd1'].entries())B(5.5+i*.86,2.3,-7.48,.6,.6,.02,c);K.solid(6.8,-6.4,3.6,2.4);
+// candle carving yard (east, back): a platform with a backdrop and three wax candles being carved (Ubon Candle Festival)
+B(6.8,.3,-6.4,3.6,.6,2.4,'#8e6a4c');B(6.8,.62,-6.4,3.6,.04,2.4,'#c19a70');
+B(6.8,2.0,-7.55,3.6,2.4,.12,'#8a3b3f');B(6.8,3.25,-7.55,3.8,.14,.18,'#e0a64b');   // backdrop with a gold top
+for(const [i,c] of ['#f2c14e','#e8bd4a','#f2c14e','#e8bd4a'].entries())S(5.5+i*.86,2.3,-7.47,.3,.42,.04,c,8,5);   // wax patterns on the backdrop
+for(const x of [5.9,6.8,7.7]){B(x,.72,-6.7,.7,.16,.7,'#6b4f3a');C(x,1.6,-6.7,.32,.36,1.6,'#f2c14e',14);   // wax candles on stands
+ for(const y of [1.0,1.6,2.2])C(x,y,-6.7,.38,.38,.08,'#d9a33a',14);S(x,2.48,-6.7,.24,.16,.24,'#e8bd4a',8,4);C(x,2.7,-6.7,.02,.02,.22,'#5b4636',6);}
+K.solid(6.8,-6.4,3.6,2.4);
 K.lamp(-3.2,2.0,'#ffd36e');K.lamp(3.2,2.0,'#ffd36e');K.planter(-3.2,7.4,'#e9a6c0');K.planter(3.2,7.4,'#f2c14e');K.tree(-8.6,.6,.7,'#6fa66a');K.tree(4.6,.0,.6);K.tree(-3.8,-7.9,.6);
 K.finish();
 const bunting=K.bunting(-2.2,2.2,2.9,7.95,['#c8434b','#f2c14e','#4f8fa8','#f6f3ea']);
-// ---- words change the world: visitors arrive, dancers move, krathongs float, the candle glows and sky lanterns rise ----
+// ---- words change the world: visitors arrive, carvers work, krathongs float, the candle glows and sky lanterns rise ----
 const visitors=['#d9534f','#4f8fa8','#f2c14e','#7aa66e','#b98bd1','#e9806e'].map(c=>K.crowdMesh(c));
 const spots=[[-1.4,3.0],[1.4,3.0],[-1.6,-1.4],[1.6,-1.4],[-3.4,-2.0],[-2.2,-2.6],[3.0,-2.0],[4.2,-2.6],[-3.0,5.4],[-4.2,2.6],[3.6,5.6],[4.0,3.0],[-1.2,0.4],[1.2,0.4],[-5.2,-1.6],[5.6,-1.6]];
-const dancer=(()=>{const c=[['#d9534f','#f2c14e'],['#4f8fa8','#e9806e']];return c.map(([body,hat])=>{B(0,.5,0,.4,.6,.3,body);S(0,1.0,0,.22,.24,.2,'#f4efe6',8,5);S(-.08,1.04,.17,.04,.05,.02,'#2b2522',6,3);S(.08,1.04,.17,.04,.05,.02,'#2b2522',6,3);
- C(0,1.26,.16,.04,.1,.28,'#d9534f',6);C(0,1.45,0,.05,.32,.5,hat,10);for(const s of [-1,1])B(s*.28,.6,0,.08,.5,.08,body);return M();});})();
+const carver=['#f4efe6','#6fb0d6','#e9806e'].map(shirt=>{B(0,.42,0,.36,.5,.26,'#3f4f6a');B(0,.8,0,.38,.36,.28,shirt);S(0,1.12,0,.18,.2,.18,'#c58b5e',8,5);S(0,1.24,0,.19,.1,.19,'#2b2522',8,3);
+ for(const s of [-1,1])B(s*.14,.86,.2,.07,.07,.32,'#c58b5e');B(.14,.86,.38,.03,.03,.12,'#cfd6dc');return M();});   // carvers with small knives
 const krathong=(()=>{C(0,.05,0,.22,.2,.1,'#4f7a4e',10);S(-.06,.14,0,.06,.05,.06,'#f4a3b8',6,3);S(.07,.14,.03,.06,.05,.06,'#f2c14e',6,3);C(0,.25,0,.015,.015,.2,'#fff6d8',5);S(0,.38,0,.03,.05,.03,'#ffd36e',6,3);return M();})();
 const glow=(()=>{S(0,3.25,-6.4,.16,.24,.16,'#ffd36e',8,5);S(0,3.25,-6.4,.3,.36,.3,'#fff1b8',8,5);return M();})();
 const sky=(()=>{S(0,0,0,.18,.24,.18,'#f2a14e',8,5);S(0,-.16,0,.1,.04,.1,'#ffd36e',6,3);return M();})();
 return{colliders:K.colliders,render(t,yaw,fx={}){K.render(t);D(bunting);const calm=K.calm();
  const n=Math.min(fx.visitors||0,spots.length);for(let i=0;i<n;i++){const [x,z]=spots[i],b=calm?0:Math.abs(Math.sin(t*2.2+i))*.05;D(visitors[i%visitors.length],model(x,b,z,Math.atan2(-x,-z)));}
- dancer.forEach((m,i)=>{const x=6.0+i*1.6,hop=calm?0:Math.abs(Math.sin(t*3+i*1.4))*.12;D(m,model(x,.62+hop,-6.2,calm?0:Math.sin(t*2+i)*.5));});
+ carver.forEach((m,i)=>{const x=5.9+i*.9,lean=calm?0:Math.sin(t*1.6+i*1.3)*.1;D(m,model(x,.64,-5.95,Math.PI+lean));});
  const k=Math.min(fx.krathongs||0,5);for(let i=0;i<k;i++){const z=2.0+((calm?i*1.1:(t*.25+i*1.1))%5.4),x=7.4+(i%2)*.9+(calm?0:Math.sin(t+i)*.1);D(krathong,model(x,.06,z,0));}
  if(fx.candle)D(glow,model(0,calm?0:Math.sin(t*6)*.02,0,0));
  if(fx.lanterns)for(let i=0;i<10;i++){const x=-8+((i*37)%160)/10,z=-7+((i*53)%120)/10,y=calm?4+i*.3:3+((t*.5+i*.7)%6);D(sky,model(x,y,z,0));}}};};
