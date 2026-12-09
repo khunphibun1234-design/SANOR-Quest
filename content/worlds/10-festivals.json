@@ -73,13 +73,13 @@
    ]
   },
   "candle": {
-   "name": "Candle parade",
+   "name": "Candle monument",
    "en": "Candles",
    "th": "ขบวนแห่เทียนพรรษา",
    "icon": "🕯️",
    "pos": [
     0,
-    3.8,
+    8.4,
     -5.8
    ],
    "approach": [
@@ -883,7 +883,7 @@
      "go": "Go to the candle parade with your microphone.",
      "questions": [
       "carrying",
-      "drums"
+      "stamped"
      ]
     },
     {
@@ -956,37 +956,37 @@
      ],
      "answer": 0
     },
-    "drums": {
+    "stamped": {
      "kind": "listen",
-     "speaker": "Alex",
+     "speaker": "Teacher",
      "line": {
-      "en": "Look! The dancers are wearing gold costumes, and the drummers are playing music.",
-      "th": "ดูสิ นักเต้นกำลังสวมชุดสีทอง และมือกลองกำลังเล่นดนตรี"
+      "en": "There are two kinds of candles. Carved candles: people carve the wax. Stamped candles: people press wax into moulds and stick the patterns on.",
+      "th": "ต้นเทียนมีสองประเภท ประเภทแกะสลัก: ช่างแกะเนื้อเทียนโดยตรง ประเภทติดพิมพ์: ผู้คนกดขี้ผึ้งลงแม่พิมพ์แล้วนำลวดลายมาติดบนต้นเทียน"
      },
      "prompt": {
-      "en": "Listen. What are the drummers doing?",
-      "th": "ฟังแล้วตอบว่ามือกลองกำลังทำอะไร"
+      "en": "Listen. How do people make a stamped candle?",
+      "th": "ฟังแล้วตอบว่าต้นเทียนประเภทติดพิมพ์ทำอย่างไร"
      },
      "hint": {
-      "en": "Listen for drummers.",
-      "th": "ฟังคำว่า drummers"
+      "en": "Listen for Stamped candles.",
+      "th": "ฟังช่วงที่พูดว่า Stamped candles"
      },
      "why": {
-      "en": "The drummers are playing music.",
-      "th": "มือกลองกำลังเล่นดนตรี"
+      "en": "Stamped candles: people press wax into moulds.",
+      "th": "ต้นเทียนติดพิมพ์ ทำโดยกดขี้ผึ้งลงแม่พิมพ์"
      },
      "reply": {
-      "en": "I can feel the drums in my heart!"
+      "en": "Two kinds of candles! I didn't know that."
      },
      "choices": [
       {
-       "en": "Playing music."
+       "en": "They press wax into moulds."
       },
       {
-       "en": "Wearing masks."
+       "en": "They carve the wax."
       },
       {
-       "en": "Carrying a candle."
+       "en": "They paint the wax."
       }
      ],
      "answer": 0

@@ -1872,6 +1872,21 @@
    }
   },
   {
+   "id": "mould",
+   "en": "mould",
+   "th": "แม่พิมพ์",
+   "cefr": "B1",
+   "topic": "festivals",
+   "worlds": [
+    "10"
+   ],
+   "audio": null,
+   "example": {
+    "en": "People press wax into moulds.",
+    "th": "ผู้คนกดขี้ผึ้งลงแม่พิมพ์"
+   }
+  },
+  {
    "id": "parade",
    "en": "parade",
    "th": "ขบวนแห่",
