@@ -60,3 +60,8 @@ test('the painted town map has a tap area for each of the ten worlds, in play or
   for(let i=0;i<10;i++){const [slug,no,title]=MAPS[i];await expect(nodes.nth(i)).toHaveAttribute('aria-label',new RegExp(`^Choose Map ${no} ${title.replace(/[&]/g,'\\$&')}`));
     await nodes.nth(i).locator('rect.town-hit').click();await expect(nodes.nth(i)).toHaveAttribute('aria-pressed','true');
     await expect(page.locator('.map-detail h3').first()).toHaveText(title);}});
+test('Map 05 has a day / night button that switches the festival to night and back',async({page})=>{
+  const errors=watch(page);await page.goto('/festivals/?quality=low');await page.click('#startBtn');
+  const nb=page.locator('#nightBtn');await expect(nb).toHaveAttribute('aria-pressed','false');
+  await nb.click();await expect(nb).toHaveAttribute('aria-pressed','true');await expect(nb).toHaveAttribute('aria-label','Switch to day');
+  await page.waitForTimeout(600);await nb.click();await expect(nb).toHaveAttribute('aria-pressed','false');expect(errors).toEqual([]);});

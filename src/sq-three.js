@@ -57,6 +57,8 @@ function makeWorldAdapter(scene){
  const adapter={
   box(x,y,z,w,h,d,col,ry=0){const m=Math.min(w,h,d);const g=m<.05?new BoxGeometry(w,h,d):new RoundedBoxGeometry(w,h,d,2,Math.min(.04,m*.3));g.rotateY(ry);g.translate(x,y,z);push(g,col);},
   cylinder(x,y,z,r1,r2,h,col,n=12){const g=new CylinderGeometry(r2,r1,h,Math.max(n*2,16));g.translate(x,y,z);push(g,col);},
+  // A turned shape (vase, lotus base, spire): pts = [[radius, height], …] from the bottom up
+  lathe(pts,x,y,z,col,seg=16){const g=new LatheGeometry(pts.map(([r,h])=>new Vector2(r,h)),seg);g.translate(x,y,z);push(g,col);},
   ellipsoid(x,y,z,rx,ry,rz,col,seg=10,rings=6){const g=new SphereGeometry(1,Math.max(seg*2,16),Math.max(rings*2,10));g.scale(rx,ry,rz);g.translate(x,y,z);push(g,col);},
   // Raw triangles (roofs, sparkles, the ocean). The old layouts mix windings, so these are drawn double-sided.
   tri(a,b,c,col){const k=color(col);if(!tris.has(k))tris.set(k,[]);tris.get(k).push(...a,...b,...c);},
@@ -98,20 +100,26 @@ function createEngine(canvas,o={}){
  renderer.shadowMap.enabled=!LOW_Q&&!MID_Q;renderer.shadowMap.type=PCFSoftShadowMap;renderer.setClearColor(new Color(opt.background),1);
  const scene=new Scene();scene.fog=new Fog(new Color(opt.background),opt.fog[0],opt.fog[1]);
  const pmrem=new PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.22;
- scene.add(new HemisphereLight(0xdfeaf7,0xa98f68,.8));
+ const hemi=new HemisphereLight(0xdfeaf7,0xa98f68,.8);scene.add(hemi);
  const sun=new DirectionalLight(0xffe9c7,opt.sun);sun.castShadow=true;sun.shadow.mapSize.set(BUDGET?1024:2048,BUDGET?1024:2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.025;sun.shadow.radius=4;
  scene.add(sun,sun.target);const SUN_DIR=new Vector3(-.45,1,.42).normalize();
  function setShadow(c,r){sun.target.position.set(...c);sun.position.set(c[0]+SUN_DIR.x*40,c[1]+SUN_DIR.y*40,c[2]+SUN_DIR.z*40);const s=sun.shadow.camera;s.left=-r;s.right=r;s.top=r;s.bottom=-r;s.near=5;s.far=90;s.updateProjectionMatrix();}
  setShadow(opt.shadowCenter,opt.shadowRadius);
  const camera=new PerspectiveCamera();camera.matrixAutoUpdate=false;
- const {adapter,beginFrame}=makeWorldAdapter(scene);
+ const {adapter,beginFrame,registered}=makeWorldAdapter(scene);
+ // Night (0 = day … 1 = night): darker sky and light; colours listed in glow shine (lamps, candles, lanterns)
+ const DAY_C=new Color(opt.background),NIGHT_C=new Color(opt.night||'#1d1838'),SUN_C=new Color(0xffe9c7),MOON_C=new Color(0x8f9cff),SKY=new Color();
+ function setNight(k,glow={}){SKY.copy(DAY_C).lerp(NIGHT_C,k);renderer.setClearColor(SKY,1);scene.fog.color.copy(SKY);
+  hemi.intensity=.8*(1-.6*k);sun.intensity=opt.sun*(1-.75*k);sun.color.copy(SUN_C).lerp(MOON_C,k);scene.environmentIntensity=.22*(1-.5*k);
+  for(const h of registered)for(const m of h.group.children){const g=glow[m.userData.col];if(g===undefined)continue;
+   m.material.emissive.set(m.userData.col);m.material.emissiveIntensity=g*k;}}
  let vp=IDENTITY,lastView=null,lastProj=null,prev=0,slowT=0,slowN=0,frames=0;const qualityLog=[];
  const view4=new Matrix4(),proj4=new Matrix4();
  function lowerQuality(){if(pixelCap>1.25){pixelCap=1;renderer.setPixelRatio(1);return'resolution';}if(sun.shadow.mapSize.x>1024){sun.shadow.mapSize.set(1024,1024);sun.shadow.map?.dispose();sun.shadow.map=null;return'shadow-size';}if(renderer.shadowMap.enabled){renderer.shadowMap.enabled=false;scene.traverse(x=>{if(x.material)x.material.needsUpdate=true;});return'shadows';}return null;}
  function resize(){renderer.setSize(innerWidth,innerHeight,false);}
  addEventListener('resize',resize);
  const api={...adapter,mul,lookAt:(e,t)=>(lastView=lookAt(e,t)),perspective:(f,a,n,fa)=>(lastProj=perspective(f,a,n,fa)),
-  resize,setShadow,setTime(t){waterTime.value=t;},isGPU:true,renderer,scene,THREE,
+  resize,setShadow,setNight,setTime(t){waterTime.value=t;},isGPU:true,renderer,scene,THREE,
   begin(matrix){vp=matrix;
    // The maps pass mul(projection, view). When we saw both halves this frame, give Three.js the real camera
    // (correct fog and shadows); otherwise fall back to treating the whole matrix as the projection.

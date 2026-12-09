@@ -73,13 +73,13 @@
    ]
   },
   "candle": {
-   "name": "Candle parade",
+   "name": "Candle monument",
    "en": "Candles",
    "th": "ขบวนแห่เทียนพรรษา",
    "icon": "🕯️",
    "pos": [
     0,
-    3.8,
+    8.4,
     -5.8
    ],
    "approach": [
@@ -87,11 +87,11 @@
     -3.6
    ]
   },
-  "phitakhon": {
-   "name": "Phi Ta Khon stage",
-   "en": "Masks",
-   "th": "เวทีผีตาโขน",
-   "icon": "🎭",
+  "carving": {
+   "name": "Candle carving yard",
+   "en": "Carving",
+   "th": "ลานแกะสลักเทียน",
+   "icon": "🪔",
    "pos": [
     6.8,
     3.8,
@@ -118,8 +118,8 @@
    },
    "icon": "📅",
    "summary": {
-    "en": "Read the festival calendar with Alex, then visit the lantern and mask zones to find out what people do.",
-    "th": "อ่านปฏิทินเทศกาลกับ Alex แล้วไปซุ้มโคมและซุ้มหน้ากากเพื่อดูว่าผู้คนทำอะไร"
+    "en": "Read the festival calendar with Alex, then visit the Yi Peng lanterns and the candle carvers of Ubon to find out what people do.",
+    "th": "อ่านปฏิทินเทศกาลกับ Alex แล้วไปลานโคมยี่เป็งและลานแกะสลักเทียนเมืองอุบลฯ เพื่อดูว่าผู้คนทำอะไร"
    },
    "stages": [
     {
@@ -147,14 +147,14 @@
      ]
     },
     {
-     "id": "northeast",
-     "title": "Masks of the northeast",
-     "subtitle": "At the Phi Ta Khon stage",
-     "th": "หน้ากากอีสาน",
-     "target": "phitakhon",
-     "go": "Go to the Phi Ta Khon stage.",
+     "id": "ubon",
+     "title": "Candles of Ubon",
+     "subtitle": "At the candle carving yard",
+     "th": "เทียนพรรษาเมืองอุบล",
+     "target": "carving",
+     "go": "Go to the candle carving yard.",
      "questions": [
-      "loei",
+      "ubon",
       "favourite"
      ]
     },
@@ -163,8 +163,8 @@
      "title": "My festival card",
      "subtitle": "My favourite festival is …",
      "th": "การ์ดเทศกาลโปรด",
-     "target": "phitakhon",
-     "go": "Write your festival card by the stage.",
+     "target": "carving",
+     "go": "Write your festival card by the candles.",
      "questions": []
     }
    ],
@@ -220,11 +220,6 @@
         "Everywhere"
        ],
        [
-        "🎭 Phi Ta Khon",
-        "June",
-        "Loei"
-       ],
-       [
         "🕯️ Candle Festival",
         "July",
         "Ubon Ratchathani"
@@ -246,8 +241,8 @@
      "kind": "listen",
      "speaker": "Teacher",
      "line": {
-      "en": "The Candle Festival in Ubon is in July. People make very big candles from wax.",
-      "th": "งานแห่เทียนพรรษาที่อุบลฯ จัดในเดือนกรกฎาคม ผู้คนทำเทียนต้นใหญ่มากจากขี้ผึ้ง"
+      "en": "The Candle Festival is in July, the day before Buddhist Lent. People make very big candles from wax.",
+      "th": "งานแห่เทียนพรรษาจัดในเดือนกรกฎาคม ก่อนวันเข้าพรรษา 1 วัน ผู้คนทำเทียนต้นใหญ่มากจากขี้ผึ้ง"
      },
      "prompt": {
       "en": "Listen. When is the Candle Festival?",
@@ -262,7 +257,7 @@
       "th": "งานแห่เทียนพรรษาจัดในเดือนกรกฎาคม"
      },
      "reply": {
-      "en": "That's our festival here in Ubon!"
+      "en": "Very big candles? I want to see them!"
      },
      "choices": [
       {
@@ -348,37 +343,37 @@
       "en": "Yi Peng is in the north of Thailand."
      }
     },
-    "loei": {
+    "ubon": {
      "kind": "listen",
      "speaker": "Teacher",
      "line": {
-      "en": "Phi Ta Khon is in Loei, in June. People wear colourful masks and dance in the street.",
-      "th": "ผีตาโขนจัดที่จังหวัดเลยในเดือนมิถุนายน ผู้คนสวมหน้ากากสีสันสดใสและเต้นรำบนถนน"
+      "en": "The Candle Festival is in Ubon Ratchathani, our home province! People carve beautiful pictures on the candles.",
+      "th": "งานแห่เทียนพรรษาจัดที่จังหวัดอุบลราชธานี บ้านของเราเอง ผู้คนแกะสลักลวดลายสวยงามบนต้นเทียน"
      },
      "prompt": {
-      "en": "Listen. Where is Phi Ta Khon?",
-      "th": "ฟังแล้วตอบว่าผีตาโขนจัดที่ไหน"
+      "en": "Listen. Where is the Candle Festival?",
+      "th": "ฟังแล้วตอบว่างานแห่เทียนพรรษาจัดที่ไหน"
      },
      "hint": {
       "en": "Listen for is in …",
       "th": "ฟังคำว่า is in …"
      },
      "why": {
-      "en": "Phi Ta Khon is in Loei.",
-      "th": "ผีตาโขนจัดที่จังหวัดเลย"
+      "en": "The Candle Festival is in Ubon Ratchathani.",
+      "th": "งานแห่เทียนพรรษาจัดที่จังหวัดอุบลราชธานี"
      },
      "reply": {
-      "en": "The masks are amazing!"
+      "en": "Ubon is your home! The candles are amazing."
      },
      "choices": [
       {
-       "en": "In Loei."
-      },
-      {
-       "en": "In Ubon."
+       "en": "In Ubon Ratchathani."
       },
       {
        "en": "In Chiang Mai."
+      },
+      {
+       "en": "In Bangkok."
       }
      ],
      "answer": 0
@@ -875,8 +870,8 @@
    },
    "icon": "🎤",
    "summary": {
-    "en": "Be the school's festival reporter: describe the candle parade, the Phi Ta Khon dancers and the lanterns as they happen.",
-    "th": "เป็นนักข่าวเทศกาลของโรงเรียน บรรยายขบวนแห่เทียน นักเต้นผีตาโขน และโคมลอยที่กำลังเกิดขึ้นตรงหน้า"
+    "en": "Be the school's festival reporter: describe the candle parade, the candle carvers of Ubon and the lanterns as they happen.",
+    "th": "เป็นนักข่าวเทศกาลของโรงเรียน บรรยายขบวนแห่เทียน ช่างแกะสลักเทียนเมืองอุบลฯ และโคมลอยที่กำลังเกิดขึ้นตรงหน้า"
    },
    "stages": [
     {
@@ -888,19 +883,19 @@
      "go": "Go to the candle parade with your microphone.",
      "questions": [
       "carrying",
-      "drums"
+      "stamped"
      ]
     },
     {
-     "id": "masks",
-     "title": "The mask dancers",
-     "subtitle": "At the Phi Ta Khon stage",
-     "th": "นักเต้นหน้ากาก",
-     "target": "phitakhon",
-     "go": "Go to the Phi Ta Khon stage.",
+     "id": "carvers",
+     "title": "The candle carvers",
+     "subtitle": "At the candle carving yard",
+     "th": "ช่างแกะสลักเทียน",
+     "target": "carving",
+     "go": "Go to the candle carving yard.",
      "questions": [
-      "wearing",
-      "baskets"
+      "carve",
+      "wax"
      ]
     },
     {
@@ -961,109 +956,108 @@
      ],
      "answer": 0
     },
-    "drums": {
+    "stamped": {
      "kind": "listen",
-     "speaker": "Alex",
+     "speaker": "Teacher",
      "line": {
-      "en": "Look! The dancers are wearing gold costumes, and the drummers are playing music.",
-      "th": "ดูสิ นักเต้นกำลังสวมชุดสีทอง และมือกลองกำลังเล่นดนตรี"
+      "en": "There are two kinds of candles. Carved candles: people carve the wax. Stamped candles: people press wax sheets onto moulds with Thai patterns, cut out the patterns and stick them on the candle.",
+      "th": "ต้นเทียนมีสองประเภท ประเภทแกะสลัก: ช่างแกะเนื้อเทียนโดยตรง ประเภทติดพิมพ์: นำแผ่นขี้ผึ้งกดลงบนแม่พิมพ์ลวดลายไทย ตัดแต่ง แล้วนำไปติดเรียงต่อกันบนลำต้นเทียน"
      },
      "prompt": {
-      "en": "Listen. What are the drummers doing?",
-      "th": "ฟังแล้วตอบว่ามือกลองกำลังทำอะไร"
+      "en": "Listen. How do people make a stamped candle?",
+      "th": "ฟังแล้วตอบว่าต้นเทียนประเภทติดพิมพ์ทำอย่างไร"
      },
      "hint": {
-      "en": "Listen for drummers.",
-      "th": "ฟังคำว่า drummers"
+      "en": "Listen for Stamped candles.",
+      "th": "ฟังช่วงที่พูดว่า Stamped candles"
      },
      "why": {
-      "en": "The drummers are playing music.",
-      "th": "มือกลองกำลังเล่นดนตรี"
+      "en": "Stamped candles: people press wax onto moulds and stick the patterns on the candle.",
+      "th": "ต้นเทียนติดพิมพ์ ทำโดยกดแผ่นขี้ผึ้งลงบนแม่พิมพ์ลวดลายไทย แล้วตัดลวดลายมาติดบนต้นเทียน"
      },
      "reply": {
-      "en": "I can feel the drums in my heart!"
+      "en": "Two kinds of candles! I didn't know that."
      },
      "choices": [
       {
-       "en": "Playing music."
+       "en": "They press wax onto moulds and stick the patterns on."
       },
       {
-       "en": "Wearing masks."
+       "en": "They carve the wax."
       },
       {
-       "en": "Carrying a candle."
+       "en": "They paint the wax."
       }
      ],
      "answer": 0
     },
-    "wearing": {
+    "carve": {
      "kind": "choice",
      "speaker": "Alex",
      "line": {
-      "en": "Who are they? Their faces are so big and colourful!",
-      "th": "พวกเขาเป็นใคร หน้าใหญ่และสีสันสดใสมาก"
+      "en": "Who are they? They have small knives and big yellow candles!",
+      "th": "พวกเขาเป็นใคร ถือมีดเล็ก ๆ กับเทียนสีเหลืองต้นใหญ่"
      },
      "prompt": {
-      "en": "Answer Alex.",
-      "th": "ตอบ Alex"
+      "en": "Tell the viewers what they are doing.",
+      "th": "บอกผู้ชมว่าพวกเขากำลังทำอะไร"
      },
      "hint": {
       "en": "They are + verb-ing.",
       "th": "They are + กริยาเติม -ing"
      },
      "why": {
-      "en": "They are wearing masks and dancing. Both verbs take -ing after are",
-      "th": "They are wearing masks and dancing. แปลว่า พวกเขากำลังสวมหน้ากากและเต้นรำ"
+      "en": "They are carving pictures on the candles. The verb takes -ing after are",
+      "th": "They are carving pictures on the candles. แปลว่า พวกเขากำลังแกะสลักลวดลายบนต้นเทียน"
      },
      "reply": {
-      "en": "Oh, I see! They're having fun."
+      "en": "Wow! The pictures are so beautiful."
      },
      "choices": [
       {
-       "en": "They are wearing masks and dancing."
+       "en": "They are carving pictures on the candles."
       },
       {
-       "en": "They wearing masks and dancing."
+       "en": "They carving pictures on the candles."
       },
       {
-       "en": "They are wear masks and dance."
+       "en": "They are carve pictures on the candles."
       }
      ],
      "answer": 0
     },
-    "baskets": {
+    "wax": {
      "kind": "order",
      "speaker": "Teacher",
      "line": {
-      "en": "Phi Ta Khon hats are special. Tell the viewers about them.",
-      "th": "หมวกผีตาโขนพิเศษมาก เล่าให้ผู้ชมฟังหน่อย"
+      "en": "The candles are big and yellow. Tell the viewers what they are made of.",
+      "th": "ต้นเทียนใหญ่และสีเหลือง บอกผู้ชมหน่อยว่าทำจากอะไร"
      },
      "prompt": {
       "en": "Put the words in order.",
       "th": "เรียงคำให้ถูก"
      },
      "hint": {
-      "en": "The hats are made of …",
-      "th": "The hats are made of …"
+      "en": "The candles are made of …",
+      "th": "The candles are made of …"
      },
      "why": {
-      "en": "The hats are made of rice baskets. Phi Ta Khon hats are made from sticky rice baskets (huad).",
-      "th": "The hats are made of rice baskets. แปลว่า หมวกทำจากหวดนึ่งข้าวเหนียว"
+      "en": "The candles are made of wax.",
+      "th": "The candles are made of wax. แปลว่า ต้นเทียนทำจากขี้ผึ้ง"
      },
      "reply": {
       "en": "Excellent! The viewers love that fact."
      },
      "tokens": [
       "The",
-      "hats",
+      "candles",
       "are",
       "made",
       "of",
-      "rice",
-      "baskets."
+      "wax."
      ],
      "answerText": {
-      "en": "The hats are made of rice baskets."
+      "en": "The candles are made of wax."
      }
     },
     "hello": {
@@ -1215,8 +1209,8 @@
      "th": "พวกเขากำลังแบกเทียนต้นใหญ่"
     },
     {
-     "en": "They are wearing masks and dancing.",
-     "th": "พวกเขากำลังสวมหน้ากากและเต้นรำ"
+     "en": "They are carving pictures on the candles.",
+     "th": "พวกเขากำลังแกะสลักลวดลายบนต้นเทียน"
     },
     {
      "en": "Hello from Yi Peng! People are lighting lanterns.",
