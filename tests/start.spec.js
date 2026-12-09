@@ -4,7 +4,7 @@ const demoClass=page=>page.evaluate(async()=>{await SQBackend.teacher.signIn('kr
 test('a new session opens the splash first; "play without a class" goes straight to the town map (no pre-test)',async({browser})=>{
   const ctx=await browser.newContext();const page=await ctx.newPage();const errors=watch(page);
   await page.goto('/');await expect(page).toHaveURL(/\/start\/\?next=$/);
-  await expect(page.locator('.splash-logo')).toBeVisible();await page.click('#startBtn');
+  await expect(page.locator('.splash-art')).toBeVisible();await page.click('#startBtn');
   await expect(page.locator('#loginForm h1')).toHaveText('Student login');await expect(page).toHaveURL(/#login$/);
   await page.click('#guestBtn');await expect(page.locator('#townMap')).toBeVisible();await expect(page).not.toHaveURL(/test/);   // the tests are for students in a class
   await page.goto('/');await expect(page.locator('#townMap')).toBeVisible();                        // same session: no splash again
