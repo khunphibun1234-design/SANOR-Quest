@@ -1,6 +1,6 @@
 'use strict';
-/* Map 05 · Festivals Around Thailand: a school festival fair with a festival calendar at the gate, a Thai sweets stall,
- * a river pier for Loy Krathong, Yi Peng lanterns (north), a Candle Festival monument with a moving candle parade and a candle carving yard (Ubon Ratchathani).
+/* Map 05 · Ubon Festivals: a school festival fair with a festival calendar at the gate, a Thai sweets stall,
+ * a river pier for Loy Krathong, a long-boat race on the Mun River, a Candle Festival monument with a moving candle parade and a candle carving yard (Ubon Ratchathani).
  * Places: content/worlds/10-festivals.json */
 window.buildFestivalsWorld=function(e){
 const K=SQProps(e),{B,C,S,M,D,model,tri}=K;
@@ -20,11 +20,11 @@ K.table(-5.4,6.4);K.table(-7.6,6.8);
 K.finish();K.water(8.0,4.6,2.6,7.0,'#6aa9c4');K.solid(8.0,4.6,2.6,7.0);
 B(6.0,.2,4.4,1.6,.16,1.6,'#a78462');for(const [x,z] of [[5.3,3.7],[6.7,3.7],[5.3,5.1],[6.7,5.1]])C(x,.3,z,.06,.06,.6,'#8e7052',6);
 K.table(5.0,6.8,'#e5cda5');for(const dx of [-.25,.25]){C(5.0+dx,.82,6.8,.16,.12,.08,'#7aa66e',10);S(5.0+dx,.9,6.8,.06,.06,.06,'#f4a3b8',6,4);}
-// Yi Peng lanterns (west, back): a Lanna-style gate and hanging lanterns on wires
-for(const x of [-8.4,-5.2]){C(x,1.5,-6.4,.1,.1,3.0,'#8e6a4c',8);K.solid(x,-6.4,.3,.3);}
-tri([-8.8,3.0,-6.4],[-4.8,3.0,-6.4],[-6.8,4.0,-6.4],'#8a3b3f');tri([-8.8,3.0,-6.38],[-6.8,4.0,-6.38],[-4.8,3.0,-6.38],'#8a3b3f');B(-6.8,2.95,-6.4,4.2,.14,.2,'#e0a64b');
-for(const z of [-5.4,-3.6])B(-6.8,2.6,z,3.8,.02,.02,'#5b4a3a');for(const x of [-8.6,-5.0])for(const z of [-5.4,-3.6])C(x,1.3,z,.05,.05,2.6,'#5b4a3a',6);
-for(const z of [-5.4,-3.6])for(let i=0;i<5;i++)S(-8.2+i*.7,2.35,z,.16,.2,.16,['#f2a14e','#e9806e','#f2c14e'][i%3],8,5);
+// long-boat race on the Mun River (west, back): a stretch of river, a finish post with flags and a judges' tent
+K.finish();K.water(-6.9,-6.5,4.8,3.4,'#6aa9c4');K.solid(-6.9,-6.5,4.8,3.4);
+B(-6.9,.06,-4.7,4.8,.12,.2,'#bfae8a');B(-6.9,.06,-8.3,4.8,.12,.2,'#bfae8a');   // river banks
+C(-4.7,1.3,-8.4,.06,.06,2.6,'#8e6a4c',6);B(-4.7,2.4,-8.4,.06,.5,.7,'#c8434b');B(-4.7,2.4,-8.0,.06,.5,.1,'#f6f3ea');   // finish post and flag
+for(const x of [-8.9,-7.3])for(const z of [-4.1,-3.5])C(x,1.0,z,.05,.05,2.0,'#8e6a4c',6);B(-8.1,2.05,-3.8,1.9,.1,.9,'#2d3f7c');B(-8.1,.75,-3.8,1.4,.06,.5,'#c19a70');K.solid(-8.1,-3.8,1.9,.9);   // judges' tent
 // Candle Festival monument (back, centre), after the one at Thung Si Mueang, Ubon Ratchathani: a golden boat with a
 // Garuda prow and a swept stern on a carved plinth, a lotus base, a tall carved wax candle and a tiered spire
 const MX=0,MZ=-6.4,LT=K.lathe||e.lathe;
@@ -55,14 +55,17 @@ K.solid(6.8,-6.4,3.6,2.4);
 K.lamp(-3.2,2.0,'#ffd36e');K.lamp(3.2,2.0,'#ffd36e');K.planter(-3.2,7.4,'#e9a6c0');K.planter(3.2,7.4,'#f2c14e');K.tree(-8.6,.6,.7,'#6fa66a');K.tree(4.6,.0,.6);K.tree(-3.8,-7.9,.6);
 K.finish();
 const bunting=K.bunting(-2.2,2.2,2.9,7.95,['#c8434b','#f2c14e','#4f8fa8','#f6f3ea']);
-// ---- words change the world: visitors arrive, carvers work, the candle parade grows, krathongs float, the candle glows and sky lanterns rise ----
+// ---- words change the world: visitors arrive, carvers work, the candle parade grows, krathongs float, the candle glows and the long boats race ----
 const visitors=['#d9534f','#4f8fa8','#f2c14e','#7aa66e','#b98bd1','#e9806e'].map(c=>K.crowdMesh(c));
 const spots=[[-1.4,3.0],[1.4,3.0],[-1.6,-1.4],[1.6,-1.4],[-3.4,-2.0],[-2.2,-2.6],[3.0,-2.0],[4.2,-2.6],[-3.0,5.4],[-4.2,2.6],[3.6,5.6],[4.0,3.0],[-1.2,0.4],[1.2,0.4],[-5.2,-1.6],[5.6,-1.6]];
 const carver=['#f4efe6','#6fb0d6','#e9806e'].map(shirt=>{B(0,.42,0,.36,.5,.26,'#3f4f6a');B(0,.8,0,.38,.36,.28,shirt);S(0,1.12,0,.18,.2,.18,'#c58b5e',8,5);S(0,1.24,0,.19,.1,.19,'#2b2522',8,3);
  for(const s of [-1,1])B(s*.14,.86,.2,.07,.07,.32,'#c58b5e');B(.14,.86,.38,.03,.03,.12,'#cfd6dc');return M();});   // carvers with small knives
 const krathong=(()=>{C(0,.05,0,.22,.2,.1,'#4f7a4e',10);S(-.06,.14,0,.06,.05,.06,'#f4a3b8',6,3);S(.07,.14,.03,.06,.05,.06,'#f2c14e',6,3);C(0,.25,0,.015,.015,.2,'#fff6d8',5);S(0,.38,0,.03,.05,.03,'#ffd36e',6,3);return M();})();
 const glow=(()=>{S(MX,TOP+.15,MZ,.14,.22,.14,'#ffd36e',8,5);S(MX,TOP+.15,MZ,.26,.34,.26,'#fff1b8',8,5);return M();})();
-const sky=(()=>{S(0,0,0,.18,.24,.18,'#f2a14e',8,5);S(0,-.16,0,.1,.04,.1,'#ffd36e',6,3);return M();})();
+// long boats: a thin hull with a gold prow and a row of rowers in team colours
+const boatMesh=shirt=>{B(0,.12,0,3.0,.14,.34,'#7a4a2a');B(0,.2,0,3.0,.03,.38,'#e0a64b');tri([1.45,.12,0],[1.85,.62,0],[1.4,.24,0],'#e8bd4a');C(-1.5,.3,0,.03,.03,.4,'#e8bd4a',6);
+ for(let i=0;i<7;i++){const x=-1.1+i*.36;B(x,.34,0,.14,.2,.16,shirt);S(x,.5,0,.07,.08,.07,'#c99a72',6,4);B(x+.08,.3,.2,.04,.04,.36,'#a78462');}return M();};
+const boats=[boatMesh('#c8434b'),boatMesh('#2d3f7c')];
 // ---- the candle parade: little floats (carved and stamped candles) with dancers go round the square ----
 const floatMesh=kind=>{B(0,.28,0,1.2,.3,.62,kind?'#7a2f5c':'#5a2a7a');B(0,.46,0,1.26,.06,.68,'#e0a64b');for(const x of [-.42,.42])for(const z of [-.32,.32])C(x,.14,z,.13,.13,.06,'#3f3a35',10);
  const wax=kind?'#ffd36b':'#f2c14e';C(0,1.0,0,.16,.19,1.0,wax,14);for(const y of [.62,.95,1.3])C(0,y,0,.2,.2,.05,'#d9a33a',14);
@@ -85,4 +88,5 @@ return{colliders:K.colliders,render(t,yaw,fx={}){K.render(t);D(bunting);const ca
  for(let i=0;i<nf;i++){const d=run-i*gap,[x,z,dx,dz]=along(d);D(floats[i%2],model(x,0,z,Math.atan2(-dz,dx)));
   for(let j=0;j<2;j++){const [px,pz,ex,ez]=along(d-1.0-j*.55),side=(j%2?1:-1)*.28,hop=calm?0:Math.abs(Math.sin(t*3+i+j))*.06;D(dancerMesh[(i+j)%3],model(px-ez*side,hop,pz+ex*side,Math.atan2(ex,ez)+(calm?0:Math.sin(t*2+j)*.4)));}}
  if(fx.candle||night>.5)D(glow,model(0,calm?0:Math.sin(t*6)*.02,0,0));
- if(fx.lanterns)for(let i=0;i<10;i++){const x=-8+((i*37)%160)/10,z=-7+((i*53)%120)/10,y=calm?4+i*.3:3+((t*.5+i*.7)%6);D(sky,model(x,y,z,0));}}};};
+ // two boats in lanes; they race up the river (looping) once fx.race, otherwise they wait at the start
+ boats.forEach((m,i)=>{const lap=fx.race&&!calm?((t*(.7+i*.1)+i*.5)%2.2):0;D(m,model(-8.2+lap,.08,-7.2+i*1.3,0,.7));});}};};

@@ -1812,9 +1812,9 @@
    }
   },
   {
-   "id": "lantern",
-   "en": "lantern",
-   "th": "โคม",
+   "id": "row",
+   "en": "row",
+   "th": "พาย (เรือ)",
    "cefr": "A2",
    "topic": "festivals",
    "worlds": [
@@ -1822,8 +1822,23 @@
    ],
    "audio": null,
    "example": {
-    "en": "People light lanterns at night.",
-    "th": "ผู้คนจุดโคมตอนกลางคืน"
+    "en": "People row the boats very fast.",
+    "th": "ผู้คนพายเรืออย่างเร็วมาก"
+   }
+  },
+  {
+   "id": "race",
+   "en": "race",
+   "th": "การแข่งขัน / แข่ง",
+   "cefr": "A2",
+   "topic": "festivals",
+   "worlds": [
+    "10"
+   ],
+   "audio": null,
+   "example": {
+    "en": "The boat race is on the Mun River.",
+    "th": "การแข่งเรือยาวจัดที่แม่น้ำมูล"
    }
   },
   {
