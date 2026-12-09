@@ -23,7 +23,7 @@ for(const x of [-1.0,1.0])C(x,.9,6.6,.06,.06,1.8,'#8e7052',8);B(0,1.5,6.6,2.4,1.
 for(const z of [6.54,6.66]){for(const [i,c] of ['#f2c14e','#dfe5ea','#6fb0d6','#5a6d86'].entries())B(-.75+i*.5,1.65,z,.38,.38,.02,c);B(0,1.2,z,1.6,.08,.02,'#f4efe6');B(-.4,1.2,z+(z<6.6?-.005:.005),.8,.08,.02,'#d9534f');}
 K.solid(0,6.6,2.6,.4);
 // campsite (west, front): three tents, a washing line and a picnic table
-tent(-7.4,3.2,1.6,2.0,1.4,'#e9806e');tent(-5.2,5.6,1.6,2.0,1.4,'#4f8fa8');tent(-7.6,6.6,1.4,1.8,1.3,'#7aa66e');
+tent(-7.4,3.2,1.6,2.0,1.4,'#f2c14e');tent(-5.2,5.6,1.6,2.0,1.4,'#f2a14e');tent(-7.6,6.6,1.4,1.8,1.3,'#e8b840');
 for(const x of [-8.6,-5.8])C(x,.8,1.6,.04,.04,1.6,'#8e7052',6);B(-7.2,1.55,1.6,2.8,.02,.02,'#d8d2c2');
 for(const [i,c] of ['#f2c14e','#e9a6c0','#6fb0d6'].entries())B(-8.1+i*.8,1.35,1.6,.4,.38,.03,c);K.table(-4.9,2.4,'#b89466');
 // ranger station (east, front): a wooden hut with a green roof, a flag and a notice board of trail rules
@@ -43,10 +43,14 @@ B(0,.2,-6.8,4.6,.4,2.6,'#b89466');for(const x of [-2.1,0,2.1])for(const z of [-7
 {const r=2.6,x=0,z=-6.8,w=5.0,d=3.0,top=r+1.3,c='#a8503c';tri([x-w/2,r,z-d/2],[x+w/2,r,z-d/2],[x,top,z-d/2],c);tri([x-w/2,r,z+d/2],[x,top,z+d/2],[x+w/2,r,z+d/2],c);
  tri([x-w/2,r,z-d/2],[x,top,z-d/2],[x,top,z+d/2],c);tri([x-w/2,r,z-d/2],[x,top,z+d/2],[x-w/2,r,z+d/2],c);tri([x+w/2,r,z-d/2],[x+w/2,r,z+d/2],[x,top,z+d/2],c);tri([x+w/2,r,z-d/2],[x,top,z+d/2],[x,top,z-d/2],c);}
 B(-1.2,.62,-7.4,1.4,.08,.45,'#c19a70');B(1.2,.62,-7.4,1.4,.08,.45,'#c19a70');K.solid(0,-6.8,4.6,2.6);
-// campfire (centre): a ring of stones, crossed logs and log seats
+// weather station (east of the gate): a white instrument box on legs, a wind-cup mast and a red-and-white windsock
+for(const [dx,dz] of [[-.3,-.3],[.3,-.3],[-.3,.3],[.3,.3]])C(3.4+dx,.7,5.4+dz,.04,.04,1.4,'#f4f4ef',6);B(3.4,1.65,5.4,.9,.7,.9,'#f6f6f1');for(const y of [1.45,1.65,1.85])B(3.4,y,5.86,.8,.04,.02,'#d8dad3');B(3.4,2.06,5.4,1.05,.08,1.05,'#e9ebe4');K.solid(3.4,5.4,1.0,1.0);
+C(4.6,1.6,4.6,.05,.05,3.2,'#8b939b',8);B(4.6,3.2,4.6,.9,.04,.04,'#8b939b');B(4.6,3.2,4.6,.04,.04,.9,'#8b939b');for(const [dx,dz] of [[.45,0],[-.45,0],[0,.45],[0,-.45]])S(4.6+dx,3.2,4.6+dz,.12,.1,.12,'#5b6168',8,4);K.solid(4.6,4.6,.3,.3);
+C(2.6,1.7,7.2,.05,.05,3.4,'#8e7052',8);for(let i=0;i<4;i++)C(2.6+.25+i*.28,3.2-i*.04,7.2,.2-i*.035,.18-i*.035,.28,i%2?'#f6f3ea':'#d9534f',10);K.solid(2.6,7.2,.3,.3);
+// campfire (centre): a ring of stones, crossed logs and tree-stump seats
 for(let i=0;i<10;i++){const a=i*Math.PI/5;S(Math.cos(a)*.62,.1,.4+Math.sin(a)*.62,.16,.12,.14,'#8f8a7d',6,3);}
 B(0,.14,.4,.9,.12,.12,'#7a5a40',.6);B(0,.14,.4,.9,.12,.12,'#7a5a40',-.6);K.solid(0,.4,1.4,1.4);
-for(const [x,z,r] of [[-1.7,.4,Math.PI/2],[1.7,.4,Math.PI/2],[0,-1.1,0]])B(x,.22,z,1.3,.34,.36,'#8b6b4a',r);
+for(const [x,z] of [[-1.6,-.2],[-1.7,1.0],[1.6,-.2],[1.7,1.0],[-.6,-1.2],[.6,-1.2]]){C(x,.2,z,.26,.28,.4,'#9c7350',12);C(x,.41,z,.24,.24,.02,'#d9b98a',12);}
 K.lamp(-3.2,6.0,'#ffe6a8');K.lamp(3.2,6.0,'#ffe6a8');K.tree(-3.6,-7.9,.6,'#6fa66a');K.tree(3.8,-7.9,.65);K.tree(8.6,.2,.7,'#6fa66a');K.tree(-8.7,.4,.65);
 K.finish();
 // ---- words change the world: campers join the campfire, the fire grows, a hornbill visits, rain falls in the storm and a rainbow follows ----
