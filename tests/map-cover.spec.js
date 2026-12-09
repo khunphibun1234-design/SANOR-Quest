@@ -65,3 +65,15 @@ test('Map 05 has a day / night button that switches the festival to night and ba
   const nb=page.locator('#nightBtn');await expect(nb).toHaveAttribute('aria-pressed','false');
   await nb.click();await expect(nb).toHaveAttribute('aria-pressed','true');await expect(nb).toHaveAttribute('aria-label','Switch to day');
   await page.waitForTimeout(600);await nb.click();await expect(nb).toHaveAttribute('aria-pressed','false');expect(errors).toEqual([]);});
+test('Map 05 warps to the Thung Si Mueang Candle Festival tour, and each place shows an English sentence',async({page})=>{
+  const errors=watch(page);await page.goto('/festivals/?quality=low');
+  await page.click('.warp-link');await expect(page).toHaveURL(/\/festivals\/tour\.html/);
+  await page.waitForFunction(()=>window.tourStatus&&window.tourStatus().drawCalls>10);
+  const s=await page.evaluate(()=>window.tourStatus());expect(s.renderer).toBe('three.js r187');
+  await expect(page.locator('#placeName')).toHaveText('Thung Si Mueang');await expect(page.locator('#placeSay')).toContainText('Candle Festival is in July');
+  for(const [id,name,say] of [['monument','Candle monument','golden boat'],['stamped','Stamped candle float','moulds'],['carved','Carved candle float','carve'],['hotrai','Ho Trai (old library)','pond']]){
+    await page.click(`.place[data-go="${id}"]`);await expect(page.locator(`.place[data-go="${id}"]`)).toHaveAttribute('aria-pressed','true');
+    await expect(page.locator('#placeName')).toHaveText(name);await expect(page.locator('#placeSay')).toContainText(say);}
+  await page.click('#nightBtn');await expect(page.locator('#nightBtn')).toHaveAttribute('aria-pressed','true');
+  await page.click('#homeBtn');await expect(page.locator('#homeBtn')).toBeHidden();
+  await page.click('.back');await expect(page).toHaveURL(/\/festivals\/(index\.html)?$/);expect(errors).toEqual([]);});

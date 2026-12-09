@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#dfe9e6"><meta name="description" content="SANOR QUEST Map 05 · Warp to Thung Si Mueang, Ubon Ratchathani, and visit the Candle Festival in 3D. Tap a place and read or listen in simple English."><title>Candle Festival Tour · SANOR QUEST</title><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../images/brand/apple-touch-icon.png"><link rel="icon" href="../images/brand/favicon.png" type="image/png"><script src="../shared/pwa.js" defer></script>
+<link rel="stylesheet" href="../shared/tokens.css"><script src="../shared/profile.js"></script><script src="../shared/config.js"></script><script src="../shared/errors.js"></script>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;height:100%;overflow:hidden;background:#dfe9e6;color:var(--ink);font:16px/1.45 var(--body);-webkit-tap-highlight-color:transparent}
+#scene{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button,.back{font:600 15px/1.2 var(--body);cursor:pointer;border:1px solid #c5cfc4;border-radius:12px;background:var(--card);color:var(--ink);padding:10px 14px;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.top{position:fixed;left:10px;right:10px;top:max(10px,env(safe-area-inset-top));display:flex;align-items:center;gap:8px;pointer-events:none}
+.top>*{pointer-events:auto}
+.title{flex:1;min-width:0;background:#fffdf5e6;border:1px solid #cbc7b4;border-radius:14px;padding:6px 12px}
+.title h1{margin:0;font:700 clamp(15px,4vw,19px)/1.2 var(--display)}.title small{display:block;color:var(--muted);font-size:12.5px}
+.round{width:44px;justify-content:center;padding:0;font-size:19px}
+.zoom{position:fixed;right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 64px);display:flex;flex-direction:column;gap:6px}
+#pins{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;min-height:36px;padding:5px 10px 5px 7px;border-radius:999px;border:2px solid #fff;background:#2d3f7ce6;color:#fff;font-size:13px;box-shadow:0 4px 14px #0003;white-space:nowrap;will-change:transform}
+.pin[hidden]{display:none}.pin span{font-size:17px}.pin.on{background:#c8434b;z-index:2}
+.places{position:fixed;left:10px;right:62px;top:calc(max(10px,env(safe-area-inset-top)) + 64px);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.places::-webkit-scrollbar{display:none}
+.place{flex:none;min-height:40px;padding:6px 10px;border-radius:999px;font-size:13.5px;background:#fffdf5ee}.place span{font-size:16px}.place[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+@media (max-width:700px){.place b{display:none}.place{width:44px;justify-content:center;padding:0}}
+@media (max-width:560px){.pin b{display:none}.pin{padding:5px 8px}}
+.sheet{position:fixed;left:10px;bottom:max(10px,env(safe-area-inset-bottom));width:min(500px,calc(100% - 20px));max-height:46vh;overflow:auto;background:#fffdf5f5;border:1px solid #cbc7b4;border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px #2c4a3f2e}
+.tag{display:inline-block;font:700 11.5px/1.3 var(--display);letter-spacing:.08em;text-transform:uppercase;color:#8a3b3f;background:#f6e7c4;border-radius:999px;padding:3px 9px}
+.sheet h2{margin:6px 0 0;font:700 21px/1.2 var(--display)}.sheet .th{font-family:var(--thai)}
+.name-th{display:block;color:var(--muted);font-size:14px}
+.say{display:flex;gap:10px;align-items:flex-start;margin:10px 0 4px}
+.say p{margin:0;font-size:17px;font-weight:600;flex:1}
+#listen{flex:none;width:48px;min-height:48px;justify-content:center;padding:0;font-size:20px;background:var(--green);border-color:var(--green);color:#fff}
+#placeSayTh{margin:0 0 8px;color:var(--ink-soft);font-size:14.5px}
+#placeWords{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+#placeWords li{background:var(--tint);border-radius:10px;padding:4px 9px;font-size:14px}#placeWords .th{color:var(--muted);margin-left:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.acts .primary{background:var(--green);border-color:var(--green);color:#fff}
+.fine{margin:8px 0 0;font-size:12px;color:var(--muted)}
+body.is-night .title,body.is-night .sheet{background:#fffdf5}
+@media (max-width:700px){.sheet{max-height:40vh;padding:10px 12px}.sheet h2{font-size:18px}.say p{font-size:15.5px}.sheet .fine{display:none}#placeSayTh{font-size:13.5px}}
+#error{position:fixed;inset:0;display:grid;place-items:center;background:var(--paper);padding:20px}#error[hidden]{display:none}
+#error section{max-width:420px;background:var(--card);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+</style></head><body>
+<canvas id="scene" aria-label="A 3D model of the Candle Festival at Thung Si Mueang, Ubon Ratchathani: a big candle monument, a moving parade of candle floats, a grandstand, the City Pillar Shrine, food stalls, an old library on a pond and a temple. Drag to look around and tap a place."></canvas>
+<div id="pins" aria-hidden="true"></div>
+<div class="top"><a class="back" href="./" aria-label="Back to Map 05 · Festivals Around Thailand">← Map 05</a><div class="title"><h1>Candle Festival · Ubon</h1><small lang="th" class="th">วาปมาเที่ยวงานแห่เทียนพรรษา ทุ่งศรีเมือง</small></div><button id="nightBtn" class="round" aria-label="Switch to night" aria-pressed="false">🌙</button></div>
+<nav class="places" id="placeList" aria-label="Places to visit"></nav><div class="zoom"><button id="zoomIn" class="round" aria-label="Zoom in">＋</button><button id="zoomOut" class="round" aria-label="Zoom out">－</button></div>
+<section class="sheet" aria-live="polite" aria-labelledby="placeName"><span class="tag" id="placeTag"></span><h2 id="placeName"></h2><span class="name-th th" lang="th" id="placeTh"></span>
+<div class="say"><p id="placeSay"></p><button id="listen" aria-label="Listen to the English sentence">🔊</button></div><p id="placeSayTh" class="th" lang="th"></p>
+<ul id="placeWords" aria-label="Words"></ul>
+<div class="acts"><button id="followBtn" class="primary">🎉 Follow the parade</button><button id="homeBtn" hidden>🧭 See the whole park</button></div>
+<p class="fine th" lang="th">ผังจำลองโดยประมาณ · ลากเพื่อหมุนมุมมอง ถ่างนิ้วหรือเลื่อนเพื่อซูม · แตะหมุดเพื่อดูสถานที่</p></section>
+<div id="error" hidden><section><h2>The 3D tour could not load</h2><p>This device or browser does not support WebGL. Go <a href="./">back to Map 05</a> or try a newer browser.</p></section></div>
+<script src="../shared/sq-three.js"></script><script src="../shared/props.js"></script><script src="tour.js"></script></body></html>
