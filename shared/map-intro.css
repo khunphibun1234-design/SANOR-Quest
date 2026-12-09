@@ -76,7 +76,9 @@ span.map-arrow{visibility:hidden}
 .map-hero.framed img{-webkit-mask-image:none;mask-image:none;border-radius:12px;box-shadow:0 0 0 2px #fbf5e6,0 0 0 3.5px #d9bd7c,0 6px 16px #6b552426}
 .map-hero.plain img{-webkit-mask-image:none;mask-image:none}   /* a painting with its own torn-paper edge (Map 03) */
 
-/* Warp links (Map 05 → the Thung Si Mueang Candle Festival tour) */
+/* Warp links (Map 05 → the Candle Festival tour and the boat race tour) */
+.warps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.warps .warp-link{margin:0}
+@media (max-width:520px){.warps{grid-template-columns:1fr}}
 .round.warp{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
 .warp-link{display:flex;flex-direction:column;gap:2px;margin:10px 0 0;padding:10px 14px;border-radius:14px;background:#2d3f7c;color:#fff;font-weight:650;text-decoration:none;box-shadow:0 6px 16px #2d3f7c33}
 .warp-link:hover{background:#24336a}.warp-link .th,.map-intro .warp-link .th{color:#fff;font-weight:500;font-size:.85em}

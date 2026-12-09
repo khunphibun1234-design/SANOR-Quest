@@ -1,15 +1,9 @@
 'use strict';
 /* Map 05 · Thung Si Mueang Candle Festival tour (festivals/tour.html): a 3D model of the Candle Festival in
- * Ubon Ratchathani. Look around, tap a pin and read / listen to one simple English sentence about each place.
- * Layout is approximate (after a teacher's 3D sketch). Built on shared/sq-three.js + shared/props.js, no extra bundle. */
-(function(){
-const $=id=>document.getElementById(id);
-const canvas=$('scene'),pinsBox=$('pins');
-function fail(){$('error').hidden=false;}
-if(!window.SQ3||!SQ3.webglAvailable||!SQ3.webglAvailable()){fail();return;}
-let e;try{e=SQ3.createEngine(canvas,{background:'#dfe9e6',night:'#1a1733',fog:[85,200],shadowCenter:[0,0,0],shadowRadius:34,sun:2.4});}catch(err){fail();return;}
-const K=SQProps(e),{B,C,S,M,D,model,tri}=K,LT=e.lathe;
-const calm=K.calm(),PI=Math.PI;
+ * Ubon Ratchathani. Look around, tap a place and read / listen to one simple English sentence about it.
+ * Layout is approximate (after a teacher's 3D sketch). The shared tour controls are in tour-kit.js. */
+SQTour({engine:{background:'#dfe9e6'},build(e,K){
+const {B,C,S,M,D,model,tri,cube,person,gable}=K,LT=e.lathe,PI=Math.PI;
 // ---------- ground, roads and the parade route (a rounded loop round the candle monument) ----------
 const RX=17,RZ=11,R=3.5,ROAD=3.2;
 B(0,-.5,0,100,.8,88,'#c9bd98');B(0,-.06,0,100,.15,88,'#a9c78e');
@@ -29,11 +23,6 @@ function along(d){d=((d%LEN)+LEN)%LEN;for(const s of SEG){if(d<=s.len)return s.a
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 // ---------- spectators along the route (static), lamps and trees ----------
 const SHIRTS=['#d9534f','#4f8fa8','#f2e6d0','#7aa66e','#b98bd1','#e9806e','#f4efe6','#6fb0d6','#c8434b','#3d7a63'];
-// a flat 12-triangle box (people are many, so they stay cheap for weak phones)
-function cube(x,y,z,w,h,d,col,ry=0){const c=Math.cos(ry),n=Math.sin(ry),P=(a,b,k)=>[x+a*w/2*c+k*d/2*n,y+b*h/2,z-a*w/2*n+k*d/2*c];
- const v=[P(-1,-1,-1),P(1,-1,-1),P(1,1,-1),P(-1,1,-1),P(-1,-1,1),P(1,-1,1),P(1,1,1),P(-1,1,1)];
- for(const [a,b,q,r] of [[0,1,2,3],[5,4,7,6],[4,0,3,7],[1,5,6,2],[3,2,6,7],[4,5,1,0]]){tri(v[a],v[b],v[q],col);tri(v[a],v[q],v[r],col);}}
-function person(x,z,ry,shirt,y=0){cube(x,y+.25,z,.3,.5,.22,'#3f4f6a',ry);cube(x,y+.62,z,.36,.34,.26,shirt,ry);cube(x,y+.92,z,.26,.26,.24,'#d7a77d',ry);cube(x,y+1.08,z,.28,.08,.26,'#2f2925',ry);}
 for(const [x0,z0,dx,dz,len] of [[-RX+R,RZ,1,0,2*(RX-R)],[RX,RZ-R,0,-1,2*(RZ-R)],[RX-R,-RZ,-1,0,2*(RX-R)],[-RX,-RZ+R,0,1,2*(RZ-R)]]){
  const nx=dz,nz=-dx;   // the outside of the loop
  for(let s=.4;s<len;s+=.85)for(const [off,keep] of [[2.35,.62],[3.05,.45],[-2.35,.32]]){
@@ -70,10 +59,6 @@ for(let i=0,x=-15;x<=15;x+=3.4,i++)K.stall({x,z:MZ0,w:2.6,d:1.6,awning:TENT[i%4]
 for(let x=-16;x<=16;x+=4)C(x,1.6,MZ0+1.4,.04,.04,3.2,'#5b6168',6);B(0,3.15,MZ0+1.4,32,.03,.03,'#5b6168');
 for(let x=-15.6;x<=15.6;x+=1.2)S(x,3.0,MZ0+1.4,.09,.11,.09,'#ffd36e',6,4);
 K.finish();
-// a pitched roof: ridge along z (axis 0) or along x (axis 1); the two gable ends are gold
-function gable(x,y,z,w,d,h,col,axis=0){const P=(a,b,k)=>axis?[x+k*d/2,y+b,z+a*w/2]:[x+a*w/2,y+b,z+k*d/2];
- const a=P(-1,0,-1),b=P(1,0,-1),c=P(1,0,1),f=P(-1,0,1),r1=P(0,h,-1),r2=P(0,h,1);
- tri(a,f,r2,col);tri(a,r2,r1,col);tri(b,r1,r2,col);tri(b,r2,c,col);tri(a,r1,b,'#e8bd4a');tri(f,c,r2,'#e8bd4a');}
 // ---------- Ho Trai (west): an old wooden library in a pond ----------
 const HX=-29,HZ=-2;
 B(HX,.02,HZ,11.2,.08,11.2,'#bfae8a');K.water(HX,HZ,10,10,'#6aa9c4');K.solid(HX,HZ,10,10);
@@ -133,10 +118,10 @@ const PLACES=[
  {id:'monument',icon:'🕯️',name:'Candle monument',th:'ต้นเทียนจำลองกลางทุ่งศรีเมือง',tag:'The symbol of the festival · สัญลักษณ์ของงาน',pos:[0,TOP+1.5,0],look:[0,9,0],zoom:40,
   en:'This is the big candle monument. It stands on a golden boat with a Garuda at the front.',
   thSay:'นี่คือต้นเทียนจำลองขนาดใหญ่ ตั้งอยู่บนเรือสีทองที่มีครุฑอยู่ด้านหน้า',words:[['candle','เทียน'],['boat','เรือ']]},
- {id:'carved',icon:'🪔',name:'Carved candle float',th:'ต้นเทียนประเภทแกะสลัก',tag:'In the parade · ในขบวนแห่',float:0,zoom:20,
+ {id:'carved',icon:'🪔',name:'Carved candle float',th:'ต้นเทียนประเภทแกะสลัก',tag:'In the parade · ในขบวนแห่',at:()=>[floatAt[0][0],FS*2.4,floatAt[0][2]],zoom:20,
   en:'This candle is carved. People carve pictures on the wax.',
   thSay:'ต้นเทียนนี้เป็นแบบแกะสลัก ผู้คนแกะสลักลวดลายลงบนขี้ผึ้ง',words:[['carve','แกะสลัก'],['wax','ขี้ผึ้ง']]},
- {id:'stamped',icon:'🏵️',name:'Stamped candle float',th:'ต้นเทียนประเภทติดพิมพ์',tag:'In the parade · ในขบวนแห่',float:1,zoom:20,
+ {id:'stamped',icon:'🏵️',name:'Stamped candle float',th:'ต้นเทียนประเภทติดพิมพ์',tag:'In the parade · ในขบวนแห่',at:()=>[floatAt[1][0],FS*2.4,floatAt[1][2]],zoom:20,
   en:'This candle is stamped. People press wax onto moulds with Thai patterns and stick the patterns on the candle.',
   thSay:'ต้นเทียนนี้เป็นแบบติดพิมพ์ ผู้คนกดขี้ผึ้งลงบนแม่พิมพ์ลายไทย แล้วนำลวดลายมาติดบนต้นเทียน',words:[['mould','แม่พิมพ์'],['stick','ติด']]},
  {id:'grandstand',icon:'🪑',name:'Grandstand',th:'อัฒจันทร์ชมขบวนแห่',tag:'Watch the parade · จุดชมขบวน',pos:[0,6.2,GZ+1.5],look:[0,2,GZ],zoom:30,
@@ -152,72 +137,14 @@ const PLACES=[
  {id:'wat',icon:'🛕',name:'Wat Si Ubon Rattanaram',th:'วัดศรีอุบลรัตนาราม',tag:'Near the park · ใกล้ทุ่งศรีเมือง',pos:[WX,9.6,WZ],look:[WX,3,WZ],zoom:30,
   en:'This is Wat Si Ubon Rattanaram. It has a famous Buddha image.',
   thSay:'นี่คือวัดศรีอุบลรัตนาราม มีพระแก้วบุษราคัม พระพุทธรูปที่มีชื่อเสียง',words:[['temple','วัด'],['famous','มีชื่อเสียง']]}];
-const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-// a row of place buttons (always reachable by keyboard and screen readers) plus pins floating over the 3D places
-const listEls=PLACES.map((p,i)=>{const b=document.createElement('button');b.type='button';b.className='place';b.dataset.go=p.id;
- b.innerHTML=`<span aria-hidden="true">${p.icon}</span><b>${esc(p.name)}</b>`;b.addEventListener('click',()=>select(i));$('placeList').appendChild(b);return b;});
-const pinEls=PLACES.map((p,i)=>{if(p.hidden)return null;const b=document.createElement('button');b.className='pin';b.type='button';b.dataset.place=p.id;
- b.innerHTML=`<span aria-hidden="true">${p.icon}</span><b>${esc(p.name)}</b>`;b.tabIndex=-1;b.setAttribute('aria-hidden','true');b.addEventListener('click',()=>select(i));pinsBox.appendChild(b);return b;});
-// ---------- the info sheet and its voice ----------
-const synth=window.speechSynthesis,canSpeak=!!(synth&&window.SpeechSynthesisUtterance);
-let voice=null;function pickVoice(){if(!canSpeak)return;const v=synth.getVoices();voice=v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;}
-if(canSpeak){pickVoice();synth.addEventListener&&synth.addEventListener('voiceschanged',pickVoice);}
-function say(text){if(!canSpeak)return;synth.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.85;if(voice)u.voice=voice;synth.speak(u);}
-addEventListener('pagehide',()=>canSpeak&&synth.cancel());
-let selected=0;
-function fillSheet(p){$('placeTag').textContent=p.tag;$('placeName').textContent=p.name;$('placeTh').textContent=p.th;
- $('placeSay').textContent=p.en;$('placeSayTh').textContent=p.thSay;
- $('placeWords').innerHTML=p.words.map(([w,t])=>`<li><b lang="en">${esc(w)}</b> <span class="th" lang="th">${esc(t)}</span></li>`).join('');
- $('homeBtn').hidden=p.id==='overview';}
-$('listen').hidden=!canSpeak;$('listen').addEventListener('click',()=>say(PLACES[selected].en));
-// ---------- camera: drag to turn, pinch or scroll to zoom, tap a pin to fly there ----------
-const narrow=()=>innerWidth<700;
-const cam={x:0,y:2,z:0,yaw:.42,pitch:.5,dist:68},goal={...cam};
-function select(i){selected=i;const p=PLACES[i];fillSheet(p);
- const l=p.look||p.pos||[0,2,0];if(p.float===undefined){goal.x=l[0];goal.y=l[1];goal.z=l[2];}
- goal.dist=p.zoom*(narrow()?1.3:1);if(p.id==='overview'){goal.yaw=.42;goal.pitch=.5;}else if(p.float!==undefined)goal.pitch=Math.max(goal.pitch,.8);
- pinEls.forEach((b,j)=>b&&b.classList.toggle('on',j===i));listEls.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
- if(calm)Object.assign(cam,goal);}
-$('homeBtn').addEventListener('click',()=>select(0));
-$('followBtn').addEventListener('click',()=>select(2));
-const ptr=new Map();let pinch=0,moved=0;
-canvas.addEventListener('pointerdown',ev=>{canvas.setPointerCapture(ev.pointerId);ptr.set(ev.pointerId,[ev.clientX,ev.clientY]);moved=0;
- if(ptr.size===2){const [a,b]=[...ptr.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);}});
-canvas.addEventListener('pointermove',ev=>{const p=ptr.get(ev.pointerId);if(!p)return;const dx=ev.clientX-p[0],dy=ev.clientY-p[1];p[0]=ev.clientX;p[1]=ev.clientY;
- if(ptr.size===2){const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom(pinch/d);pinch=d;return;}
- moved+=Math.abs(dx)+Math.abs(dy);goal.yaw-=dx*.006;goal.pitch=Math.min(1.35,Math.max(.12,goal.pitch+dy*.004));});
-const up=ev=>{ptr.delete(ev.pointerId);if(ptr.size<2)pinch=0;};
-canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
-canvas.addEventListener('wheel',ev=>{ev.preventDefault();zoom(Math.exp(ev.deltaY*.0012));},{passive:false});
-function zoom(k){goal.dist=Math.min(110,Math.max(10,goal.dist*k));}
-addEventListener('keydown',ev=>{if(ev.target.closest&&ev.target.closest('input,textarea'))return;const k=ev.key;
- if(k==='ArrowLeft'||k==='q')goal.yaw+=.15;else if(k==='ArrowRight'||k==='e')goal.yaw-=.15;
- else if(k==='ArrowUp')goal.pitch=Math.min(1.35,goal.pitch+.08);else if(k==='ArrowDown')goal.pitch=Math.max(.12,goal.pitch-.08);
- else if(k==='+'||k==='=')zoom(.85);else if(k==='-')zoom(1.18);else return;ev.preventDefault();});
-$('zoomIn').addEventListener('click',()=>zoom(.8));$('zoomOut').addEventListener('click',()=>zoom(1.25));
-// ---------- day and night ----------
-let night=0,nightGoal=0;
+const floatAt=[[0,0,0],[0,0,0]];
 const GLOW={'#ffd36e':2.4,'#fff1b8':2.2,'#f2c14e':.8,'#ffd36b':.8,'#e8bd4a':.75,'#d9a33a':.5,'#e0a64b':.35};
-$('nightBtn').addEventListener('click',()=>{nightGoal=nightGoal?0:1;const b=$('nightBtn');b.setAttribute('aria-pressed',String(!!nightGoal));
- b.textContent=nightGoal?'☀️':'🌙';b.setAttribute('aria-label',nightGoal?'Switch to day':'Switch to night');document.body.classList.toggle('is-night',!!nightGoal);});
-// ---------- frame loop ----------
-const floatAt=[[0,0,0],[0,0,0]];let last=performance.now(),clock=0;
-function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;clock+=dt;
- const p=PLACES[selected];if(p.float!==undefined){const f=floatAt[p.float];goal.x=f[0];goal.y=2.5;goal.z=f[2];}
- const k=calm?1:Math.min(1,dt*4);for(const key of ['x','y','z','yaw','pitch','dist'])cam[key]+=(goal[key]-cam[key])*k;
- if(Math.abs(nightGoal-night)>.001){night+=(nightGoal-night)*(calm?1:Math.min(1,dt*2.5));if(Math.abs(nightGoal-night)<.01)night=nightGoal;e.setNight(night,GLOW);}
- const r=cam.dist,cp=Math.cos(cam.pitch),eye=[cam.x+Math.sin(cam.yaw)*r*cp,cam.y+Math.sin(cam.pitch)*r,cam.z+Math.cos(cam.yaw)*r*cp];
- const proj=e.perspective(.8,innerWidth/innerHeight,.5,320);if(narrow())proj[9]=-.2;else proj[8]=-.22;   // keep the place in view beside / above the info card
- e.begin(e.mul(proj,e.lookAt(eye,[cam.x,cam.y,cam.z])));e.setTime(clock);
+return{places:PLACES,follow:'carved',glow:GLOW,view:{yaw:.42,pitch:.5,dist:68,target:[0,2,0]},
+ render(clock,{calm,night}){
  K.render(clock);for(const b of bunting)D(b);D(monument,model(0,0,0,0,MS));
  if(night>.4)D(glow,model(0,TOP+.4+(calm?0:Math.sin(clock*5)*.05),0,0,MS));
  const run=calm?0:clock*1.25;
  for(let i=0;i<NF;i++){const d=run-i*GAP,[x,z,dx,dz]=along(d);D(floats[i%2],model(x,0,z,Math.atan2(-dz,dx),FS));if(i<2)floatAt[i]=[x,0,z];
   for(let j=0;j<3;j++){const [px,pz,ex,ez]=along(d-2.6-j*1.0),side=(j-1)*.75,hop=calm?0:Math.abs(Math.sin(clock*3+i+j))*.1;
-   D(dancers[(i+j)%3],model(px-ez*side,hop,pz+ex*side,Math.atan2(ex,ez)+(calm?0:Math.sin(clock*2+j)*.4),1.25));}}
- PLACES.forEach((q,i)=>{const b=pinEls[i];if(!b)return;const at=q.float!==undefined?[floatAt[q.float][0],FS*2.4,floatAt[q.float][2]]:q.pos;
-  const s=e.project(at[0],at[1],at[2]);b.hidden=!s.visible;if(s.visible)b.style.transform=`translate(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px) translate(-50%,-100%)`;});
- e.end();requestAnimationFrame(frame);}
-select(0);requestAnimationFrame(frame);
-window.tourStatus=()=>({...e.status(),selected:PLACES[selected].id,night,places:PLACES.map(p=>p.id)});
-})();
+   D(dancers[(i+j)%3],model(px-ez*side,hop,pz+ex*side,Math.atan2(ex,ez)+(calm?0:Math.sin(clock*2+j)*.4),1.25));}}}};
+}});
