@@ -14,6 +14,7 @@
 | `worlds/07-sports.json` | Map 03 (id 07): `team` (I like / I can / Let's) → `nurse` (What's the matter? · should / shouldn't) → `week` (every day · twice a week · the weather) |
 | `worlds/08-jobs.json` | Map 07 (id 08): `jobs` (he works / she helps · every day) → `skills` (I'm good at · an artist · must) → `dream` (I want to be · because · I'm going to) |
 | `worlds/09-camp.json` | Map 08 (id 09): `pack` (It will be … · I need … because …) → `trail` (Don't … · -er than) → `storm` (I think it will … · should · the best / the -est) |
+| `worlds/10-festivals.json` | Map 05 (id 10): `calendar` (in + month · People + verb) → `krathong` (made of · First/Then · Would you like …?) → `reporter` (present continuous: They are …ing) |
 
 เลขแผนที่ที่ผู้เล่นเห็นอยู่ในช่อง `"no"` ของแต่ละโลก (01–10 ห้ามซ้ำ · เลขที่จองไว้ให้โลกที่กำลังจะมาอยู่ใน `PLANNED` ของ `scripts/content-lib.js`) ส่วน `"id"` เป็นรหัสภายในที่ใช้เก็บความคืบหน้าและผลแบบทดสอบ ห้ามเปลี่ยน
 

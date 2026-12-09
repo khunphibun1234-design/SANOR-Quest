@@ -9,7 +9,7 @@
  *   SanorClass.status()   → {pending, lastSync, lastError, online, mode}
  *   SanorClass.worldOpen('02') → false when the teacher has closed that world
  *   SanorClass.testOpen('post')
- *   SanorClass.postReady()   → the post-test is open: pre-test done and all six study worlds (ids 01–06, shown as Maps 01, 02, 04, 06, 09, 10) finished; ids 07–09 (Maps 03, 07, 08) are extra practice (or the teacher opened it)
+ *   SanorClass.postReady()   → the post-test is open: pre-test done and all six study worlds (ids 01–06, shown as Maps 01, 02, 04, 06, 09, 10) finished; ids 07–10 (Maps 03, 05, 07, 08) are extra practice (or the teacher opened it)
  *   SanorClass.pretestDue()  → true until a student IN A CLASS has done the pre-test (the tests are for logged-in
  *                              students only; players without a class go straight to the worlds; a teacher can
  *                              switch the class's pre-test off in the dashboard)

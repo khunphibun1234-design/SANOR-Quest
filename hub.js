@@ -1,7 +1,7 @@
 (()=>{'use strict';
 // images/worlds/cards/*.webp by world id; the cards are shown in play order (maps below), not by number
 const CARD_ART={'01':'home','02':'school','03':'phibun','04':'market','05':'travel','06':'future','07':'sports','08':'jobs','09':'camp','10':'festivals'};
-// play order = map numbers 01–10: home, school, sports day, hometown, festivals (coming soon), market, jobs, nature camp, travel, future (A1 → A2).
+// play order = map numbers 01–10: home, school, sports day, hometown, festivals, market, jobs, nature camp, travel, future (A1 → A2).
 // id is the fixed world key (saved progress, class settings, test results); m.no is the number people see.
 const maps=[
 {id:'01',title:'My Home, My Story',short:'My Home, My Story',thai:'บ้านของฉัน เรื่องของฉัน',descTh:'สำรวจบ้าน ห้องนอน ห้องครัว และสวน จุดเริ่มต้นเรื่องราวของคุณ',kicker:'A LITTLE WELCOME. A NEW FRIENDSHIP.',description:'Explore the house, bedroom, kitchen and garden where your story begins.',mission:'Welcome to My Home!',tasks:['Welcome Alex and introduce him to your family','Explore the house, listen to your guest and offer him water','Make a home welcome card in English'],available:true},

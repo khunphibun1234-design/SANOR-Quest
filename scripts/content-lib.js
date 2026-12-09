@@ -1,7 +1,7 @@
 // Shared helpers for the content build, the audio report and the tests.
 const fs=require('fs'),path=require('path');
 const ROOT=path.join(__dirname,'..');
-const PLANNED=['05'];   // Map 05 Festivals Around Thailand (coming soon)
+const PLANNED=[];   // map numbers held for worlds that are announced but not built yet, e.g. ['11']
 const readJSON=f=>JSON.parse(fs.readFileSync(path.join(ROOT,f),'utf8'));
 function load(){
   const words=readJSON('content/words.json').words;

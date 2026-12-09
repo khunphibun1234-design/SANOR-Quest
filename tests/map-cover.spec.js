@@ -1,8 +1,7 @@
 const {test,expect}=require('./fixtures');const {watch}=require('./helpers');
 // The first card of every 3D world: picture, goal, missions with progress, start button and links to the next/previous map.
 // [slug, map number shown to players, title] — internal ids stay 01–08 by folder; the shown number follows play order.
-// Map 05 Festivals Around Thailand is announced on the town page but has no cover yet.
-const MAPS=[['home','01','My Home, My Story'],['school','02','School of Adventures'],['sports','03','Healthy Sports Day'],['phibun','04','Phibun Hometown Quest'],['market','06','Market & Food Street'],['jobs','07','Dream Jobs Day'],['camp','08','Weather & Nature Camp'],['travel','09','Around the World'],['future','10','Future Makers City']];
+const MAPS=[['home','01','My Home, My Story'],['school','02','School of Adventures'],['sports','03','Healthy Sports Day'],['phibun','04','Phibun Hometown Quest'],['festivals','05','Festivals Around Thailand'],['market','06','Market & Food Street'],['jobs','07','Dream Jobs Day'],['camp','08','Weather & Nature Camp'],['travel','09','Around the World'],['future','10','Future Makers City']];
 for(const [slug,no,title] of MAPS)test(`Map ${no} cover shows the world, its goal and 3 missions`,async({page})=>{
   const errors=watch(page);await page.goto(`/${slug}/?quality=low`);
   const card=page.locator('#intro .map-intro');
@@ -25,14 +24,13 @@ test('the town cards and the cover arrows follow the play order (A1 → A2) and 
   await page.goto('/school/?quality=low');await page.locator('.map-nav a[aria-label^="Next"]').click();
   await expect(page).toHaveURL(/\/sports\/$/);await expect(page.locator('.map-no')).toHaveText('Map 03 / 10');
   await page.locator('.map-nav a[aria-label^="Next"]').click();await expect(page).toHaveURL(/\/phibun\/$/);});
-test('Map 05 Festivals is shown as coming soon, and the covers skip it',async({page})=>{
-  await page.goto('/');await page.locator('.map-card[data-map="10"]').click();
-  await expect(page.locator('#detailNumber')).toHaveText('Map 05 / 10');await expect(page.locator('#detailStatus')).toHaveText('Coming soon');
-  await expect(page.locator('#playLink')).toBeHidden();await expect(page.locator('#unavailableButton')).toBeVisible();
+test('the covers link the maps in play order, through Map 05 and Map 08',async({page})=>{
+  await page.goto('/phibun/?quality=low');await page.locator('.map-nav a[aria-label^="Next"]').click();await expect(page).toHaveURL(/\/festivals\/$/);
+  await expect(page.locator('.map-no')).toHaveText('Map 05 / 10');await page.locator('.map-nav a[aria-label^="Next"]').click();await expect(page).toHaveURL(/\/market\/$/);
   await page.goto('/jobs/?quality=low');await page.locator('.map-nav a[aria-label^="Next"]').click();await expect(page).toHaveURL(/\/camp\/$/);
   await page.locator('.map-nav a[aria-label^="Next"]').click();await expect(page).toHaveURL(/\/travel\/$/);});
 test('the arrow on the cover goes to the next map',async({page})=>{
-  await page.goto('/phibun/?quality=low');
+  await page.goto('/festivals/?quality=low');
   await page.locator('.map-nav a[aria-label^="Next"]').click();
   await expect(page).toHaveURL(/\/market\/$/);
   await expect(page.locator('#mapTitle')).toContainText('Market & Food Street');});

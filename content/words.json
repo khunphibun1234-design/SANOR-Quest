@@ -1795,6 +1795,186 @@
     "en": "It will be sunny and hot.",
     "th": "อากาศจะแดดจัดและร้อน"
    }
+  },
+  {
+   "id": "festival",
+   "en": "festival",
+   "th": "เทศกาล",
+   "cefr": "A1",
+   "topic": "festivals",
+   "worlds": [
+    "10"
+   ],
+   "audio": null,
+   "example": {
+    "en": "My favourite festival is Loy Krathong.",
+    "th": "เทศกาลที่ฉันชอบที่สุดคือลอยกระทง"
+   }
+  },
+  {
+   "id": "lantern",
+   "en": "lantern",
+   "th": "โคม",
+   "cefr": "A2",
+   "topic": "festivals",
+   "worlds": [
+    "10"
+   ],
+   "audio": null,
+   "example": {
+    "en": "People light lanterns at night.",
+    "th": "ผู้คนจุดโคมตอนกลางคืน"
+   }
+  },
+  {
+   "id": "candle",
+   "en": "candle",
+   "th": "เทียน",
+   "cefr": "A2",
+   "topic": "festivals",
+   "worlds": [
+    "10"
+   ],
+   "audio": null,
+   "example": {
+    "en": "They are carrying a big candle.",
+    "th": "พวกเขากำลังแบกเทียนต้นใหญ่"
+   }
+  },
+  {
+   "id": "mask",
+   "en": "mask",
+   "th": "หน้ากาก",
+   "cefr": "A2",
+   "topic": "festivals",
+   "worlds": [
+    "10"
+   ],
+   "audio": null,
+   "example": {
+    "en": "They are wearing masks and dancing.",
+    "th": "พวกเขากำลังสวมหน้ากากและเต้นรำ"
+   }
+  },
+  {
+   "id": "parade",
+   "en": "parade",
+   "th": "ขบวนแห่",
+   "cefr": "A2",
+   "topic": "festivals",
+   "worlds": [
+    "10"
+   ],
+   "audio": null,
+   "example": {
+    "en": "Look at the parade!",
+    "th": "ดูขบวนแห่สิ"
+   }
+  },
+  {
+   "id": "float",
+   "en": "float",
+   "th": "ลอย (ให้ลอยน้ำ)",
+   "cefr": "A2",
+   "topic": "festivals",
+   "worlds": [
+    "10"
+   ],
+   "audio": null,
+   "example": {
+    "en": "Would you like to float a krathong with me?",
+    "th": "อยากไปลอยกระทงด้วยกันไหม"
+   }
+  },
+  {
+   "id": "banana-leaf",
+   "en": "banana leaves",
+   "th": "ใบตอง",
+   "cefr": "A2",
+   "topic": "festivals",
+   "worlds": [
+    "10"
+   ],
+   "audio": null,
+   "example": {
+    "en": "It's made of banana leaves.",
+    "th": "ทำจากใบตอง"
+   }
+  },
+  {
+   "id": "made-of",
+   "en": "made of",
+   "th": "ทำจาก",
+   "cefr": "A2",
+   "topic": "festivals",
+   "worlds": [
+    "10"
+   ],
+   "audio": null,
+   "example": {
+    "en": "Khanom krok is made of rice flour and coconut milk.",
+    "th": "ขนมครกทำจากแป้งข้าวเจ้าและกะทิ"
+   }
+  },
+  {
+   "id": "would-you-like",
+   "en": "Would you like …?",
+   "th": "คุณอยากได้ … ไหม",
+   "cefr": "A1",
+   "topic": "festivals",
+   "worlds": [
+    "10"
+   ],
+   "audio": null,
+   "example": {
+    "en": "Would you like some khanom krok?",
+    "th": "อยากลองขนมครกไหม"
+   }
+  },
+  {
+   "id": "november",
+   "en": "November",
+   "th": "เดือนพฤศจิกายน",
+   "cefr": "A1",
+   "topic": "time",
+   "worlds": [
+    "10"
+   ],
+   "audio": null,
+   "example": {
+    "en": "Loy Krathong is in November.",
+    "th": "ลอยกระทงจัดในเดือนพฤศจิกายน"
+   }
+  },
+  {
+   "id": "july",
+   "en": "July",
+   "th": "เดือนกรกฎาคม",
+   "cefr": "A1",
+   "topic": "time",
+   "worlds": [
+    "10"
+   ],
+   "audio": null,
+   "example": {
+    "en": "The Candle Festival is in July.",
+    "th": "งานแห่เทียนพรรษาจัดในเดือนกรกฎาคม"
+   }
+  },
+  {
+   "id": "wish",
+   "en": "make a wish",
+   "th": "อธิษฐาน ขอพร",
+   "cefr": "A2",
+   "topic": "festivals",
+   "worlds": [
+    "10"
+   ],
+   "audio": null,
+   "example": {
+    "en": "We say thank you to the river and make a wish.",
+    "th": "เราขอบคุณแม่น้ำและอธิษฐาน"
+   }
   }
  ]
 }

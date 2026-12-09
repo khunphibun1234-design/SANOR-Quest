@@ -31,7 +31,7 @@
 | 5 | Map 10 ภารกิจ 1–2 | Map 10 ภารกิจ 3 · เล่นภารกิจที่ยังไม่จบ |
 | 6 | ทบทวนรวม | **Post-test** · คุยความเห็นกับนักเรียน 10 นาที |
 
-Map 03 (Healthy Sports Day), Map 07 (Dream Jobs Day) และ Map 08 (Weather & Nature Camp) เป็นโลกฝึกเพิ่ม ไม่อยู่ในแบบทดสอบ ให้เล่นเป็นการบ้านหรือเมื่อเร็วกว่าแผน
+Map 03 (Healthy Sports Day), Map 05 (Festivals Around Thailand), Map 07 (Dream Jobs Day) และ Map 08 (Weather & Nature Camp) เป็นโลกฝึกเพิ่ม ไม่อยู่ในแบบทดสอบ ให้เล่นเป็นการบ้านหรือเมื่อเร็วกว่าแผน
 
 ห้องที่เล่นช้ากว่าแผนไม่ต้องรีบ ให้ทำ Post-test ตามกำหนดแล้วรายงานว่าถึงโลกไหน (หน้า `research/` แสดงให้เอง)
 

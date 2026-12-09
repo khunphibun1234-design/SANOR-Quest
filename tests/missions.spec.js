@@ -26,7 +26,7 @@ for(const [id,card,next] of [
     expect(errors).toEqual([]);});}
 // Story worlds after Map 02: the first story mission of each world, played in 3D from start to report
 const {load}=require('./unit/load');const {SQContent}=load(['content/content.js']);
-for(const [wid,mid] of [['03','guide'],['04','shopping'],['05','directions'],['06','design'],['07','team'],['08','jobs'],['09','pack']]){
+for(const [wid,mid] of [['03','guide'],['04','shopping'],['05','directions'],['06','design'],['07','team'],['08','jobs'],['09','pack'],['10','calendar']]){
   const w=SQContent.worlds[wid],m=w.missions.find(x=>x.id===mid),card=Object.fromEntries(m.card.fields.map(f=>[f.id,f.example.en]));
   test(`Map ${wid} 3D mission: ${mid}`,async({page})=>{test.setTimeout(MISSION_TIMEOUT);const errors=watch(page);
     await page.goto(`/${w.slug}/?quality=low&speed=4`);await page.evaluate(()=>localStorage.clear());

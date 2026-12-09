@@ -27,7 +27,7 @@ test('reads progress from this device only',async({page})=>{const errors=watch(p
     localStorage.setItem('sanor-class-v1',JSON.stringify({className:'M.2/5',number:7,nickname:'Ploy',code:'ABC234'}));});
   await page.reload();
   await expect(page.locator('#report')).toContainText('Ploy');await expect(page.locator('#report')).toContainText('M.2/5 · เลขที่ 7');
-  await expect(page.locator('.kpis div').first()).toContainText('1 / 27');
+  await expect(page.locator('.kpis div').first()).toContainText('1 / 30');
   await expect(page.locator('#report')).toContainText('15 / 30 (50%)');
   await expect(page.locator('td.done')).toHaveCount(1);await expect(page.locator('#report')).toContainText('กำลังเล่น');
   expect(out.filter(u=>!/fonts\.(googleapis|gstatic)\.com/.test(u))).toEqual([]);expect(errors).toEqual([]);});});
@@ -62,7 +62,7 @@ test('teacher: an expired link explains what to do; a plain teacher has no admin
 
 test('experts: every world renders with answers; the test key needs a teacher sign-in',async({page})=>{const errors=watch(page);
   await page.goto('/experts/');
-  for(const [w,no] of [['01','01'],['02','02'],['03','04'],['04','06'],['05','09'],['06','10'],['07','03'],['08','07'],['09','08']]){await page.selectOption('#part',w);await expect(page.locator('#out h2').first()).toContainText('Map '+no);
+  for(const [w,no] of [['01','01'],['02','02'],['03','04'],['04','06'],['05','09'],['06','10'],['07','03'],['08','07'],['09','08'],['10','05']]){await page.selectOption('#part',w);await expect(page.locator('#out h2').first()).toContainText('Map '+no);
     expect(await page.locator('#out .ok').count()).toBeGreaterThan(10);expect(await page.locator('#out').innerText()).not.toMatch(/undefined|\[object/);}
   await page.selectOption('#part','words');expect(await page.locator('#out tbody tr').count()).toBeGreaterThan(50);
   await page.selectOption('#part','tests');await expect(page.locator('.gate')).toBeVisible();await expect(page.locator('#out table')).toHaveCount(0);
