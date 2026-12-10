@@ -1,7 +1,7 @@
 const {test,expect}=require('./fixtures');const {watch}=require('./helpers');
 // The first card of every 3D world: picture, goal, missions with progress, start button and links to the next/previous map.
 // [slug, map number shown to players, title] — internal ids stay 01–08 by folder; the shown number follows play order.
-const MAPS=[['home','01','My Home, My Story'],['school','02','School of Adventures'],['sports','03','Healthy Sports Day'],['phibun','04','Phibun Hometown Quest'],['festivals','05','Ubon Festivals'],['market','06','Market & Food Street'],['jobs','07','Dream Jobs Day'],['camp','08','Weather & Nature Camp'],['travel','09','Around the World'],['future','10','Future Makers City']];
+const MAPS=[['home','01','My Home, My Story'],['school','02','School of Adventures'],['sports','03','Sports Day'],['phibun','04','Phibun Hometown'],['festivals','05','Ubon Festivals'],['market','06','Market & Food Street'],['jobs','07','Dream Jobs Day'],['camp','08','Weather & Nature Camp'],['travel','09','Around the World'],['future','10','Future Makers City']];
 for(const [slug,no,title] of MAPS)test(`Map ${no} cover shows the world, its goal and 3 missions`,async({page})=>{
   const errors=watch(page);await page.goto(`/${slug}/?quality=low`);
   const card=page.locator('#intro .map-intro');
@@ -37,11 +37,10 @@ test('the arrow on the cover goes to the next map',async({page})=>{
 test('the start button stays in view on a phone',async({page})=>{
   await page.setViewportSize({width:390,height:844});await page.goto('/future/?quality=low');
   await expect(page.locator('#startBtn')).toBeInViewport();});
-test('the town page shows a painted card for each world and marks the chosen one',async({page})=>{
+test('the town page shows a text card for each world (no pictures) and marks the chosen one',async({page})=>{
   const errors=watch(page);await page.goto('/');
-  const cards=page.locator('#mapCards .art-card');await expect(cards).toHaveCount(10);
-  for(let i=0;i<10;i++){const img=cards.nth(i).locator('.card-art img');await img.scrollIntoViewIfNeeded();
-    await expect.poll(()=>img.evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);}
+  const cards=page.locator('#mapCards .map-card');await expect(cards).toHaveCount(10);await expect(page.locator('#mapCards img')).toHaveCount(0);
+  await expect(cards.nth(0).locator('h3')).toHaveText('My Home, My Story');await expect(cards.nth(0).locator('.card-top')).toHaveText('MAP 01');
   await expect(cards.nth(0).locator('.card-picked')).toBeVisible();await expect(cards.nth(1).locator('.card-picked')).toBeHidden();
   await cards.nth(1).click();await expect(cards.nth(1)).toHaveAttribute('aria-pressed','true');
   await expect(cards.nth(1).locator('.card-picked')).toBeVisible();await expect(cards.nth(0).locator('.card-picked')).toBeHidden();

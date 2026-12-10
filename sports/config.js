@@ -1,5 +1,5 @@
 'use strict';
-/* Map 03 · Healthy Sports Day (3D). Story engine: shared/story.js · content: content/worlds/07-sports.json */
+/* Map 03 · Sports Day (3D). Story engine: shared/story.js · content: content/worlds/07-sports.json */
 (()=>{const T=Math.PI;
 SQStory.start({worldId:'07',slug:'sports',icon:'🏅',build:e=>buildSportsWorld(e),
  cast:['player','alex','coach','nurse'],

@@ -229,3 +229,13 @@ body{background:#fbf6ee}
 @media(max-width:800px){.map-cards{grid-template-columns:repeat(2,1fr)}}
 /* town map: the stained-glass window gets a soft frame (design 2026-12) */
 .town-map .town-svg{border-radius:22px;overflow:hidden;box-shadow:0 0 0 3px #d9af60,0 14px 32px #1d3a2a38}
+/* world cards, text only (2026-12): the town map above already shows the pictures, so the cards stay short */
+.map-cards .text-card{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto 1fr;align-items:center;gap:2px 8px;padding:10px 12px;text-align:left}
+.map-cards .text-card.selected{padding:9px 11px}
+.text-card .card-top,.text-card .card-picked{position:static;justify-self:start;align-self:center}
+.text-card .card-picked{grid-column:2;grid-row:1;justify-self:end}
+.text-card.selected .card-picked{display:block}
+.map-cards .text-card h3{grid-column:1/-1;margin:6px 0 0;font-size:16px}
+.map-cards .text-card p.th{grid-column:1/-1;margin:0}
+.text-card .card-status{grid-column:1/-1;align-self:end;margin:6px 0 0;padding-top:6px}
+@media(max-width:480px){.map-cards .text-card{padding:9px 10px}.map-cards .text-card.selected{padding:8px 9px}.map-cards .text-card h3{font-size:14.5px}}
