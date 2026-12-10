@@ -42,7 +42,7 @@ function render(){const s=summary,a=s.all,p=a.paired;
 
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 $('refresh').onclick=load;
-$('csv').onclick=()=>{const W=summary.worlds.map(w=>w.no),   // column names use the map number people see (done_map03 = Healthy Sports Day)
+$('csv').onclick=()=>{const W=summary.worlds.map(w=>w.no),   // column names use the map number people see (done_map03 = Sports Day)
  q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
  const head=['school','class','students','active7','minutes','answers','firstTry','spoken','pre','post','pairs','preMean','postMean','feedbackN','fun','easy','learned',...W.map(w=>'done_map'+w)];
  const lines=rows.map(r=>{const p=R.pairedSummary(r.pairs||[],stats),f=r.feedback||{};return[r.school,r.className,r.students,r.active7,r.minutes,r.answers,r.firstTry,r.spoken,r.pre,r.post,p.n,p.pre,p.post,f.n,f.fun,f.easy,f.learned,

@@ -7,7 +7,7 @@
 |---|---|
 | Map 01 · My Home, My Story (3D) · 3 ภารกิจ | `home/` (ภารกิจ 2 Lunch with Alex: `home/table-three.html`; 2D สำรอง: `home/table.html`) |
 | Map 02 · School of Adventures (3D) · 3 ภารกิจ | `school/` (2D สำรอง: `school/quiz.html`) |
-| Map 03 · Healthy Sports Day (3D) · 3 ภารกิจ (ฝึกเพิ่ม ไม่นับในแบบทดสอบก่อน/หลังเรียน) | `sports/` |
+| Map 03 · Sports Day (3D) · 3 ภารกิจ (ฝึกเพิ่ม ไม่นับในแบบทดสอบก่อน/หลังเรียน) | `sports/` |
 | Map 04 · Phibun Hometown (3D) · 3 ภารกิจ | `phibun/` |
 | Map 05 · Ubon Festivals (3D) · 3 ภารกิจ (ฝึกเพิ่ม ไม่นับในแบบทดสอบก่อน/หลังเรียน) | `festivals/` |
 | Map 06 · Market & Food Street (3D) · 3 ภารกิจ | `market/` |

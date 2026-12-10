@@ -1,7 +1,7 @@
 const {test,expect}=require('./fixtures');const {watch}=require('./helpers');
 // The first card of every 3D world: picture, goal, missions with progress, start button and links to the next/previous map.
 // [slug, map number shown to players, title] — internal ids stay 01–08 by folder; the shown number follows play order.
-const MAPS=[['home','01','My Home, My Story'],['school','02','School of Adventures'],['sports','03','Healthy Sports Day'],['phibun','04','Phibun Hometown Quest'],['festivals','05','Ubon Festivals'],['market','06','Market & Food Street'],['jobs','07','Dream Jobs Day'],['camp','08','Weather & Nature Camp'],['travel','09','Around the World'],['future','10','Future Makers City']];
+const MAPS=[['home','01','My Home, My Story'],['school','02','School of Adventures'],['sports','03','Sports Day'],['phibun','04','Phibun Hometown'],['festivals','05','Ubon Festivals'],['market','06','Market & Food Street'],['jobs','07','Dream Jobs Day'],['camp','08','Weather & Nature Camp'],['travel','09','Around the World'],['future','10','Future Makers City']];
 for(const [slug,no,title] of MAPS)test(`Map ${no} cover shows the world, its goal and 3 missions`,async({page})=>{
   const errors=watch(page);await page.goto(`/${slug}/?quality=low`);
   const card=page.locator('#intro .map-intro');

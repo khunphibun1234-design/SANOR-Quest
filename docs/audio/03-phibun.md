@@ -1,4 +1,4 @@
-# บทอัดเสียง · Map 03 · Phibun Hometown Quest
+# บทอัดเสียง · Map 03 · Phibun Hometown
 
 สร้างอัตโนมัติด้วย `npm run audio` · อย่าแก้ไฟล์นี้เอง
 

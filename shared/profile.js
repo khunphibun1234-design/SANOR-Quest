@@ -20,8 +20,8 @@ const LEVELS={
 const WORLDS={
  '01':{no:'01',en:'My Home, My Story',th:'บ้านของฉัน เรื่องของฉัน',icon:'🏠',href:'home/'},
  '02':{no:'02',en:'School of Adventures',th:'โรงเรียนแห่งการผจญภัย',icon:'🏫',href:'school/'},
- '07':{no:'03',en:'Healthy Sports Day',th:'วันกีฬาสุขภาพดี',icon:'🏅',href:'sports/'},
- '03':{no:'04',en:'Phibun Hometown Quest',th:'ภารกิจบ้านเกิดพิบูล',icon:'🏞️',href:'phibun/'},
+ '07':{no:'03',en:'Sports Day',th:'วันกีฬา',icon:'🏅',href:'sports/'},
+ '03':{no:'04',en:'Phibun Hometown',th:'บ้านเกิดพิบูล',icon:'🏞️',href:'phibun/'},
  '10':{no:'05',en:'Ubon Festivals',th:'ประเพณีเมืองอุบลฯ',icon:'🕯️',href:'festivals/'},
  '04':{no:'06',en:'Market & Food Street',th:'ตลาดและถนนอาหาร',icon:'🛒',href:'market/'},
  '08':{no:'07',en:'Dream Jobs Day',th:'วันอาชีพในฝัน',icon:'💼',href:'jobs/'},
