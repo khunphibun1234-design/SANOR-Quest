@@ -227,3 +227,5 @@ body{background:#fbf6ee}
 /* ten world cards (Maps 01–10): two rows of five; two per row on tablets and phones */
 .map-cards{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:800px){.map-cards{grid-template-columns:repeat(2,1fr)}}
+/* town map: the stained-glass window gets a soft frame (design 2026-12) */
+.town-map .town-svg{border-radius:22px;overflow:hidden;box-shadow:0 0 0 3px #d9af60,0 14px 32px #1d3a2a38}
