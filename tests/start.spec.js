@@ -25,6 +25,7 @@ test('register, then log in again on another device; mistakes are explained in E
   await R.locator('.cta-button').click();
   await expect(page.locator('#welcome')).toContainText('Welcome, Ploy!');await expect(page.locator('#welcome')).toContainText('M.2/5 · No. 7');
   await expect(page).toHaveURL(/\/test\/\?kind=pre&first=1$/);                                      // a new student: pre-test first
+  await page.waitForFunction(()=>window.SanorProfile);   // the URL changes before the test page's scripts have loaded
   await page.evaluate(()=>SanorProfile.recordTest('pre',{score:12,total:30}));await page.goto('/');await expect(page.locator('#classChip')).toContainText('M.2/5');
   // the same number cannot be registered again with another PIN
   await page.goto('/start/#register');const R2=page.locator('#registerForm');
