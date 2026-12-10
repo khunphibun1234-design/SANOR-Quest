@@ -1,5 +1,5 @@
 'use strict';
-/* Map 07 · Dream Jobs Day: a job fair in a town square with a nurse's booth, an engineer's booth, a chef's kitchen,
+/* Map 07 · My Dream Jobs: a job fair in a town square with a nurse's booth, an engineer's booth, a chef's kitchen,
  * an art studio, a talk stage and a job fair map at the gate. Places: content/worlds/08-jobs.json */
 window.buildJobsWorld=function(e){
 const K=SQProps(e),{B,C,S,M,D,model}=K;

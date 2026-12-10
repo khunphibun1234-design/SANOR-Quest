@@ -1,5 +1,5 @@
 'use strict';
-/* Map 09 · Around the World (3D). Story engine: shared/story.js · content: content/worlds/05-travel.json */
+/* Map 09 · Travel (3D). Story engine: shared/story.js · content: content/worlds/05-travel.json */
 (()=>{const T=Math.PI;
 SQStory.start({worldId:'05',slug:'travel',icon:'✈️',build:e=>buildTravelWorld(e),
  cast:['player','alex','officer','clerk'],

@@ -1,4 +1,4 @@
-# บทอัดเสียง · Map 02 · School of Adventures
+# บทอัดเสียง · Map 02 · My School
 
 สร้างอัตโนมัติด้วย `npm run audio` · อย่าแก้ไฟล์นี้เอง
 

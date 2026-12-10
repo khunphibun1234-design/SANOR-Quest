@@ -1,4 +1,4 @@
-# บทอัดเสียง · Map 04 · Market & Food Street
+# บทอัดเสียง · Map 04 · Market
 
 สร้างอัตโนมัติด้วย `npm run audio` · อย่าแก้ไฟล์นี้เอง
 

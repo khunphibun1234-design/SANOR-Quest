@@ -1,5 +1,5 @@
 'use strict';
-/* Map 04 · Phibun Hometown (3D). Story engine: shared/story.js · content: content/worlds/03-phibun.json */
+/* Map 04 · My Hometown (3D). Story engine: shared/story.js · content: content/worlds/03-phibun.json */
 (()=>{const T=Math.PI;
 SQStory.start({worldId:'03',slug:'phibun',icon:'🏞️',build:e=>buildPhibunWorld(e),
  cast:['player','alex','grandma','boatman','vendor'],

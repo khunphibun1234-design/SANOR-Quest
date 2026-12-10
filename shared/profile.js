@@ -18,16 +18,16 @@ const LEVELS={
 // listed in play order (A1 → A2). no = the map number people see; the id (key) never changes, so saved
 // progress, class settings and test results keep working
 const WORLDS={
- '01':{no:'01',en:'My Home, My Story',th:'บ้านของฉัน เรื่องของฉัน',icon:'🏠',href:'home/'},
- '02':{no:'02',en:'School of Adventures',th:'โรงเรียนแห่งการผจญภัย',icon:'🏫',href:'school/'},
+ '01':{no:'01',en:'My Home',th:'บ้านของฉัน',icon:'🏠',href:'home/'},
+ '02':{no:'02',en:'My School',th:'โรงเรียนของฉัน',icon:'🏫',href:'school/'},
  '07':{no:'03',en:'Sports Day',th:'วันกีฬา',icon:'🏅',href:'sports/'},
- '03':{no:'04',en:'Phibun Hometown',th:'บ้านเกิดพิบูล',icon:'🏞️',href:'phibun/'},
+ '03':{no:'04',en:'My Hometown',th:'บ้านเกิดของฉัน',icon:'🏞️',href:'phibun/'},
  '10':{no:'05',en:'Ubon Festivals',th:'ประเพณีเมืองอุบลฯ',icon:'🕯️',href:'festivals/'},
- '04':{no:'06',en:'Market & Food Street',th:'ตลาดและถนนอาหาร',icon:'🛒',href:'market/'},
- '08':{no:'07',en:'Dream Jobs Day',th:'วันอาชีพในฝัน',icon:'💼',href:'jobs/'},
- '09':{no:'08',en:'Weather & Nature Camp',th:'ค่ายธรรมชาติและสภาพอากาศ',icon:'⛺',href:'camp/'},
- '05':{no:'09',en:'Around the World',th:'รอบโลก',icon:'✈️',href:'travel/'},
- '06':{no:'10',en:'Future Makers City',th:'เมืองนักสร้างอนาคต',icon:'🤖',href:'future/'},
+ '04':{no:'06',en:'Market',th:'ตลาด',icon:'🛒',href:'market/'},
+ '08':{no:'07',en:'My Dream Jobs',th:'อาชีพในฝันของฉัน',icon:'💼',href:'jobs/'},
+ '09':{no:'08',en:'Weather',th:'สภาพอากาศ',icon:'⛺',href:'camp/'},
+ '05':{no:'09',en:'Travel',th:'การเดินทาง',icon:'✈️',href:'travel/'},
+ '06':{no:'10',en:'Future World',th:'โลกอนาคต',icon:'🤖',href:'future/'},
  review:{en:'Daily Review',th:'ทบทวนประจำวัน',icon:'🔁',href:'review/',bonus:true}};
 // speaking results, best first; adaptive help looks at the last RECENT first-try answers
 const SPEECH_RANK={asr:4,self:3,'not-yet':2,skip:1},RECENT=20;

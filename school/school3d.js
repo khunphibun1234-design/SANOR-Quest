@@ -1,5 +1,5 @@
 'use strict';
-/* Map 02 · School of Adventures (3D). The story engine is shared/story.js; content is content/worlds/02-school.json.
+/* Map 02 · My School (3D). The story engine is shared/story.js; content is content/worlds/02-school.json.
  * This file says who is where in the school and how the player's words change it. */
 (()=>{
 const T=Math.PI;

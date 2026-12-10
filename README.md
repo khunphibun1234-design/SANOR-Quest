@@ -5,16 +5,16 @@
 
 | โลก | ไฟล์ |
 |---|---|
-| Map 01 · My Home, My Story (3D) · 3 ภารกิจ | `home/` (ภารกิจ 2 Lunch with Alex: `home/table-three.html`; 2D สำรอง: `home/table.html`) |
-| Map 02 · School of Adventures (3D) · 3 ภารกิจ | `school/` (2D สำรอง: `school/quiz.html`) |
+| Map 01 · My Home (3D) · 3 ภารกิจ | `home/` (ภารกิจ 2 Lunch with Alex: `home/table-three.html`; 2D สำรอง: `home/table.html`) |
+| Map 02 · My School (3D) · 3 ภารกิจ | `school/` (2D สำรอง: `school/quiz.html`) |
 | Map 03 · Sports Day (3D) · 3 ภารกิจ (ฝึกเพิ่ม ไม่นับในแบบทดสอบก่อน/หลังเรียน) | `sports/` |
-| Map 04 · Phibun Hometown (3D) · 3 ภารกิจ | `phibun/` |
+| Map 04 · My Hometown (3D) · 3 ภารกิจ | `phibun/` |
 | Map 05 · Ubon Festivals (3D) · 3 ภารกิจ (ฝึกเพิ่ม ไม่นับในแบบทดสอบก่อน/หลังเรียน) | `festivals/` |
-| Map 06 · Market & Food Street (3D) · 3 ภารกิจ | `market/` |
-| Map 07 · Dream Jobs Day (3D) · 3 ภารกิจ (ฝึกเพิ่ม ไม่นับในแบบทดสอบก่อน/หลังเรียน) | `jobs/` |
-| Map 08 · Weather & Nature Camp (3D) · 3 ภารกิจ (ฝึกเพิ่ม ไม่นับในแบบทดสอบก่อน/หลังเรียน) | `camp/` |
-| Map 09 · Around the World (3D) · 3 ภารกิจ | `travel/` |
-| Map 10 · Future Makers City (3D) · 3 ภารกิจ | `future/` |
+| Map 06 · Market (3D) · 3 ภารกิจ | `market/` |
+| Map 07 · My Dream Jobs (3D) · 3 ภารกิจ (ฝึกเพิ่ม ไม่นับในแบบทดสอบก่อน/หลังเรียน) | `jobs/` |
+| Map 08 · Weather (3D) · 3 ภารกิจ (ฝึกเพิ่ม ไม่นับในแบบทดสอบก่อน/หลังเรียน) | `camp/` |
+| Map 09 · Travel (3D) · 3 ภารกิจ | `travel/` |
+| Map 10 · Future World (3D) · 3 ภารกิจ | `future/` |
 
 เลขแผนที่ที่ผู้เล่นเห็น (Map 01–10 ตามลำดับความยาก A1 → A2) มาจากช่อง `"no"` ในไฟล์โลก ส่วนรหัสภายใน (`"id"` และชื่อไฟล์ `content/worlds/NN-*.json`) ไม่เปลี่ยน ความคืบหน้า การตั้งค่าห้องเรียน และแบบทดสอบงานวิจัยจึงเหมือนเดิม
 | หน้าเว็บสำหรับครูและผู้บริหารโรงเรียน | `schools/` (ผลการทดลอง: `schools/results.js`) |

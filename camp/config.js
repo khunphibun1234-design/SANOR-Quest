@@ -1,5 +1,5 @@
 'use strict';
-/* Map 08 · Weather & Nature Camp (3D). Story engine: shared/story.js · content: content/worlds/09-camp.json */
+/* Map 08 · Weather (3D). Story engine: shared/story.js · content: content/worlds/09-camp.json */
 (()=>{const T=Math.PI;
 SQStory.start({worldId:'09',slug:'camp',icon:'⛺',build:e=>buildCampWorld(e),
  cast:['player','alex','ranger'],

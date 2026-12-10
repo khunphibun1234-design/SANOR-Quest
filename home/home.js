@@ -1,5 +1,5 @@
 'use strict';
-/* Map 01 · My Home, My Story. The story engine is shared/story.js; this file only sets up the home:
+/* Map 01 · My Home. The story engine is shared/story.js; this file only sets up the home:
  * the 3D house (world.js), who is where, and how the player's words change the home. */
 (()=>{
 const P=window.SanorProfile,HIDE={x:300,z:300,angle:0,walk:false};
