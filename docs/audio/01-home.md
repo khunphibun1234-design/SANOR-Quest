@@ -2,7 +2,7 @@
 
 สร้างอัตโนมัติด้วย `npm run audio` · อย่าแก้ไฟล์นี้เอง
 
-- ต้องอัดเพิ่ม **18** ไฟล์ จากทั้งหมด 64 ประโยค
+- ต้องอัดเพิ่ม **39** ไฟล์ จากทั้งหมด 85 ประโยค
 - อัดเป็น .mp3 (mono, 44.1 kHz) ตั้งชื่อไฟล์ตามคอลัมน์ "ชื่อไฟล์" แล้วส่งมาทั้งชุด
 - `{name}` คือชื่อเล่นของผู้เล่น: ให้พูดว่า "Mook" แทน
 
@@ -72,3 +72,24 @@
 | 62 | ⬜ | See you tomorrow at school! | เจอกันพรุ่งนี้ที่โรงเรียนนะ | `01-garden-bye-line.mp3` | garden · bye · line |
 | 63 | ⬜ | See you tomorrow, Alex! |  | `01-garden-bye-answer.mp3` | garden · bye · answer |
 | 64 | ⬜ | See you tomorrow! | เจอกันพรุ่งนี้นะ | `01-garden-speak-4.mp3` | garden · speaking 4 |
+| 65 | ⬜ | Hello! I'm Alex's mum. Nice to meet you. | สวัสดีจ้ะ ฉันเป็นแม่ของ Alex ยินดีที่ได้รู้จักนะ | `01-videocall-hello-line.mp3` | videocall · hello · line |
+| 66 | ⬜ | Hello, Mrs. Brown! Nice to meet you, too. |  | `01-videocall-hello-answer.mp3` | videocall · hello · answer |
+| 67 | ⬜ | Hi there! Please show us your home. | สวัสดี ช่วยพาเราชมบ้านหน่อยนะ | `01-videocall-welcome-line.mp3` | videocall · welcome · line |
+| 68 | ⬜ | Welcome to my home! | ยินดีต้อนรับสู่บ้านของฉัน | `01-videocall-welcome-say.mp3` | videocall · welcome · say aloud |
+| 69 | ⬜ | This is our living room. |  | `01-videocall-room-answer.mp3` | videocall · room · answer |
+| 70 | ⬜ | What do you do in the living room? | ในห้องนั่งเล่นทำอะไรกันบ้าง | `01-videocall-games-line.mp3` | videocall · games · line |
+| 71 | ⬜ | We play games here. | เราเล่นเกมกันที่นี่ | `01-videocall-games-say.mp3` | videocall · games · say aloud |
+| 72 | ⬜ | Oh, I love cooking! Is that a stove? Do you cook here? | โอ้ ฉันชอบทำอาหาร นั่นเตาใช่ไหม ทำอาหารที่นี่เหรอ | `01-videocall-stove-line.mp3` | videocall · stove · line |
+| 73 | ⬜ | Yes, we cook here. |  | `01-videocall-stove-answer.mp3` | videocall · stove · answer |
+| 74 | ⬜ | So this is the kitchen? | นี่คือห้องครัวสินะ | `01-videocall-cook-line.mp3` | videocall · cook · line |
+| 75 | ⬜ | Where does Alex sleep? | Alex นอนที่ไหน | `01-videocall-sleep-line.mp3` | videocall · sleep · line |
+| 76 | ⬜ | Alex sleeps in this bedroom. |  | `01-videocall-sleep-answer.mp3` | videocall · sleep · answer |
+| 77 | ⬜ | Is the bed comfortable? | เตียงนอนสบายไหม | `01-videocall-comfy-line.mp3` | videocall · comfy · line |
+| 78 | ⬜ | This is the bedroom. It's very comfortable. | นี่คือห้องนอน นอนสบายมาก | `01-videocall-comfy-say.mp3` | videocall · comfy · say aloud |
+| 79 | ⬜ | What a beautiful garden! What do you do here? | สวนสวยมาก ทำอะไรกันที่นี่บ้าง | `01-videocall-water-line.mp3` | videocall · water · line |
+| 80 | ⬜ | What do you grow in your garden? | ในสวนปลูกอะไรบ้าง | `01-videocall-grow-line.mp3` | videocall · grow · line |
+| 81 | ⬜ | We grow tomatoes. |  | `01-videocall-grow-answer.mp3` | videocall · grow · answer |
+| 82 | ⬜ | Alex says he likes your garden. | Alex บอกว่าชอบสวนของเธอ | `01-videocall-together-line.mp3` | videocall · together · line |
+| 83 | ⬜ | Let's water the plants together! | มารดน้ำต้นไม้ด้วยกันเถอะ | `01-videocall-together-say.mp3` | videocall · together · say aloud |
+| 84 | ⬜ | Thank you for the tour! Take care of Alex. Goodbye! | ขอบคุณที่พาชมนะ ฝากดูแล Alex ด้วย ลาก่อนจ้ะ | `01-videocall-calling-line.mp3` | videocall · calling · line |
+| 85 | ⬜ | Thank you for calling. |  | `01-videocall-calling-answer.mp3` | videocall · calling · answer |

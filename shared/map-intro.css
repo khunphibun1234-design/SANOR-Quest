@@ -82,3 +82,7 @@ span.map-arrow{visibility:hidden}
 .round.warp{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
 .warp-link{display:flex;flex-direction:column;gap:2px;margin:10px 0 0;padding:10px 14px;border-radius:14px;background:#2d3f7c;color:#fff;font-weight:650;text-decoration:none;box-shadow:0 6px 16px #2d3f7c33}
 .warp-link:hover{background:#24336a}.warp-link .th,.map-intro .warp-link .th{color:#fff;font-weight:500;font-size:.85em}
+/* bonus mission in the picker: optional, opens after the main missions */
+.mission-option.bonus{border-style:dashed;border-color:#d5b467;background:linear-gradient(180deg,#fffaf0,#fbf1d9)}
+.mo-bonus{display:inline-block;margin:0 0 3px;padding:1px 8px;border-radius:99px;background:#f0d48a;color:#5a4210;font:700 10px/1.5 Outfit,'Noto Sans Thai',sans-serif;letter-spacing:.03em}
+.mission-option.bonus .mo-text b{display:block}

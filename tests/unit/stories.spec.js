@@ -8,7 +8,7 @@ for(const [wid,world] of Object.entries(SQContent.worlds))for(const m of world.m
   for(const p of Object.values(C.places)){expect(Math.abs(p.approach[0])).toBeLessThanOrEqual(9.25);expect(Math.abs(p.approach[1])).toBeLessThanOrEqual(8.5);}
   for(const st of C.stages){expect(C.places[st.target]).toBeTruthy();
    for(const id of st.ids){const q=C.questions[id];const place=st.anyOrder?q.at:st.target;
-    expect(l.nextQuestion(place)).toBe(id);expect(l.answer(id,q.kind==='order'?q.tokens:q.answer).correct).toBe(true);}}
+    expect(l.nextQuestion(place)).toBe(id);expect(l.answer(id,q.kind==='order'?q.tokens:q.kind==='speak'?{selfCheck:true}:q.answer).correct).toBe(true);}}
   expect(l.finale).toBe(true);
   const card=Object.fromEntries(C.card.fields.map(f=>[f.id,f.example.en]));
   expect(l.finish(card,'ready','speaking',[0]).ok).toBe(true);

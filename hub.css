@@ -239,3 +239,9 @@ body{background:#fbf6ee}
 .map-cards .text-card p.th{grid-column:1/-1;margin:0}
 .text-card .card-status{grid-column:1/-1;align-self:end;margin:6px 0 0;padding-top:6px}
 @media(max-width:480px){.map-cards .text-card{padding:9px 10px}.map-cards .text-card.selected{padding:8px 9px}.map-cards .text-card h3{font-size:14.5px}}
+/* bonus mission row: optional, dashed gold, locked until the main missions are done */
+.scroll-card #missionList li.bonus{border-style:dashed;border-color:#d5b467;background:linear-gradient(180deg,#fffaf0,#fbf1d9)}
+.scroll-card #missionList li.bonus.locked .mr-icon{filter:grayscale(1);opacity:.55}
+.scroll-card #missionList li.bonus .mr-check{background:none;border:0;font-size:13px}
+.scroll-card #missionList li.bonus.done .mr-check{background:#1f4d33;color:#fff}
+.mr-bonus{display:block;width:fit-content;margin:0 0 3px;padding:0 7px;border-radius:99px;background:#f0d48a;color:#5a4210;font:700 9.5px/1.6 var(--display);letter-spacing:.03em}

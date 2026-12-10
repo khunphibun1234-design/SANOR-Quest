@@ -19,7 +19,8 @@ function spokenLines({words,worlds}){
     if(m.type==='story'){
       for(const [id,q] of Object.entries(m.questions)){add(world.id,`${m.id} · ${id} · line`,q.line,`${p}-${id}-line.mp3`);
         if(q.choices)add(world.id,`${m.id} · ${id} · answer`,q.choices[q.answer],`${p}-${id}-answer.mp3`);
-        if(q.answerText)add(world.id,`${m.id} · ${id} · answer`,q.answerText,`${p}-${id}-answer.mp3`);}
+        if(q.answerText)add(world.id,`${m.id} · ${id} · answer`,q.answerText,`${p}-${id}-answer.mp3`);
+        if(q.kind==='speak')add(world.id,`${m.id} · ${id} · say aloud`,q.target,`${p}-${id}-say.mp3`);}
       m.speaking.forEach((s,i)=>add(world.id,`${m.id} · speaking ${i+1}`,s,`${p}-speak-${i+1}.mp3`));
       (m.vocabulary||[]).forEach(v=>add(world.id,`${m.id} · word book · ${v.word}`,v.example,`${p}-book-${v.word.replace(/\s+/g,'-')}.mp3`));}
     if(m.type==='tap3d')m.items.forEach(it=>{add(world.id,`${m.id} · ${it.word} · line`,it.line,`${p}-${it.word}-line.mp3`);add(world.id,`${m.id} · ${it.word} · word + line`,it.wordLine,`${p}-${it.word}-wordline.mp3`);});
@@ -38,11 +39,15 @@ function validate({words,worlds}){
   // PLANNED: map numbers held for worlds shown as "Coming soon" on the town page (no content yet)
   const nos=[...Object.values(worlds).map(w=>w.no),...PLANNED].sort();need(nos.every((n,i)=>n===String(i+1).padStart(2,'0')),`worlds: "no" must number the maps 01…${String(nos.length).padStart(2,'0')} once each`);
   for(const world of Object.values(worlds)){const W=`world ${world.id}`;need(world.title?.en&&world.title?.th,`${W}: title.en and title.th are required`);
+    // bonus missions: optional story missions after the main ones; they never count towards "3 of 3 completed"
+    for(const id of world.bonus||[]){const m=world.missions.find(x=>x.id===id);need(m&&m.type==='story'&&m.bonus===true,`${W}: bonus ${id} must be a story mission with "bonus": true`);need(!(world.missionOrder||[]).includes(id),`${W}: bonus ${id} must not be in missionOrder`);if(m)need(m.summary?.en&&m.summary?.th,`${W} mission ${id}: summary en/th is required`);}
     if(world.missionOrder)for(const id of world.missionOrder){const m=world.missions.find(x=>x.id===id);need(m,`${W}: missionOrder names unknown mission ${id}`);if(m)need(m.summary?.en&&m.summary?.th,`${W} mission ${id}: summary en/th is required`);}
     for(const m of world.missions){const M=`${W} mission ${m.id}`;
       const checkQ=(q,id)=>{const Q=`${M} question ${id}`;need(q.line?.en,`${Q}: line.en is required`);need(q.line?.th,`${Q}: line.th (Thai) is required`);
         if(['choice','listen'].includes(q.kind))need(Array.isArray(q.choices)&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.choices.length,`${Q}: answer must point at a choice`);
         if(q.kind==='order')need(Array.isArray(q.tokens)&&q.tokens.length>1,`${Q}: order needs tokens`);
+        if(q.kind==='speak')need(q.target?.en&&q.target?.th,`${Q}: speak needs target en/th`);
+        need(['choice','listen','order','speak'].includes(q.kind),`${Q}: unknown kind ${q.kind}`);
         if(q.hint)need(q.hint.th,`${Q}: hint.th (Thai) is required`);};
       if(m.type==='story'){const places=world.places||{};need(Object.keys(places).length,`${W}: story missions need world "places"`);
         for(const [id,q] of Object.entries(m.questions)){checkQ(q,id);if(q.at)need(places[q.at],`${M} question ${id}: unknown place ${q.at}`);

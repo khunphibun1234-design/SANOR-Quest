@@ -15,12 +15,20 @@ SQStory.start({
  npcs:(id,L,all)=>({
   mum:id==='welcome'&&L.stage.id==='offer'?[3.35,-1.25,0]:id==='garden'&&L.stage.id==='plans'?[2.2,-.3,.4]:[-1.8,-.5,0],
   dad:all.welcome.state.done?[-3.4,.9,.6,'wave']:null}),
- fx:({clock,lessons})=>{const W=lessons.welcome,G=lessons.garden,n=W.firstTry+G.firstTry;while(bloomAt.length<n)bloomAt.push(clock);bloomAt.length=Math.min(bloomAt.length,n);
+ fx:({clock,lessons,current})=>{callFrame(current==='videocall');const W=lessons.welcome,G=lessons.garden,n=W.firstTry+G.firstTry;while(bloomAt.length<n)bloomAt.push(clock);bloomAt.length=Math.min(bloomAt.length,n);
   return{flowers:n,bloomAt,bunting:['greet','name'].every(id=>W.state.completed.includes(id)),lamp:W.state.completed.includes('listen'),
    served:W.state.completed.includes('serve'),tableReady:P.activity('01','table').done,sprinkler:G.state.completed.includes('help')};},
  changeMessage:()=>({en:'🌸 Your words made a flower bloom by the path!',th:'คำพูดของคุณทำให้ดอกไม้บานริมทางเดิน'}),
  // the first time: study the 10 words for the visit before meeting Alex
  beforeStart(id,lesson,ui){if(id!=='welcome'||lesson.state.studiedTable||lesson.state.completed.length)return false;studyTable(lesson,ui);return true;}});
+
+// bonus mission: Alex's parents on a video call (a phone in the corner); the one who is talking lights up
+let callStart=0;
+function callFrame(on){const f=document.getElementById('callFrame');if(!f)return;const intro=document.getElementById('intro');on=on&&intro&&intro.hidden;
+ if(f.hidden===on){f.hidden=!on;if(on)callStart=performance.now();}if(!on)return;
+ const sec=Math.floor((performance.now()-callStart)/1000);document.getElementById('callTime').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+ const open=!document.getElementById('dialogOverlay').hidden,who=open?document.getElementById('dialogTitle').textContent:'';
+ for(const el of f.querySelectorAll('figure'))el.classList.toggle('talking',el.dataset.who===who);}
 
 function studyTable(lesson,ui){
  const $=id=>document.getElementById(id);ui.save();ui.show('bookOverlay');

@@ -6,6 +6,7 @@
  * A story mission is a list of stages. Each stage happens at a place and has questions, answered in order;
  * an "anyOrder" stage (e.g. the home tour) lets the player visit its places in any order (question.at = place).
  * The last stage is the finale: a writing card, speaking practice and a short reflection.
+ * A "speak" question is answered by saying question.target aloud (shared/voice.js); any finish counts, a skip as aided.
  * XP: 20 per question + 100 for finishing (SanorProfile.XP).
  */
 (function(root){'use strict';
@@ -21,7 +22,8 @@ function StoryContent(worldId,missionId){
   stages:m.stages.map(s=>({id:s.id,th:s.th,title:s.title,en:s.subtitle,target:s.target,go:s.go,ids:s.questions.slice(),anyOrder:!!s.anyOrder})),
   places:Object.fromEntries(Object.entries(places).map(([k,p])=>[k,{th:p.th,name:p.name,en:p.en,x:p.pos[0],y:p.pos[1],z:p.pos[2],approach:p.approach.slice(),icon:p.icon}])),
   questions:Object.fromEntries(Object.entries(m.questions).map(([k,q])=>{const o={kind:q.kind,speaker:q.speaker,line:q.line.en,thai:q.line.th,prompt:q.prompt.en,promptTh:q.prompt.th,hint:q.hint.en,hintTh:q.hint.th,why:q.why.en,whyTh:q.why.th,reply:q.reply.en,at:q.at,table:q.table};
-   if(q.choices){o.choices=q.choices.map(c=>c.en);o.answer=q.answer;}if(q.tokens)o.tokens=q.tokens.slice();return [k,o];})),
+   if(q.choices){o.choices=q.choices.map(c=>c.en);o.answer=q.answer;}if(q.tokens)o.tokens=q.tokens.slice();if(q.target)o.target={en:q.target.en,th:q.target.th};return [k,o];})),
+  bonus:m.bonus===true,
   speaking:(m.speaking||[]).map(s=>s.en),speakingTh:(m.speaking||[]).map(s=>s.th||''),speakPrompt:m.speakPrompt,
   card:m.card||null};}
 
