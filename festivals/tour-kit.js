@@ -73,7 +73,10 @@ $('nightBtn').addEventListener('click',()=>{nightGoal=nightGoal?0:1;const b=$('n
  b.textContent=nightGoal?'☀️':'🌙';b.setAttribute('aria-label',nightGoal?'Switch to day':'Switch to night');document.body.classList.toggle('is-night',!!nightGoal);});
 // ---------- frame loop ----------
 let last=performance.now(),clock=0;
-function frame(now){const dt=Math.min(.1,(now-last)/1000),rdt=Math.min(1,Math.max(0,(now-last)/1000));last=now;clock+=dt;   // rdt: real time, for races on slow devices
+// ?quality=low (very weak devices, automated tests): draw about 5 times a second, so taps and buttons stay quick
+const LOW=/quality=low/.test(location.search);
+function frame(now){if(LOW&&now-last<200){requestAnimationFrame(frame);return;}
+ const dt=Math.min(.1,(now-last)/1000),rdt=Math.min(1,Math.max(0,(now-last)/1000));last=now;clock+=dt;   // rdt: real time, for races on slow devices
  const p=PLACES[selected];if(p.at){const f=p.at();goal.x=f[0];goal.y=p.lookY||2.5;goal.z=f[2];}
  const k=calm?1:Math.min(1,dt*4);for(const key of ['x','y','z','yaw','pitch','dist'])cam[key]+=(goal[key]-cam[key])*k;
  if(Math.abs(nightGoal-night)>.001){night+=(nightGoal-night)*(calm?1:Math.min(1,dt*2.5));if(Math.abs(nightGoal-night)<.01)night=nightGoal;e.setNight(night,GLOW);}
