@@ -1,6 +1,7 @@
 'use strict';
 /* Map 05 · Ubon Festivals: a school festival fair with a festival calendar at the gate, a Thai sweets stall,
- * a river pier for Loy Krathong, a long-boat race on the Mun River, a Candle Festival monument with a moving candle parade and a candle carving yard (Ubon Ratchathani).
+ * a river pier for Loy Krathong, a long-boat race on the Mun River, a Candle Festival monument with a moving candle parade, a candle carving yard (Ubon Ratchathani)
+ * and a bamboo launch tower with a village rocket for the Rocket Festival (Bun Bang Fai).
  * Places: content/worlds/10-festivals.json */
 window.buildFestivalsWorld=function(e){
 const K=SQProps(e),{B,C,S,M,D,model,tri}=K;
@@ -52,6 +53,11 @@ for(const [i,c] of ['#f2c14e','#e8bd4a','#f2c14e','#e8bd4a'].entries())S(5.5+i*.
 for(const x of [5.9,6.8,7.7]){B(x,.72,-6.7,.7,.16,.7,'#6b4f3a');C(x,1.6,-6.7,.32,.36,1.6,'#f2c14e',14);   // wax candles on stands
  for(const y of [1.0,1.6,2.2])C(x,y,-6.7,.38,.38,.08,'#d9a33a',14);S(x,2.48,-6.7,.24,.16,.24,'#e8bd4a',8,4);C(x,2.7,-6.7,.02,.02,.22,'#5b4636',6);}
 K.solid(6.8,-6.4,3.6,2.4);
+// rocket launch tower (east, middle): a tall bamboo frame for the Rocket Festival (Bun Bang Fai)
+for(const [x,z] of [[7.25,-1.75],[7.95,-1.75],[7.25,-1.05],[7.95,-1.05]])C(x,2.3,z,.05,.06,4.6,'#c9b06a',6);
+for(const y of [.9,2.0,3.1,4.2]){B(7.6,y,-1.75,.8,.06,.06,'#a8904e');B(7.6,y,-1.05,.8,.06,.06,'#a8904e');B(7.25,y,-1.4,.06,.06,.8,'#a8904e');B(7.95,y,-1.4,.06,.06,.8,'#a8904e');}
+B(7.6,4.68,-1.4,.9,.06,.9,'#a8904e');for(const [i,c] of ['#c8434b','#f2c14e','#4f8fa8'].entries())B(7.27,4.4,-1.75+i*.28,.02,.3,.2,c);   // little flags on top
+K.solid(7.6,-1.4,1.0,1.0);
 K.lamp(-3.2,2.0,'#ffd36e');K.lamp(3.2,2.0,'#ffd36e');K.planter(-3.2,7.4,'#e9a6c0');K.planter(3.2,7.4,'#f2c14e');K.tree(-8.6,.6,.7,'#6fa66a');K.tree(4.6,.0,.6);K.tree(-3.8,-7.9,.6);
 K.finish();
 const bunting=K.bunting(-2.2,2.2,2.9,7.95,['#c8434b','#f2c14e','#4f8fa8','#f6f3ea']);
@@ -66,6 +72,11 @@ const glow=(()=>{S(MX,TOP+.15,MZ,.14,.22,.14,'#ffd36e',8,5);S(MX,TOP+.15,MZ,.26,
 const boatMesh=shirt=>{B(0,.12,0,3.0,.14,.34,'#7a4a2a');B(0,.2,0,3.0,.03,.38,'#e0a64b');tri([1.45,.12,0],[1.85,.62,0],[1.4,.24,0],'#e8bd4a');C(-1.5,.3,0,.03,.03,.4,'#e8bd4a',6);
  for(let i=0;i<7;i++){const x=-1.1+i*.36;B(x,.34,0,.14,.2,.16,shirt);S(x,.5,0,.07,.08,.07,'#c99a72',6,4);B(x+.08,.3,.2,.04,.04,.36,'#a78462');}return M();};
 const boats=[boatMesh('#c8434b'),boatMesh('#2d3f7c')];
+// the village rocket: a red body with gold rings, a green naga head on top and a long bamboo tail; smoke puffs when it flies
+const rocket=(()=>{C(0,.9,0,.025,.03,1.8,'#c9b06a',6);C(0,2.3,0,.13,.13,1.4,'#c8434b',12);for(const y of [1.75,2.15,2.55,2.9])C(0,y,0,.145,.145,.06,'#e8bd4a',12);
+ C(0,3.12,0,.02,.13,.36,'#3f8a5a',10);S(0,3.32,.04,.09,.1,.13,'#3f8a5a',8,5);for(const s of [-1,1])S(s*.05,3.36,.12,.022,.022,.022,'#f2c14e',5,3);
+ tri([0,3.38,-.04],[0,3.6,-.14],[0,3.3,-.12],'#e8bd4a');return M();})();
+const smoke=(()=>{S(0,0,0,.22,.2,.22,'#e8e4dc',8,5);S(.16,-.18,.05,.16,.15,.16,'#d8d2c6',8,5);return M();})();
 // ---- the candle parade: little floats (carved and stamped candles) with dancers go round the square ----
 const floatMesh=kind=>{B(0,.28,0,1.2,.3,.62,kind?'#7a2f5c':'#5a2a7a');B(0,.46,0,1.26,.06,.68,'#e0a64b');for(const x of [-.42,.42])for(const z of [-.32,.32])C(x,.14,z,.13,.13,.06,'#3f3a35',10);
  const wax=kind?'#ffd36b':'#f2c14e';C(0,1.0,0,.16,.19,1.0,wax,14);for(const y of [.62,.95,1.3])C(0,y,0,.2,.2,.05,'#d9a33a',14);
@@ -88,5 +99,8 @@ return{colliders:K.colliders,render(t,yaw,fx={}){K.render(t);D(bunting);const ca
  for(let i=0;i<nf;i++){const d=run-i*gap,[x,z,dx,dz]=along(d);D(floats[i%2],model(x,0,z,Math.atan2(-dz,dx)));
   for(let j=0;j<2;j++){const [px,pz,ex,ez]=along(d-1.0-j*.55),side=(j%2?1:-1)*.28,hop=calm?0:Math.abs(Math.sin(t*3+i+j))*.06;D(dancerMesh[(i+j)%3],model(px-ez*side,hop,pz+ex*side,Math.atan2(ex,ez)+(calm?0:Math.sin(t*2+j)*.4)));}}
  if(fx.candle||night>.5)D(glow,model(0,calm?0:Math.sin(t*6)*.02,0,0));
+ // the rocket waits in the tower; after the countdown (fx.launch) it whooshes up again and again with a trail of smoke
+ const fly=fx.launch&&!calm?(t*.45)%3:0,ry=fly<2.2?fly*fly*3.2:0;D(rocket,model(7.6,ry,-1.4,0));
+ if(fly>0&&fly<2.2)for(let i=1;i<=3;i++)D(smoke,model(7.6+Math.sin(t*3+i)*.1,Math.max(.3,ry-i*.7),-1.4,0));
  // two boats in lanes; they race up the river (looping) once fx.race, otherwise they wait at the start
  boats.forEach((m,i)=>{const lap=fx.race&&!calm?((t*(.7+i*.1)+i*.5)%2.2):0;D(m,model(-8.2+lap,.08,-7.2+i*1.3,0,.7));});}};};
