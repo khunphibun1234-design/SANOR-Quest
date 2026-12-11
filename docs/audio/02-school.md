@@ -2,7 +2,7 @@
 
 สร้างอัตโนมัติด้วย `npm run audio` · อย่าแก้ไฟล์นี้เอง
 
-- ต้องอัดเพิ่ม **33** ไฟล์ จากทั้งหมด 43 ประโยค
+- ต้องอัดเพิ่ม **57** ไฟล์ จากทั้งหมด 67 ประโยค
 - อัดเป็น .mp3 (mono, 44.1 kHz) ตั้งชื่อไฟล์ตามคอลัมน์ "ชื่อไฟล์" แล้วส่งมาทั้งชุด
 - `{name}` คือชื่อเล่นของผู้เล่น: ให้พูดว่า "Mook" แทน
 
@@ -51,3 +51,27 @@
 | 41 | ⬜ | Is Alex ready for the concert? | Alex พร้อมสำหรับคอนเสิร์ตหรือยัง | `02-club-ready-line.mp3` | club · ready · line |
 | 42 | ⬜ | Yes, he is. He is ready to sing! |  | `02-club-ready-answer.mp3` | club · ready · answer |
 | 43 | ⬜ | Good luck, Alex! You can do it! | โชคดีนะ Alex เธอทำได้! | `02-club-speak-2.mp3` | club · speaking 2 |
+| 44 | ⬜ | Good morning! Can you read the English news on the school radio today? | สวัสดีตอนเช้าจ้ะ วันนี้ช่วยอ่านข่าวภาษาอังกฤษทางเสียงตามสายได้ไหม | `02-radio-radio-line.mp3` | radio · radio · line |
+| 45 | ⬜ | Yes, I'd love to! |  | `02-radio-radio-answer.mp3` | radio · radio · answer |
+| 46 | ⬜ | Let's practise. Start the show with a big hello. | มาซ้อมกัน เริ่มรายการด้วยคำทักทายเสียงดัง ๆ | `02-radio-goodmorning-line.mp3` | radio · goodmorning · line |
+| 47 | ⬜ | Good morning, everyone! | สวัสดีตอนเช้าทุกคน | `02-radio-goodmorning-say.mp3` | radio · goodmorning · say aloud |
+| 48 | ⬜ | Look at the notice! It says: No school next Monday. It is a holiday. | ดูประกาศสิ เขียนว่า วันจันทร์หน้าไม่มีเรียน เป็นวันหยุด | `02-radio-holiday-line.mp3` | radio · holiday · line |
+| 49 | ⬜ | No, there isn't. It's a holiday. |  | `02-radio-holiday-answer.mp3` | radio · holiday · answer |
+| 50 | ⬜ | How can you tell everyone on the radio? | จะบอกทุกคนทางเสียงตามสายว่าอย่างไร | `02-radio-noschool-line.mp3` | radio · noschool · line |
+| 51 | ⬜ | There is no school next Monday. | วันจันทร์หน้าไม่มีเรียน | `02-radio-noschool-say.mp3` | radio · noschool · say aloud |
+| 52 | ⬜ | Fah in Grade 8 found five hundred baht here at the canteen. She gave it to the teacher! | น้องฟ้า ม.2 เก็บเงินได้ห้าร้อยบาทที่โรงอาหาร แล้วนำไปส่งคืนครูด้วยนะ | `02-radio-money-line.mp3` | radio · money · line |
+| 53 | ⬜ | 500 baht |  | `02-radio-money-answer.mp3` | radio · money · answer |
+| 54 | ⬜ | What a good girl! What can we say about her on the radio? | เด็กดีจริง ๆ จะพูดถึงเธอทางเสียงตามสายว่าอย่างไรดี | `02-radio-honest-line.mp3` | radio · honest · line |
+| 55 | ⬜ | Fah is an honest student. |  | `02-radio-honest-answer.mp3` | radio · honest · answer |
+| 56 | ⬜ | Sports Day is on Friday! I'm on the blue team. We have a big parade. | กีฬาสีวันศุกร์นี้ ฉันอยู่สีฟ้า มีขบวนพาเหรดใหญ่ด้วย | `02-radio-sportsday-line.mp3` | radio · sportsday · line |
+| 57 | ⬜ | On Friday. |  | `02-radio-sportsday-answer.mp3` | radio · sportsday · answer |
+| 58 | ⬜ | What should everyone wear on Sports Day? | วันกีฬาสีทุกคนควรใส่อะไร | `02-radio-colours-line.mp3` | radio · colours · line |
+| 59 | ⬜ | Sports Day is on Friday. Wear your team colour! | กีฬาสีวันศุกร์ ใส่เสื้อสีของทีมตัวเองนะ | `02-radio-colours-say.mp3` | radio · colours · say aloud |
+| 60 | ⬜ | Wai Khru Day is on Thursday. Each class makes a flower tray for the teachers. | วันไหว้ครูคือวันพฤหัสบดี แต่ละห้องจะทำพานดอกไม้ไหว้ครู | `02-radio-waikhru-line.mp3` | radio · waikhru · line |
+| 61 | ⬜ | A flower tray. |  | `02-radio-waikhru-answer.mp3` | radio · waikhru · answer |
+| 62 | ⬜ | Why do we have Wai Khru Day? | ทำไมเราจึงมีวันไหว้ครู | `02-radio-thanks-line.mp3` | radio · thanks · line |
+| 63 | ⬜ | On Wai Khru Day, we thank our teachers. | ในวันไหว้ครู เราขอบคุณครูของเรา | `02-radio-thanks-say.mp3` | radio · thanks · say aloud |
+| 64 | ⬜ | You're on air! You read all four news stories. Now finish the show. | ออกอากาศแล้ว อ่านข่าวครบสี่ข่าวแล้ว ปิดรายการได้เลย | `02-radio-allfor-line.mp3` | radio · allfor · line |
+| 65 | ⬜ | That's all for today. |  | `02-radio-allfor-answer.mp3` | radio · allfor · answer |
+| 66 | ⬜ | Say goodbye to the whole school! | กล่าวลาทุกคนในโรงเรียน | `02-radio-greatday-line.mp3` | radio · greatday · line |
+| 67 | ⬜ | Have a great day! | ขอให้เป็นวันที่ดีนะ | `02-radio-greatday-say.mp3` | radio · greatday · say aloud |
