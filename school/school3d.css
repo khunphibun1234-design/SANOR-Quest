@@ -23,3 +23,16 @@ body{background:#e4ebe0}
 @keyframes np-blink{50%{opacity:.2}}@keyframes np-wave{50%{height:100%}}
 @media(prefers-reduced-motion:reduce){.np-air i,.np-wave i{animation:none}.np-wave i{height:60%}}
 @media(max-width:700px){.news-pad{top:84px;right:8px;width:150px;padding:8px 9px 7px;font-size:10.5px;background:repeating-linear-gradient(#fffdf4 0 18px,#dfe8f3 18px 19px)}.news-pad>b{font-size:12px}.news-pad>small{margin-bottom:4px;font-size:10px}.news-pad ol{gap:3px}.news-pad li>span{width:16px;height:16px;font-size:9.5px}.np-mic{font-size:24px;margin:6px 0 4px}.np-air{font-size:12px}}
+/* Map 03 bonus "Sports Day Photo Diary": Mind the head cheerleader, the camera frame and the polaroid strip */
+.portrait.mind{font-size:0;background:#dbe8fa}.portrait.mind::before{content:"📣";font-size:26px}
+.photo-strip{position:fixed;right:18px;top:88px;z-index:6;width:212px;padding:10px;border-radius:16px;background:#1e2629;box-shadow:0 0 0 3px #3b82d6,0 14px 28px #0004;color:#fff;font:600 11.5px/1.25 Outfit,'Noto Sans Thai',sans-serif;pointer-events:none}
+.ps-cam{position:relative;padding:4px 6px 8px;border-bottom:1px dashed #ffffff40;margin-bottom:8px}.ps-cam b{display:block;font-size:13px}.ps-cam small{color:#c9d3cf;font-weight:500}
+.ps-rec{position:absolute;right:6px;top:6px;width:9px;height:9px;border-radius:50%;background:#e74c3c;animation:np-blink 1s steps(2) infinite}
+.photo-strip ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.photo-strip li{padding:5px 5px 6px;border-radius:3px;background:#fbfaf5;color:#2d3a36;text-align:center;font-size:10.5px;transform:rotate(-2deg);opacity:.55}
+.photo-strip li:nth-child(even){transform:rotate(2deg)}.photo-strip li.got{opacity:1}
+.ps-pic{display:grid;place-items:center;height:42px;margin-bottom:4px;background:#cfd8dc;font-size:24px;color:#8a979c}.photo-strip li.got .ps-pic{background:linear-gradient(#bfe0ff,#e8f4d9)}
+.photo-strip.flash::after{content:"";position:fixed;inset:0;background:#fff;pointer-events:none;animation:ps-flash .45s ease-out forwards}
+@keyframes ps-flash{from{opacity:.75}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.ps-rec{animation:none}.photo-strip.flash::after{display:none}}
+@media(max-width:700px){.photo-strip{top:84px;right:8px;width:152px;padding:7px}.ps-cam{padding:2px 4px 6px;margin-bottom:6px}.ps-cam b{font-size:11.5px}.ps-cam small{font-size:10px}.photo-strip ol{gap:5px}.photo-strip li{font-size:9px;padding:3px}.ps-pic{height:28px;font-size:17px}}
