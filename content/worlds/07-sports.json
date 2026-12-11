@@ -62,6 +62,7 @@
   }
  },
  "missionOrder": ["team", "nurse", "week"],
+ "bonus": ["photos"],
  "missions": [
   {
    "id": "team",
@@ -855,6 +856,325 @@
     {"en": "I eat fruit every day.", "th": "ฉันกินผลไม้ทุกวัน"},
     {"en": "It's rainy on Wednesday.", "th": "วันพุธฝนตก"},
     {"en": "I exercise three times a week.", "th": "ฉันออกกำลังกายสัปดาห์ละสามครั้ง"}
+   ]
+  },
+  {
+   "id": "photos",
+   "type": "story",
+   "bonus": true,
+   "title": {"en": "Sports Day Photo Diary", "th": "บันทึกภาพวันกีฬาสี"},
+   "icon": "📸",
+   "summary": {
+    "en": "Bonus: be the blue team's photographer. Take four photos and describe what is happening.",
+    "th": "โบนัส: เป็นช่างภาพของสีฟ้า ถ่ายรูป 4 กิจกรรม แล้วบรรยายว่ากำลังเกิดอะไรขึ้น"
+   },
+   "stages": [
+    {
+     "id": "ask",
+     "title": "The coach asks",
+     "subtitle": "At the board",
+     "th": "โค้ชขอให้ถ่ายรูป",
+     "target": "board",
+     "go": "Meet the coach at the board.",
+     "questions": ["photos", "smile"]
+    },
+    {
+     "id": "parade",
+     "title": "Photo 1: The parade",
+     "subtitle": "On the field",
+     "th": "ภาพที่ 1: ขบวนพาเหรด",
+     "target": "field",
+     "go": "Go to the field to see the parade.",
+     "questions": ["marching", "flag"]
+    },
+    {
+     "id": "football",
+     "title": "Photo 2: Football",
+     "subtitle": "In the sports hall",
+     "th": "ภาพที่ 2: ฟุตบอล",
+     "target": "hall",
+     "go": "Find Alex at the sports hall.",
+     "questions": ["football", "kick"]
+    },
+    {
+     "id": "cheer",
+     "title": "Photo 3: The cheer team",
+     "subtitle": "In the park",
+     "th": "ภาพที่ 3: กองเชียร์",
+     "target": "park",
+     "go": "Meet Mind and the cheer team in the park.",
+     "questions": ["cheer", "cheering"]
+    },
+    {
+     "id": "water",
+     "title": "Water break",
+     "subtitle": "At the canteen",
+     "th": "พักดื่มน้ำ",
+     "target": "canteen",
+     "go": "Take a water break at the canteen.",
+     "questions": ["water"]
+    },
+    {
+     "id": "relay",
+     "title": "Photo 4: The relay",
+     "subtitle": "On the field",
+     "th": "ภาพที่ 4: วิ่งผลัด",
+     "target": "field",
+     "go": "Run back to the field for the relay.",
+     "questions": ["relay", "goalex"]
+    },
+    {
+     "id": "results",
+     "title": "The results",
+     "subtitle": "At the board",
+     "th": "ประกาศผล",
+     "target": "board",
+     "go": "Check the results on the board.",
+     "questions": ["won", "greatday"]
+    },
+    {
+     "id": "reflect",
+     "title": "My best photo",
+     "subtitle": "A caption",
+     "th": "ภาพที่ฉันชอบที่สุด",
+     "target": "hall",
+     "go": "Go to the sports hall to write a caption.",
+     "questions": []
+    }
+   ],
+   "questions": {
+    "photos": {
+     "kind": "choice",
+     "speaker": "Coach",
+     "line": {
+      "en": "Today is Sports Day! Can you take photos for the blue team?",
+      "th": "วันนี้วันกีฬาสี ช่วยถ่ายรูปให้สีฟ้าได้ไหม"
+     },
+     "prompt": {"en": "The coach asks you to take photos. Say yes.", "th": "โค้ชขอให้คุณถ่ายรูป ตอบรับคำขอ"},
+     "hint": {"en": "A yes answer with a camera.", "th": "คำตอบที่ตอบรับและพูดถึงกล้อง"},
+     "why": {
+      "en": "Sure! I've got my camera. says yes and that you are ready",
+      "th": "Sure! I've got my camera. แปลว่า ได้เลย ฉันมีกล้องแล้ว"
+     },
+     "reply": {"en": "Great! Take a photo of the team first."},
+     "choices": [
+      {"en": "No, I'm sick."},
+      {"en": "Sure! I've got my camera."},
+      {"en": "It's on Monday."}
+     ],
+     "answer": 1
+    },
+    "smile": {
+     "kind": "speak",
+     "speaker": "Coach",
+     "line": {"en": "The blue team is ready for a photo.", "th": "สีฟ้าพร้อมถ่ายรูปแล้ว"},
+     "prompt": {"en": "Say it aloud before you take the photo.", "th": "พูดออกเสียงก่อนกดถ่ายรูป"},
+     "hint": {"en": "Smile, …", "th": "Smile, …"},
+     "why": {"en": "Smile, everyone! is what photographers say", "th": "Smile, everyone! คือคำที่ช่างภาพพูดก่อนถ่ายรูป"},
+     "reply": {"en": "Click! A great team photo."},
+     "target": {"en": "Smile, everyone!", "th": "ยิ้มหน่อยทุกคน"}
+    },
+    "marching": {
+     "kind": "choice",
+     "speaker": "Coach",
+     "line": {"en": "Look! Here comes the blue team with a big flag.", "th": "ดูสิ ขบวนสีฟ้ามาแล้ว ถือธงผืนใหญ่ด้วย"},
+     "prompt": {"en": "What is happening in your photo?", "th": "ในภาพของคุณเกิดอะไรขึ้น"},
+     "hint": {"en": "They walk together in a parade. That is marching.", "th": "เดินพร้อมกันเป็นขบวน เรียกว่า marching"},
+     "why": {
+      "en": "The blue team is marching. uses is + -ing for something happening now",
+      "th": "The blue team is marching. ใช้ is + -ing บอกสิ่งที่กำลังเกิดขึ้น"
+     },
+     "reply": {"en": "Click! What a beautiful parade."},
+     "choices": [
+      {"en": "The blue team is sleeping."},
+      {"en": "The blue team is marching."},
+      {"en": "The blue team is cooking."}
+     ],
+     "answer": 1
+    },
+    "flag": {
+     "kind": "speak",
+     "speaker": "Coach",
+     "line": {"en": "Tell everyone about your parade photo.", "th": "เล่าเรื่องภาพขบวนพาเหรดให้ทุกคนฟัง"},
+     "prompt": {"en": "Say it aloud.", "th": "พูดออกเสียง"},
+     "hint": {"en": "They are marching with …", "th": "They are marching with …"},
+     "why": {
+      "en": "They are marching with a big flag. uses are + -ing for many people",
+      "th": "They are marching with a big flag. ใช้ are + -ing กับคนหลายคน"
+     },
+     "reply": {"en": "Lovely! That's photo number one."},
+     "target": {"en": "They are marching with a big flag.", "th": "พวกเขากำลังเดินขบวนพร้อมธงผืนใหญ่"}
+    },
+    "football": {
+     "kind": "listen",
+     "speaker": "Alex",
+     "line": {
+      "en": "I'm not playing now. Look! Our team is playing football with the red team.",
+      "th": "ตอนนี้ฉันไม่ได้เล่น ดูสิ ทีมเรากำลังเตะฟุตบอลกับสีแดง"
+     },
+     "prompt": {"en": "Listen to Alex. Who is playing football?", "th": "ฟัง Alex ใครกำลังเล่นฟุตบอล"},
+     "hint": {"en": "Alex says I'm not playing. Who is?", "th": "Alex บอกว่าตัวเองไม่ได้เล่น แล้วใครเล่น"},
+     "why": {"en": "The blue team and the red team are playing", "th": "สีฟ้ากับสีแดงกำลังแข่งกัน"},
+     "reply": {"en": "Yes! It's a big match."},
+     "choices": [
+      {"en": "Alex and the coach."},
+      {"en": "The blue team and the red team."},
+      {"en": "The cheerleaders."}
+     ],
+     "answer": 1
+    },
+    "kick": {
+     "kind": "order",
+     "speaker": "Alex",
+     "line": {"en": "Wow! Look at number 7! Take a photo, quick!", "th": "ว้าว ดูเบอร์ 7 สิ ถ่ายรูปเร็ว"},
+     "prompt": {"en": "Put the words in order to describe your photo.", "th": "เรียงคำเพื่อบรรยายภาพ"},
+     "hint": {"en": "Start with Number 7 is …", "th": "ขึ้นต้นด้วย Number 7 is …"},
+     "why": {
+      "en": "Number 7 is kicking the ball. uses is + -ing",
+      "th": "Number 7 is kicking the ball. แปลว่า เบอร์ 7 กำลังเตะบอล"
+     },
+     "reply": {"en": "Goal! Click! That's photo number two."},
+     "tokens": ["Number", "7", "is", "kicking", "the", "ball."],
+     "answerText": {"en": "Number 7 is kicking the ball."}
+    },
+    "cheer": {
+     "kind": "listen",
+     "speaker": "Mind",
+     "line": {
+      "en": "Hi! I'm Mind, the head cheerleader. We're dancing and singing for the blue team!",
+      "th": "สวัสดี ฉันชื่อมายด์ หัวหน้าเชียร์ลีดเดอร์ พวกเรากำลังเต้นและร้องเพลงเชียร์สีฟ้า"
+     },
+     "prompt": {"en": "Listen to Mind. What are the cheerleaders doing?", "th": "ฟังมายด์ เชียร์ลีดเดอร์กำลังทำอะไร"},
+     "hint": {"en": "Listen for two -ing words.", "th": "ฟังคำที่ลงท้าย -ing สองคำ"},
+     "why": {
+      "en": "They are dancing and singing. uses are + -ing",
+      "th": "They are dancing and singing. แปลว่า พวกเขากำลังเต้นและร้องเพลง"
+     },
+     "reply": {"en": "That's right! Take our photo!"},
+     "choices": [
+      {"en": "They are eating lunch."},
+      {"en": "They are dancing and singing."},
+      {"en": "They are swimming."}
+     ],
+     "answer": 1
+    },
+    "cheering": {
+     "kind": "speak",
+     "speaker": "Mind",
+     "line": {"en": "Can you hear the stand? Tell everyone!", "th": "ได้ยินเสียงกองเชียร์ไหม บอกทุกคนเลย"},
+     "prompt": {"en": "Say it aloud.", "th": "พูดออกเสียง"},
+     "hint": {"en": "Everyone is cheering …", "th": "Everyone is cheering …"},
+     "why": {
+      "en": "Everyone is cheering for us! everyone takes is",
+      "th": "Everyone is cheering for us! everyone ใช้กับ is"
+     },
+     "reply": {"en": "Yay! Click! That's photo number three."},
+     "target": {"en": "Everyone is cheering for us!", "th": "ทุกคนกำลังเชียร์พวกเรา"}
+    },
+    "water": {
+     "kind": "choice",
+     "speaker": "Nurse",
+     "line": {"en": "It's very hot today. Have some water before the relay.", "th": "วันนี้ร้อนมาก ดื่มน้ำก่อนวิ่งผลัดนะ"},
+     "prompt": {"en": "What are you doing now?", "th": "ตอนนี้คุณกำลังทำอะไร"},
+     "hint": {"en": "The nurse gave you water.", "th": "คุณพยาบาลให้น้ำคุณ"},
+     "why": {"en": "We are drinking water. uses are + -ing", "th": "We are drinking water. แปลว่า พวกเรากำลังดื่มน้ำ"},
+     "reply": {"en": "Good. Drink water on hot days!"},
+     "choices": [
+      {"en": "We are reading books."},
+      {"en": "We are drinking water."},
+      {"en": "We are sleeping."}
+     ],
+     "answer": 1
+    },
+    "relay": {
+     "kind": "order",
+     "speaker": "Alex",
+     "line": {
+      "en": "I'm the last runner in the relay! Take my photo!",
+      "th": "ฉันวิ่งไม้สุดท้ายในการวิ่งผลัด ถ่ายรูปฉันด้วย"
+     },
+     "prompt": {"en": "Put the words in order to describe your photo.", "th": "เรียงคำเพื่อบรรยายภาพ"},
+     "hint": {"en": "Start with Alex is …", "th": "ขึ้นต้นด้วย Alex is …"},
+     "why": {
+      "en": "Alex is running very fast! uses is + -ing",
+      "th": "Alex is running very fast! แปลว่า Alex กำลังวิ่งเร็วมาก"
+     },
+     "reply": {"en": "Click! That's photo number four."},
+     "tokens": ["Alex", "is", "running", "very", "fast!"],
+     "answerText": {"en": "Alex is running very fast!"}
+    },
+    "goalex": {
+     "kind": "speak",
+     "speaker": "Mind",
+     "line": {"en": "Alex is nearly at the finish! Cheer for him!", "th": "Alex ใกล้ถึงเส้นชัยแล้ว เชียร์เขาหน่อย"},
+     "prompt": {"en": "Cheer aloud!", "th": "ส่งเสียงเชียร์"},
+     "hint": {"en": "Go, Alex! Go, …", "th": "Go, Alex! Go, …"},
+     "why": {"en": "Go, Alex! Go, blue team! is a cheer", "th": "Go, Alex! Go, blue team! คือคำเชียร์"},
+     "reply": {"en": "He did it! He's first!"},
+     "target": {"en": "Go, Alex! Go, blue team!", "th": "สู้ ๆ Alex สู้ ๆ สีฟ้า"}
+    },
+    "won": {
+     "kind": "order",
+     "speaker": "Coach",
+     "line": {"en": "Look at the scoreboard! Who won the relay?", "th": "ดูกระดานคะแนนสิ ใครชนะวิ่งผลัด"},
+     "prompt": {"en": "Put the words in order.", "th": "เรียงคำให้ถูกต้อง"},
+     "hint": {
+      "en": "Won is the past of win. Start with The blue team …",
+      "th": "won เป็นรูปอดีตของ win ขึ้นต้นด้วย The blue team …"
+     },
+     "why": {
+      "en": "The blue team won the relay! uses won, the past of win",
+      "th": "The blue team won the relay! ใช้ won ซึ่งเป็นรูปอดีตของ win"
+     },
+     "reply": {"en": "Yes! Well done, everyone!"},
+     "tokens": ["The", "blue", "team", "won", "the", "relay!"],
+     "answerText": {"en": "The blue team won the relay!"}
+    },
+    "greatday": {
+     "kind": "speak",
+     "speaker": "Coach",
+     "line": {"en": "What do you say at the end of Sports Day?", "th": "เมื่อจบวันกีฬาสี จะพูดว่าอะไรดี"},
+     "prompt": {"en": "Say it aloud.", "th": "พูดออกเสียง"},
+     "hint": {"en": "What a great …", "th": "What a great …"},
+     "why": {"en": "What a great day! shows you are happy", "th": "What a great day! แปลว่า วันนี้ดีมากเลย"},
+     "reply": {"en": "It really was. Thank you for the photos!"},
+     "target": {"en": "What a great day!", "th": "วันนี้ดีมากเลย"}
+    }
+   },
+   "card": {
+    "intro": {
+     "en": "Write a caption for your best photo: 2 short sentences.",
+     "th": "เขียนคำบรรยายใต้ภาพที่ชอบที่สุด 2 ประโยคสั้น ๆ"
+    },
+    "fields": [
+     {
+      "id": "caption",
+      "label": {"en": "1. What is happening in the photo?", "th": "1. ในภาพกำลังเกิดอะไรขึ้น"},
+      "example": {"en": "In this photo, Alex is running."},
+      "help": {"en": "Use is or are + -ing. At least 4 words.", "th": "ใช้ is หรือ are + -ing อย่างน้อย 4 คำ"},
+      "rules": {
+       "minWords": 4,
+       "all": ["\\b(is|are)\\s+\\w+ing\\b"]
+      }
+     },
+     {
+      "id": "why",
+      "label": {"en": "2. Why do you like it?", "th": "2. ทำไมจึงชอบภาพนี้"},
+      "example": {"en": "I like it because we won."},
+      "help": {"en": "Use because. At least 4 words.", "th": "ใช้คำว่า because อย่างน้อย 4 คำ"},
+      "rules": {
+       "minWords": 4,
+       "all": ["\\bbecause\\b"]
+      }
+     }
+    ]
+   },
+   "speakPrompt": {"en": "Listen, then describe each photo aloud.", "th": "ฟังแล้วพูดบรรยายภาพทีละประโยค"},
+   "speaking": [
+    {"en": "Smile, everyone!", "th": "ยิ้มหน่อยทุกคน"},
+    {"en": "The blue team is marching.", "th": "สีฟ้ากำลังเดินขบวน"},
+    {"en": "Everyone is cheering for us!", "th": "ทุกคนกำลังเชียร์พวกเรา"},
+    {"en": "What a great day!", "th": "วันนี้ดีมากเลย"}
    ]
   }
  ]
