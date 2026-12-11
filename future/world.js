@@ -1,6 +1,7 @@
 'use strict';
 /* Map 10 · Future World: a robot lab, an energy park with solar panels and wind turbines, a makerspace,
- * city hall, a green park and a presentation stage. Places: content/worlds/06-future.json */
+ * city hall, a green park and a presentation stage. Places: content/worlds/06-future.json
+ * The bonus mission puts a time capsule beside the stage and closes its lid at the end. */
 window.buildFutureWorld=function(e){
 const K=SQProps(e),{B,C,S,M,D,model,tri}=K;
 K.ground('#a9c79a');K.paving(0,-.6,6,15.6,'#e4e6e2');K.paving(-4.6,-3.6,2.6,2);K.paving(4.6,-4.0,2.6,2);K.paving(-4.6,4.0,2.6,2);K.paving(4.6,4.0,2.6,2);
@@ -29,8 +30,12 @@ const robot=(()=>{B(0,.55,0,.5,.5,.4,'#d8dde4');B(0,.95,0,.36,.28,.3,'#eef2f6');
 const saplings=(()=>{for(const [x,z] of [[5.2,3.4],[6.0,4.2],[4.6,5.0]]){C(x,.3,z,.04,.04,.6,'#8e7052',6);S(x,.7,z,.22,.26,.22,'#7aa66e',7,4);}return M();})();
 const busStop=(()=>{for(const x of [-.6,.6])B(-1.6+x,1.1,-.2,.06,2.2,.06,'#8b939b');B(-1.6,2.25,-.2,1.6,.06,.9,'#2f4f7a');B(-1.6,.5,-.45,1.2,.06,.3,'#c19a70');return M();})();
 const screen=(()=>{for(const [z,f] of [[6.41,-1],[6.59,1]]){B(0,2.6,z,2.8,1.4,.02,'#fff1b8');B(-.6,2.8,z+f*.02,.6,.5,.02,'#f2c14e');B(.4,2.4,z+f*.02,1.2,.12,.02,'#7aa66e');B(.4,2.7,z+f*.02,1.2,.12,.02,'#4f8fa8');}return M();})();
+// time capsule (bonus mission): a steel tube on the stage, open at first, then a domed lid with a gold band
+const capsule=(()=>{B(2.6,.06,4.9,1.2,.12,1.2,'#e0a64b');C(2.6,.62,4.9,.42,.42,1.0,'#c9ced6',16);C(2.6,1.13,4.9,.37,.37,.02,'#3f3a55',16);C(2.6,.24,4.9,.43,.43,.1,'#e0a64b',16);return M();})();
+const lid=(()=>{C(2.6,1.15,4.9,.43,.43,.07,'#e0a64b',16);S(2.6,1.19,4.9,.42,.26,.42,'#c9ced6',16,8);return M();})();
 return{colliders:K.colliders,render(t,yaw,fx={}){K.render(t);const calm=K.calm();
  for(const [x,z] of [[8.2,-3.0],[8.6,-8.0]])D(blades,model(x,3.2,z,calm?0:t*1.6));
  const n=Math.min(fx.citizens||0,spots.length);for(let i=0;i<n;i++){const [x,z]=spots[i],b=calm?0:Math.sin(t*2+i)*.02;D(people[i%people.length],model(x,b,z,i*1.3));}
  if(fx.robot){const w=calm?0:Math.sin(t*.8);D(robot,model(5.4+w*.8,0,4.2,w>0?-Math.PI/2:Math.PI/2));D(saplings);}
- if(fx.busStop)D(busStop,model(-1.6,0,-.8));if(fx.screen)D(screen);}};};
+ if(fx.busStop)D(busStop,model(-1.6,0,-.8));if(fx.screen)D(screen);
+ if(fx.capsule)D(capsule);if(fx.capsule===2)D(lid);}};};

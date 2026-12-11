@@ -143,3 +143,17 @@ body{background:#e4ebe0}
 .trip-map.arrived .tm-total{color:#7a4a12}
 @media(prefers-reduced-motion:reduce){.tm-go{transition:none}}
 @media(max-width:700px){.trip-map{top:84px;right:8px;width:140px;padding:7px 8px}.tm-title{font-size:11.5px}.tm-line{margin:0 6px}.tm-legs{font-size:9.5px}.tm-legs li{padding:2px 4px}.tm-kind{display:none}.tm-names{font-size:9.5px}.tm-total{font-size:10.5px}}
+/* Map 10 bonus "Phibun 2045": a time capsule that fills up and closes (future/config.js) */
+.time-capsule{position:fixed;right:18px;top:88px;z-index:6;width:168px;padding:9px 12px 10px;border-radius:16px;background:#fffaf0;box-shadow:0 0 0 2px #7a5f9e,0 12px 26px #0003;color:#3b2f24;font:600 12px/1.3 Outfit,'Noto Sans Thai',sans-serif;pointer-events:none;text-align:center}
+.time-capsule[hidden]{display:none}
+.tc-title{display:block;font-size:13px;margin-bottom:8px}
+.tc-box{position:relative;margin:28px auto 0;width:118px;padding:8px 6px 6px;border-radius:12px 12px 22px 22px;background:linear-gradient(90deg,#b9c0c9,#eef1f4 45%,#b9c0c9);box-shadow:inset 0 -4px 0 #e0a64b}
+.tc-lid{position:absolute;left:-4px;right:-4px;top:-12px;height:14px;border-radius:14px 14px 4px 4px;background:linear-gradient(90deg,#a9b1bb,#e6e9ed 45%,#a9b1bb);box-shadow:0 2px 0 #e0a64b;transform:translate(8px,-7px) rotate(-10deg);opacity:.85;transition:transform .9s cubic-bezier(.3,1.3,.6,1)}
+.time-capsule.sealed .tc-lid{transform:none;opacity:1}
+.tc-items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.tc-items li{height:30px;border-radius:8px;background:#ffffff80;box-shadow:inset 0 0 0 1.5px #ffffffb0;font-size:18px;line-height:30px}
+.tc-items li.in{background:#fff;animation:tc-drop .5s ease-out}
+@keyframes tc-drop{from{transform:translateY(-18px);opacity:0}}
+.tc-year{margin:8px 0 0;font-size:12.5px;color:#4a3d6b}.tc-year b{font-size:16px}
+@media(prefers-reduced-motion:reduce){.tc-lid{transition:none}.tc-items li.in{animation:none}}
+@media(max-width:700px){.time-capsule{top:84px;right:8px;width:140px;padding:7px 8px}.tc-box{width:104px}.tc-items li{height:26px;line-height:26px;font-size:15px}.tc-lid{transform:translate(8px,-10px) rotate(-12deg)}}

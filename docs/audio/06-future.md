@@ -1,8 +1,8 @@
-# บทอัดเสียง · Map 06 · Future World
+# บทอัดเสียง · Map 10 · Future World
 
 สร้างอัตโนมัติด้วย `npm run audio` · อย่าแก้ไฟล์นี้เอง
 
-- ต้องอัดเพิ่ม **37** ไฟล์ จากทั้งหมด 37 ประโยค
+- ต้องอัดเพิ่ม **65** ไฟล์ จากทั้งหมด 65 ประโยค
 - อัดเป็น .mp3 (mono, 44.1 kHz) ตั้งชื่อไฟล์ตามคอลัมน์ "ชื่อไฟล์" แล้วส่งมาทั้งชุด
 - `{name}` คือชื่อเล่นของผู้เล่น: ให้พูดว่า "Mook" แทน
 
@@ -45,3 +45,31 @@
 | 35 | ⬜ | Do you want to say anything else? | มีอะไรจะพูดอีกไหม | `06-present-close-line.mp3` | present · close · line |
 | 36 | ⬜ | Thank you for listening! |  | `06-present-close-answer.mp3` | present · close · answer |
 | 37 | ⬜ | Firstly, the bus stops get power from the sun. | ประการแรก ป้ายรถเมล์ได้พลังงานจากแสงอาทิตย์ | `06-present-speak-2.mp3` | present · speaking 2 |
+| 38 | ⬜ | Welcome, young designers! Our contest is called Phibun 2045. Show me our hometown in the future. We will put the best ideas in a time capsule and open it in 2045. | ยินดีต้อนรับนักออกแบบรุ่นเยาว์ การประกวดของเราชื่อ พิบูลฯ 2045 แสดงให้ดูว่าบ้านเกิดของเราในอนาคตเป็นอย่างไร เราจะใส่ไอเดียที่ดีที่สุดในแคปซูลเวลาแล้วเปิดในปี 2045 | `06-city-contest-line.mp3` | city · contest · line |
+| 39 | ⬜ | In 2045. |  | `06-city-contest-answer.mp3` | city · contest · answer |
+| 40 | ⬜ | Tell the Mayor your big idea for Phibun! | บอกไอเดียใหญ่ของคุณเรื่องพิบูลฯ ให้นายกเทศมนตรีฟัง | `06-city-ready-line.mp3` | city · ready · line |
+| 41 | ⬜ | In 2045, Phibun will be a smart, green town. | ในปี 2045 พิบูลฯ จะเป็นเมืองอัจฉริยะและเป็นมิตรกับสิ่งแวดล้อม | `06-city-ready-say.mp3` | city · ready · say aloud |
+| 42 | ⬜ | Look at these solar panels. In 2045, how will the boats on the Mun River move? | ดูแผงโซลาร์เซลล์พวกนี้สิ ในปี 2045 เรือในแม่น้ำมูลจะแล่นด้วยอะไร | `06-city-boat-line.mp3` | city · boat · line |
+| 43 | ⬜ | They will use energy from the sun. |  | `06-city-boat-answer.mp3` | city · boat · answer |
+| 44 | ⬜ | Now say your idea for the river in one sentence. | ทีนี้พูดไอเดียเรื่องแม่น้ำในประโยคเดียว | `06-city-solar-line.mp3` | city · solar · line |
+| 45 | ⬜ | Solar boats will carry people on the Mun River. |  | `06-city-solar-answer.mp3` | city · solar · answer |
+| 46 | ⬜ | This is smart pha kab bua. It is Ubon silk with tiny solar cells. In the sun, it will charge your phone! | นี่คือผ้ากาบบัวอัจฉริยะ เป็นผ้าไหมอุบลฯ ที่มีโซลาร์เซลล์จิ๋ว ถ้าโดนแดดจะชาร์จโทรศัพท์ได้ | `06-city-silk-line.mp3` | city · silk · line |
+| 47 | ⬜ | It will charge your phone. |  | `06-city-silk-answer.mp3` | city · silk · answer |
+| 48 | ⬜ | Look! A khao jee capsule. One small capsule is a whole meal. Do you think people will eat food like this in 2045? | ดูสิ ข้าวจี่แคปซูล แคปซูลเล็ก ๆ เม็ดเดียวเท่ากับอาหารหนึ่งมื้อ คิดว่าปี 2045 คนจะกินอาหารแบบนี้ไหม | `06-city-khaojee-line.mp3` | city · khaojee · line |
+| 49 | ⬜ | I think people will eat it, but I'll still love real khao jee. |  | `06-city-khaojee-answer.mp3` | city · khaojee · answer |
+| 50 | ⬜ | What else? Put something from today in the capsule! | อะไรอีกดี ใส่ของจากวันนี้ลงไปในแคปซูลด้วย | `06-city-phone-line.mp3` | city · phone · line |
+| 51 | ⬜ | We will put my phone in the capsule. | เราจะใส่โทรศัพท์ของฉันลงในแคปซูล | `06-city-phone-say.mp3` | city · phone · say aloud |
+| 52 | ⬜ | In my picture of 2045, the water at Kaeng Saphue is clean and clear. You can see the fish, and children swim safely. | ในภาพปี 2045 ของฉัน น้ำที่แก่งสะพือสะอาดใส มองเห็นปลา และเด็ก ๆ ว่ายน้ำได้อย่างปลอดภัย | `06-city-clean-line.mp3` | city · clean · line |
+| 53 | ⬜ | Clean and clear, with fish. |  | `06-city-clean-answer.mp3` | city · clean · answer |
+| 54 | ⬜ | What new building will Phibun have? Tell me. | พิบูลฯ จะมีอาคารใหม่อะไร บอกหน่อย | `06-city-library-line.mp3` | city · library · line |
+| 55 | ⬜ | There will be a new library by the river. |  | `06-city-library-answer.mp3` | city · library · answer |
+| 56 | ⬜ | What will people do at the new library? | ผู้คนจะทำอะไรที่ห้องสมุดใหม่ | `06-city-read-line.mp3` | city · read · line |
+| 57 | ⬜ | Everyone will read and learn there. | ทุกคนจะได้อ่านและเรียนรู้ที่นั่น | `06-city-read-say.mp3` | city · read · say aloud |
+| 58 | ⬜ | Your design is wonderful. Many tourists will visit Phibun in 2045. Why will they come? | แบบของคุณยอดเยี่ยมมาก ปี 2045 จะมีนักท่องเที่ยวมาพิบูลฯ มากมาย ทำไมพวกเขาจะมา | `06-city-tourists-line.mp3` | city · tourists · line |
+| 59 | ⬜ | Because Phibun will be clean and beautiful. |  | `06-city-tourists-answer.mp3` | city · tourists · answer |
+| 60 | ⬜ | Last thing: our class photo! We are fourteen years old now. When they open the capsule in 2045, we will be thirty-three! | ของชิ้นสุดท้าย รูปถ่ายห้องเรียนของเรา ตอนนี้เราอายุสิบสี่ปี พอเปิดแคปซูลในปี 2045 เราจะอายุสามสิบสามปี | `06-city-photo-line.mp3` | city · photo · line |
+| 61 | ⬜ | Thirty-three. |  | `06-city-photo-answer.mp3` | city · photo · answer |
+| 62 | ⬜ | Close the capsule and say goodbye to it! | ปิดแคปซูลแล้วบอกลา | `06-city-seal-line.mp3` | city · seal · line |
+| 63 | ⬜ | Goodbye for now! See you in 2045! | ลาก่อน แล้วพบกันในปี 2045 | `06-city-seal-say.mp3` | city · seal · say aloud |
+| 64 | ⬜ | In 2045, Phibun will be a green town. | ปี 2045 พิบูลฯ จะเป็นเมืองสีเขียว | `06-city-speak-1.mp3` | city · speaking 1 |
+| 65 | ⬜ | See you in 2045! | แล้วพบกันในปี 2045 | `06-city-speak-4.mp3` | city · speaking 4 |

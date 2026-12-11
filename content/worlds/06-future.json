@@ -108,6 +108,9 @@
   "ideas",
   "present"
  ],
+ "bonus": [
+  "city"
+ ],
  "missions": [
   {
    "id": "design",
@@ -1263,6 +1266,593 @@
     {
      "en": "Thank you for listening!",
      "th": "ขอบคุณที่ตั้งใจฟัง"
+    }
+   ]
+  },
+  {
+   "id": "city",
+   "type": "story",
+   "bonus": true,
+   "title": {
+    "en": "Phibun 2045",
+    "th": "พิบูลฯ 2045"
+   },
+   "icon": "⏳",
+   "summary": {
+    "en": "Bonus: design Phibun in 2045 for the Mayor's contest: solar boats on the Mun River, a clean Kaeng Saphue and a new library. Then fill a time capsule and close it until 2045.",
+    "th": "โบนัส: ออกแบบพิบูลฯ ปี 2045 ส่งประกวดกับนายกเทศมนตรี มีเรือพลังงานแสงอาทิตย์ในแม่น้ำมูล แก่งสะพือที่สะอาด และห้องสมุดใหม่ แล้วใส่ของลงแคปซูลเวลาปิดไว้จนถึงปี 2045"
+   },
+   "stages": [
+    {
+     "id": "contest",
+     "title": "The Phibun 2045 contest",
+     "subtitle": "At city hall",
+     "th": "การประกวดพิบูลฯ 2045",
+     "target": "hall",
+     "go": "Go to city hall. The Mayor has a contest for you!",
+     "questions": [
+      "contest",
+      "ready"
+     ]
+    },
+    {
+     "id": "river",
+     "title": "Solar boats",
+     "subtitle": "At the energy park",
+     "th": "เรือพลังงานแสงอาทิตย์",
+     "target": "energy",
+     "go": "Go to the energy park. Design the boats of the future.",
+     "questions": [
+      "boat",
+      "solar"
+     ]
+    },
+    {
+     "id": "inventions",
+     "title": "Things for the capsule",
+     "subtitle": "At the makerspace",
+     "th": "ของใส่แคปซูล",
+     "target": "maker",
+     "go": "Go to the makerspace and choose things for the time capsule.",
+     "questions": [
+      "silk",
+      "khaojee",
+      "phone"
+     ]
+    },
+    {
+     "id": "green",
+     "title": "A cleaner hometown",
+     "subtitle": "In the green park",
+     "th": "บ้านเกิดที่สะอาดขึ้น",
+     "target": "garden",
+     "go": "Go to the green park. Imagine Kaeng Saphue and a new library.",
+     "questions": [
+      "clean",
+      "library",
+      "read"
+     ]
+    },
+    {
+     "id": "seal",
+     "title": "Seal the capsule",
+     "subtitle": "On the stage",
+     "th": "ปิดแคปซูลเวลา",
+     "target": "stage",
+     "go": "Go to the stage. Show your design and close the capsule.",
+     "questions": [
+      "tourists",
+      "photo",
+      "seal"
+     ]
+    },
+    {
+     "id": "card",
+     "title": "My Phibun 2045",
+     "subtitle": "On the stage",
+     "th": "พิบูลฯ 2045 ของฉัน",
+     "target": "stage",
+     "go": "Write your Phibun 2045 card.",
+     "questions": []
+    }
+   ],
+   "questions": {
+    "contest": {
+     "kind": "listen",
+     "speaker": "Mayor",
+     "line": {
+      "en": "Welcome, young designers! Our contest is called Phibun 2045. Show me our hometown in the future. We will put the best ideas in a time capsule and open it in 2045.",
+      "th": "ยินดีต้อนรับนักออกแบบรุ่นเยาว์ การประกวดของเราชื่อ พิบูลฯ 2045 แสดงให้ดูว่าบ้านเกิดของเราในอนาคตเป็นอย่างไร เราจะใส่ไอเดียที่ดีที่สุดในแคปซูลเวลาแล้วเปิดในปี 2045"
+     },
+     "prompt": {
+      "en": "Listen to the Mayor. When will they open the time capsule?",
+      "th": "ฟังนายกเทศมนตรี จะเปิดแคปซูลเวลาเมื่อไร"
+     },
+     "hint": {
+      "en": "Listen for open it in …",
+      "th": "ฟังช่วงที่พูดว่า open it in …"
+     },
+     "why": {
+      "en": "They will open it in 2045. We say twenty forty-five",
+      "th": "จะเปิดในปี 2045 อ่านว่า twenty forty-five"
+     },
+     "reply": {
+      "en": "2045! Let's design our future hometown."
+     },
+     "choices": [
+      {
+       "en": "In 2026."
+      },
+      {
+       "en": "Next week."
+      },
+      {
+       "en": "In 2045."
+      }
+     ],
+     "answer": 2
+    },
+    "ready": {
+     "kind": "speak",
+     "speaker": "Alex",
+     "line": {
+      "en": "Tell the Mayor your big idea for Phibun!",
+      "th": "บอกไอเดียใหญ่ของคุณเรื่องพิบูลฯ ให้นายกเทศมนตรีฟัง"
+     },
+     "prompt": {
+      "en": "Say it aloud.",
+      "th": "พูดออกเสียง"
+     },
+     "hint": {
+      "en": "In 2045, Phibun will be …",
+      "th": "In 2045, Phibun will be …"
+     },
+     "why": {
+      "en": "will + verb talks about the future",
+      "th": "will + กริยา ใช้พูดถึงอนาคต"
+     },
+     "reply": {
+      "en": "The Mayor claps: A smart, green town. I like it!"
+     },
+     "target": {
+      "en": "In 2045, Phibun will be a smart, green town.",
+      "th": "ในปี 2045 พิบูลฯ จะเป็นเมืองอัจฉริยะและเป็นมิตรกับสิ่งแวดล้อม"
+     }
+    },
+    "boat": {
+     "kind": "choice",
+     "speaker": "Engineer",
+     "line": {
+      "en": "Look at these solar panels. In 2045, how will the boats on the Mun River move?",
+      "th": "ดูแผงโซลาร์เซลล์พวกนี้สิ ในปี 2045 เรือในแม่น้ำมูลจะแล่นด้วยอะไร"
+     },
+     "prompt": {
+      "en": "Answer the engineer.",
+      "th": "ตอบวิศวกร"
+     },
+     "hint": {
+      "en": "Solar panels get energy from the sun.",
+      "th": "แผงโซลาร์เซลล์ได้พลังงานจากดวงอาทิตย์"
+     },
+     "why": {
+      "en": "They will use energy from the sun. will + verb for the future",
+      "th": "They will use energy from the sun. แปลว่า เรือจะใช้พลังงานจากดวงอาทิตย์"
+     },
+     "reply": {
+      "en": "Yes! No smoke and no noise on the river."
+     },
+     "choices": [
+      {
+       "en": "They used energy from the sun."
+      },
+      {
+       "en": "They will use energy from the sun."
+      },
+      {
+       "en": "They will using the sun."
+      }
+     ],
+     "answer": 1
+    },
+    "solar": {
+     "kind": "order",
+     "speaker": "Engineer",
+     "line": {
+      "en": "Now say your idea for the river in one sentence.",
+      "th": "ทีนี้พูดไอเดียเรื่องแม่น้ำในประโยคเดียว"
+     },
+     "prompt": {
+      "en": "Put the words in order.",
+      "th": "เรียงคำให้ถูกต้อง"
+     },
+     "hint": {
+      "en": "Start with Solar boats will …",
+      "th": "ขึ้นต้นด้วย Solar boats will …"
+     },
+     "why": {
+      "en": "Solar boats will carry people on the Mun River. carry means take from place to place",
+      "th": "Solar boats will carry people on the Mun River. แปลว่า เรือพลังงานแสงอาทิตย์จะพาผู้คนไปตามแม่น้ำมูล"
+     },
+     "reply": {
+      "en": "Great! A solar boat goes into the capsule. ⛵"
+     },
+     "tokens": [
+      "Solar",
+      "boats",
+      "will",
+      "carry",
+      "people",
+      "on",
+      "the",
+      "Mun",
+      "River."
+     ],
+     "answerText": {
+      "en": "Solar boats will carry people on the Mun River."
+     }
+    },
+    "silk": {
+     "kind": "listen",
+     "speaker": "Engineer",
+     "line": {
+      "en": "This is smart pha kab bua. It is Ubon silk with tiny solar cells. In the sun, it will charge your phone!",
+      "th": "นี่คือผ้ากาบบัวอัจฉริยะ เป็นผ้าไหมอุบลฯ ที่มีโซลาร์เซลล์จิ๋ว ถ้าโดนแดดจะชาร์จโทรศัพท์ได้"
+     },
+     "prompt": {
+      "en": "Listen. What can the smart silk do?",
+      "th": "ฟังแล้วตอบว่าผ้าไหมอัจฉริยะทำอะไรได้"
+     },
+     "hint": {
+      "en": "Listen for it will …",
+      "th": "ฟังช่วงที่พูดว่า it will …"
+     },
+     "why": {
+      "en": "It will charge your phone. charge means fill with power",
+      "th": "ผ้าจะชาร์จโทรศัพท์ได้ charge แปลว่า เติมพลังงานไฟฟ้า"
+     },
+     "reply": {
+      "en": "Beautiful and useful! 🧣"
+     },
+     "choices": [
+      {
+       "en": "It will charge your phone."
+      },
+      {
+       "en": "It will cook rice."
+      },
+      {
+       "en": "It will fly in the sky."
+      }
+     ],
+     "answer": 0
+    },
+    "khaojee": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "Look! A khao jee capsule. One small capsule is a whole meal. Do you think people will eat food like this in 2045?",
+      "th": "ดูสิ ข้าวจี่แคปซูล แคปซูลเล็ก ๆ เม็ดเดียวเท่ากับอาหารหนึ่งมื้อ คิดว่าปี 2045 คนจะกินอาหารแบบนี้ไหม"
+     },
+     "prompt": {
+      "en": "Give your opinion.",
+      "th": "บอกความคิดเห็นของคุณ"
+     },
+     "hint": {
+      "en": "Use I think … will …",
+      "th": "ใช้ I think … will …"
+     },
+     "why": {
+      "en": "I think people will eat it, but I'll still love real khao jee. I think + will gives an opinion about the future",
+      "th": "I think people will eat it, but I'll still love real khao jee. ใช้ I think + will บอกความเห็นเรื่องอนาคต"
+     },
+     "reply": {
+      "en": "Ha ha! Me too. It goes in the capsule. 🍙"
+     },
+     "choices": [
+      {
+       "en": "I think people eats it yesterday."
+      },
+      {
+       "en": "I am think it will."
+      },
+      {
+       "en": "I think people will eat it, but I'll still love real khao jee."
+      }
+     ],
+     "answer": 2
+    },
+    "phone": {
+     "kind": "speak",
+     "speaker": "Alex",
+     "line": {
+      "en": "What else? Put something from today in the capsule!",
+      "th": "อะไรอีกดี ใส่ของจากวันนี้ลงไปในแคปซูลด้วย"
+     },
+     "prompt": {
+      "en": "Say it aloud.",
+      "th": "พูดออกเสียง"
+     },
+     "hint": {
+      "en": "We will put my … in the capsule.",
+      "th": "We will put my … in the capsule."
+     },
+     "why": {
+      "en": "In 2045 a phone from today will look very old",
+      "th": "ปี 2045 โทรศัพท์ของวันนี้จะดูเก่ามาก"
+     },
+     "reply": {
+      "en": "Alex laughs: People in 2045 will say, What is this? 📱"
+     },
+     "target": {
+      "en": "We will put my phone in the capsule.",
+      "th": "เราจะใส่โทรศัพท์ของฉันลงในแคปซูล"
+     }
+    },
+    "clean": {
+     "kind": "listen",
+     "speaker": "Alex",
+     "line": {
+      "en": "In my picture of 2045, the water at Kaeng Saphue is clean and clear. You can see the fish, and children swim safely.",
+      "th": "ในภาพปี 2045 ของฉัน น้ำที่แก่งสะพือสะอาดใส มองเห็นปลา และเด็ก ๆ ว่ายน้ำได้อย่างปลอดภัย"
+     },
+     "prompt": {
+      "en": "Listen to Alex. What will Kaeng Saphue be like?",
+      "th": "ฟัง Alex แก่งสะพือจะเป็นอย่างไร"
+     },
+     "hint": {
+      "en": "Listen for the water is …",
+      "th": "ฟังช่วงที่พูดว่า the water is …"
+     },
+     "why": {
+      "en": "The water will be clean and clear. clear means you can see through it",
+      "th": "น้ำจะสะอาดและใส clear แปลว่า ใส มองทะลุได้"
+     },
+     "reply": {
+      "en": "A clean river for everyone!"
+     },
+     "choices": [
+      {
+       "en": "Dirty and full of plastic."
+      },
+      {
+       "en": "Clean and clear, with fish."
+      },
+      {
+       "en": "Dry, with no water."
+      }
+     ],
+     "answer": 1
+    },
+    "library": {
+     "kind": "order",
+     "speaker": "Alex",
+     "line": {
+      "en": "What new building will Phibun have? Tell me.",
+      "th": "พิบูลฯ จะมีอาคารใหม่อะไร บอกหน่อย"
+     },
+     "prompt": {
+      "en": "Put the words in order.",
+      "th": "เรียงคำให้ถูกต้อง"
+     },
+     "hint": {
+      "en": "Start with There will be …",
+      "th": "ขึ้นต้นด้วย There will be …"
+     },
+     "why": {
+      "en": "There will be a new library by the river. There will be … talks about things in the future",
+      "th": "There will be a new library by the river. แปลว่า จะมีห้องสมุดใหม่ริมแม่น้ำ"
+     },
+     "reply": {
+      "en": "A library by the river! 📚"
+     },
+     "tokens": [
+      "There",
+      "will",
+      "be",
+      "a",
+      "new",
+      "library",
+      "by",
+      "the",
+      "river."
+     ],
+     "answerText": {
+      "en": "There will be a new library by the river."
+     }
+    },
+    "read": {
+     "kind": "speak",
+     "speaker": "Alex",
+     "line": {
+      "en": "What will people do at the new library?",
+      "th": "ผู้คนจะทำอะไรที่ห้องสมุดใหม่"
+     },
+     "prompt": {
+      "en": "Say it aloud.",
+      "th": "พูดออกเสียง"
+     },
+     "hint": {
+      "en": "Everyone will …",
+      "th": "Everyone will …"
+     },
+     "why": {
+      "en": "Everyone takes a verb with s in the present, but after will the verb has no s",
+      "th": "หลัง will กริยาไม่เติม s"
+     },
+     "reply": {
+      "en": "I want to go there too!"
+     },
+     "target": {
+      "en": "Everyone will read and learn there.",
+      "th": "ทุกคนจะได้อ่านและเรียนรู้ที่นั่น"
+     }
+    },
+    "tourists": {
+     "kind": "choice",
+     "speaker": "Mayor",
+     "line": {
+      "en": "Your design is wonderful. Many tourists will visit Phibun in 2045. Why will they come?",
+      "th": "แบบของคุณยอดเยี่ยมมาก ปี 2045 จะมีนักท่องเที่ยวมาพิบูลฯ มากมาย ทำไมพวกเขาจะมา"
+     },
+     "prompt": {
+      "en": "Answer the Mayor.",
+      "th": "ตอบนายกเทศมนตรี"
+     },
+     "hint": {
+      "en": "Use Because Phibun will be …",
+      "th": "ใช้ Because Phibun will be …"
+     },
+     "why": {
+      "en": "Because Phibun will be clean and beautiful. because gives a reason",
+      "th": "Because Phibun will be clean and beautiful. แปลว่า เพราะพิบูลฯ จะสะอาดและสวยงาม"
+     },
+     "reply": {
+      "en": "Yes! Welcome, visitors! 🌏"
+     },
+     "choices": [
+      {
+       "en": "Because Phibun will be clean and beautiful."
+      },
+      {
+       "en": "Because it rained yesterday."
+      },
+      {
+       "en": "Because Phibun is a robot."
+      }
+     ],
+     "answer": 0
+    },
+    "photo": {
+     "kind": "listen",
+     "speaker": "Alex",
+     "line": {
+      "en": "Last thing: our class photo! We are fourteen years old now. When they open the capsule in 2045, we will be thirty-three!",
+      "th": "ของชิ้นสุดท้าย รูปถ่ายห้องเรียนของเรา ตอนนี้เราอายุสิบสี่ปี พอเปิดแคปซูลในปี 2045 เราจะอายุสามสิบสามปี"
+     },
+     "prompt": {
+      "en": "Listen. How old will they be in 2045?",
+      "th": "ฟังแล้วตอบว่าในปี 2045 พวกเขาจะอายุเท่าไร"
+     },
+     "hint": {
+      "en": "Listen for we will be …",
+      "th": "ฟังช่วงที่พูดว่า we will be …"
+     },
+     "why": {
+      "en": "They will be thirty-three. 2045 − 2026 = 19 and 14 + 19 = 33",
+      "th": "จะอายุสามสิบสามปี 2045 − 2026 = 19 และ 14 + 19 = 33"
+     },
+     "reply": {
+      "en": "Thirty-three! I wonder what we will do. 🖼️"
+     },
+     "choices": [
+      {
+       "en": "Fourteen."
+      },
+      {
+       "en": "Thirty-three."
+      },
+      {
+       "en": "Forty-five."
+      }
+     ],
+     "answer": 1
+    },
+    "seal": {
+     "kind": "speak",
+     "speaker": "Mayor",
+     "line": {
+      "en": "Close the capsule and say goodbye to it!",
+      "th": "ปิดแคปซูลแล้วบอกลา"
+     },
+     "prompt": {
+      "en": "Say it aloud.",
+      "th": "พูดออกเสียง"
+     },
+     "hint": {
+      "en": "Goodbye, … See you in …",
+      "th": "Goodbye, … See you in …"
+     },
+     "why": {
+      "en": "See you in + year means we will meet again then",
+      "th": "See you in + ปี แปลว่า แล้วพบกันใหม่ในปีนั้น"
+     },
+     "reply": {
+      "en": "Click! The capsule is closed. Open in 2045. 🔒"
+     },
+     "target": {
+      "en": "Goodbye for now! See you in 2045!",
+      "th": "ลาก่อน แล้วพบกันในปี 2045"
+     }
+    }
+   },
+   "card": {
+    "intro": {
+     "en": "Write a card for the time capsule: 2 short sentences.",
+     "th": "เขียนการ์ดใส่แคปซูลเวลา 2 ประโยคสั้น ๆ"
+    },
+    "fields": [
+     {
+      "id": "future",
+      "label": {
+       "en": "1. What will Phibun be like in 2045?",
+       "th": "1. ปี 2045 พิบูลฯ จะเป็นอย่างไร"
+      },
+      "example": {
+       "en": "There will be solar boats on the Mun River."
+      },
+      "help": {
+       "en": "Use will or There will be … At least 5 words.",
+       "th": "ใช้ will หรือ There will be … อย่างน้อย 5 คำ"
+      },
+      "rules": {
+       "minWords": 5,
+       "all": [
+        "\\bwill\\b"
+       ]
+      }
+     },
+     {
+      "id": "capsule",
+      "label": {
+       "en": "2. What will you put in the time capsule? Why?",
+       "th": "2. คุณจะใส่อะไรในแคปซูลเวลา เพราะอะไร"
+      },
+      "example": {
+       "en": "I will put my phone in it because it will be very old in 2045."
+      },
+      "help": {
+       "en": "Use … because … At least 6 words.",
+       "th": "ใช้ … because … อย่างน้อย 6 คำ"
+      },
+      "rules": {
+       "minWords": 6,
+       "all": [
+        "\\bbecause\\b"
+       ]
+      }
+     }
+    ]
+   },
+   "speakPrompt": {
+    "en": "Listen, then say each line aloud for the time capsule.",
+    "th": "ฟังแล้วพูดออกเสียงทีละประโยคสำหรับแคปซูลเวลา"
+   },
+   "speaking": [
+    {
+     "en": "In 2045, Phibun will be a green town.",
+     "th": "ปี 2045 พิบูลฯ จะเป็นเมืองสีเขียว"
+    },
+    {
+     "en": "Solar boats will carry people on the Mun River.",
+     "th": "เรือพลังงานแสงอาทิตย์จะพาผู้คนไปตามแม่น้ำมูล"
+    },
+    {
+     "en": "There will be a new library by the river.",
+     "th": "จะมีห้องสมุดใหม่ริมแม่น้ำ"
+    },
+    {
+     "en": "See you in 2045!",
+     "th": "แล้วพบกันในปี 2045"
     }
    ]
   }
