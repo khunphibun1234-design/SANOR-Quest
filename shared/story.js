@@ -22,7 +22,9 @@
 (function(root){'use strict';
 root.SQStory={start(cfg){
 const $=id=>document.getElementById(id),P=root.SanorProfile,th=P.th,esc=P.esc,canvas=$('scene');
-const SQ=root.SQContent,WORLD=SQ.worlds[cfg.worldId],ORDER=WORLD.missionOrder||WORLD.missions.map(m=>m.id);
+const SQ=root.SQContent,WORLD=SQ.worlds[cfg.worldId],MAIN=WORLD.missionOrder||WORLD.missions.map(m=>m.id),BONUS=(WORLD.bonus||[]).filter(id=>!MAIN.includes(id)),ORDER=[...MAIN,...BONUS];
+// bonus missions (world.bonus) come after the main ones, open once those are all done and never count in "x of 3"
+const isBonus=id=>BONUS.includes(id),mainCount=()=>MAIN.filter(id=>!WORLD.missions.find(m=>m.id===id).fallback).length;
 const missionById=id=>WORLD.missions.find(m=>m.id===id),stories=ORDER.filter(id=>missionById(id).type==='story');
 const keyFor=id=>(cfg.keys&&cfg.keys[id])||`sanor-${cfg.slug}-${id}-v1`;
 let storageOK=true;
@@ -30,7 +32,8 @@ const loadState=id=>{try{return JSON.parse(localStorage.getItem(keyFor(id)));}ca
 const contents={},lessons={};for(const id of stories){contents[id]=id===cfg.mainMission&&root.HomeContent?root.HomeContent:root.StoryContent(cfg.worldId,id);lessons[id]=new root.StoryLesson(loadState(id),contents[id]);}
 // a mission counts as done when its saved story says so or the passport has it (e.g. finished on another page)
 const isDone=id=>P.activity(cfg.worldId,id).done||(missionById(id).type==='story'&&lessons[id].state.done);
-const unlocked=id=>{const i=ORDER.indexOf(id);return i<=0||isDone(ORDER[i-1])||isDone(id);};
+const unlocked=id=>{if(isBonus(id))return MAIN.every(isDone)||isDone(id);const i=ORDER.indexOf(id);return i<=0||isDone(ORDER[i-1])||isDone(id);};
+const missionLabel=id=>isBonus(id)?'BONUS MISSION':'MISSION '+String(ORDER.indexOf(id)+1).padStart(2,'0')+' / '+String(mainCount()).padStart(2,'0');
 const wanted=new URLSearchParams(location.search).get('mission');
 let current=stories.includes(wanted)&&unlocked(wanted)?wanted:stories.find(id=>unlocked(id)&&!isDone(id))||stories[0];
 let C=contents[current],lesson=lessons[current];
@@ -62,7 +65,7 @@ function show(id){lastFocus=document.activeElement;for(const n of overlays)$(n).
 function close(){if(!started){show('intro');return;}for(const n of overlays)$(n).hidden=true;modal=null;stopSpeech();lastFocus?.focus({preventScroll:true});}
 // ---------- mission panel ----------
 function hud(){const s=lesson.state,i=lesson.stageIndex,n=C.stages.length,m=missionById(current);
- $('missionTitle').textContent=m.title.en;$('missionTitleTh').textContent=m.title.th;$('missionNumber').textContent='MISSION '+String(ORDER.indexOf(current)+1).padStart(2,'0')+' / '+String(ORDER.filter(id=>!missionById(id).fallback).length).padStart(2,'0');
+ $('missionTitle').textContent=m.title.en;$('missionTitleTh').textContent=m.title.th;$('missionNumber').textContent=missionLabel(current);
  $('xp').textContent=lesson.xp+' XP';$('stageNumber').textContent=String(s.done?n:i+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');
  $('progress').style.width=(s.done?100:s.completed.length/(lesson.total+1)*100)+'%';
  $('stageList').innerHTML=C.stages.map((st,k)=>`<li class="${s.done||k<i?'done':k===i?'current':''}"><span>${s.done||k<i?'✓':String(k+1).padStart(2,'0')}</span><div>${esc(st.title)}<small>${esc(st.en)}</small>${th(st.th,'small')}</div></li>`).join('');
@@ -87,6 +90,7 @@ function question(id,place){const q=C.questions[id];show('dialogOverlay');P.step
  if($('showText'))$('showText').onclick=()=>{$('npcLine').textContent=fill(q.line);$('translation').hidden=false;lesson.aid(id);save();};
  $('hintBtn').onclick=()=>{$('hintText').hidden=false;lesson.aid(id);save();};
  if(listening)setTimeout(()=>speak(q.line),350);
+ if(q.kind==='speak'){speakTask(id,q,place);return;}
  SQMission.render($('answerArea'),q,{fill,letters:true,rotate:Object.keys(C.questions).indexOf(id)%3,support:P.support(),showHint:()=>{$('hintText').hidden=false;},
   decide(value){if(correct)return null;const r=lesson.answer(id,value);if(!r.accepted)return null;
    const first=lesson.state.attempts[id]===1,clean=first&&!lesson.state.aided.includes(id);if(first)P.logAnswer(r.correct&&clean,{world:cfg.worldId,activity:current,item:current+'-'+id,label:q.kind==='order'?q.tokens.join(' '):fill(q.choices[q.answer]),correct:r.correct,hint:lesson.state.aided.includes(id)});save();hud();
@@ -96,6 +100,14 @@ function question(id,place){const q=C.questions[id];show('dialogOverlay');P.step
     $('answerFeedback').innerHTML=`<strong>Message understood! +20 XP</strong>${esc(r.why)}${th(q.whyTh)}<div class="reply">${esc(q.speaker)}: “${esc(fill(r.reply))}”</div>${change?`<div class="world-change">${esc(change.en)}${th(change.th)}</div>`:''}`;
     $('nextQuestion').hidden=false;$('hintBtn').hidden=true;setTimeout(()=>$('nextQuestion').focus({preventScroll:true}));}
    else $('answerFeedback').innerHTML='<strong>Try again</strong>'+esc(q.hint)+th(q.hintTh);return r.correct;}});
+ $('nextQuestion').onclick=()=>{const next=lesson.nextQuestion(place);if(next)question(next,place);else{close();hud();toast(lesson.stage.go);}};}
+// a "speak" question: say the target aloud (speech recognition, record-and-compare or skip); any finish moves on
+function speakTask(id,q,place){SQVoice.mount($('answerArea'),{target:q.target,fill,onDone(r){P.recordSpeech(cfg.worldId,current+'-'+id,r);if(r.mode==='skip')lesson.aid(id);
+  if(!lesson.answer(id,{selfCheck:true}).correct)return;save();hud();P.step(cfg.worldId,current,id,'done');
+  const who=q.speaker==='Alex'?alex:npcs[q.speaker.toLowerCase()];if(who)who.act={type:'wave',t0:clock,dur:1.8};
+  $('answerFeedback').hidden=false;$('answerFeedback').className='feedback good';
+  $('answerFeedback').innerHTML=`<strong>${r.mode==='skip'?'Skipped for now. Try to say it next time. +20 XP':'Great speaking! +20 XP'}</strong>${esc(q.why)}${th(q.whyTh)}<div class="reply">${esc(q.speaker)}: “${esc(fill(q.reply))}”</div>`;
+  $('nextQuestion').hidden=false;$('hintBtn').hidden=true;setTimeout(()=>$('nextQuestion').focus({preventScroll:true}));}});
  $('nextQuestion').onclick=()=>{const next=lesson.nextQuestion(place);if(next)question(next,place);else{close();hud();toast(lesson.stage.go);}};}
 // ---------- finale: writing card, speaking, reflection ----------
 const moods={ready:'I feel ready',practice:'I want more practice',help:'I would like help'},nexts={welcome:'Greetings',rooms:'Words for places',listening:'Listening',speaking:'Speaking'};
@@ -117,7 +129,7 @@ function reflection(){show('dialogOverlay');const m=missionById(current),s=lesso
 // ---------- report (printable) ----------
 function report(){const s=lesson.state,m=missionById(current);if(!s.done)return;show('reportOverlay');$('cardPrintOptions').hidden=true;
  const nextId=ORDER[ORDER.indexOf(current)+1],next=nextId&&!missionById(nextId).fallback?missionById(nextId):null;
- const rc=$('reportContent');rc.dataset.header='SANOR QUEST  /  MAP '+(((root.SQContent||{}).worlds||{})[cfg.worldId]||{no:cfg.worldId}).no+'  /  MISSION '+String(ORDER.indexOf(current)+1).padStart(2,'0');rc.dataset.title=m.title.en;
+ const rc=$('reportContent');rc.dataset.header='SANOR QUEST  /  MAP '+(((root.SQContent||{}).worlds||{})[cfg.worldId]||{no:cfg.worldId}).no+'  /  '+(isBonus(current)?'BONUS MISSION':'MISSION '+String(ORDER.indexOf(current)+1).padStart(2,'0'));rc.dataset.title=m.title.en;
  $('reportMission').textContent=m.title.en;
  rc.innerHTML=`<div class="stats"><div><strong>${lesson.xp} XP</strong><span>Completed ${C.stages.length} stages</span></div><div><strong>${lesson.firstTry} / ${lesson.total}</strong><span>First try without a hint</span></div><div><strong>${s.spoken.length} / ${C.speaking.length}</strong><span>sentences spoken</span></div></div><p>🏅 Passport stamp: ${esc(m.title.en)}</p>${C.card?`<div class="welcome-card"><small>${esc(m.title.en.toUpperCase())} · MAP ${cfg.worldId}</small><h3>${esc(s.name)}'s ${esc(lesson.stage.title.replace(/^My /i,'').toLowerCase())}</h3>${C.card.fields.map(f=>'<p>'+esc(s.card[f.id])+'</p>').join('')}</div>`:''}<p class="report-note">My feeling: ${moods[s.mood]} · Next practice: ${nexts[s.next]}<br>${s.aided.includes('card')?'Used a writing example · ':''}The game checked the key parts of your writing. Ask your teacher about grammar.</p>`;
  if($('feedbackBox'))SQFeedback.mount($('feedbackBox'),{world:cfg.worldId,activity:current});
@@ -125,17 +137,18 @@ function report(){const s=lesson.state,m=missionById(current);if(!s.done)return;
 // ---------- word book ----------
 function vocabulary(review=false){show('bookOverlay');$('enterStory').hidden=true;$('bookGuide').textContent='Listen and repeat at your own pace.';
  const list=C.vocabulary&&!review?C.vocabulary.map((v,i)=>`<div class="vocab-row"><div><strong>${esc(v[0])}</strong><small>${esc(v[1])}</small><p>${esc(v[2])}</p>${th(v[3]&&v[3]+' · '+v[4],'small')}</div><button data-say="${esc(v[2])}" aria-label="Listen to ${esc(v[0])}">♫</button></div>`)
-  :Object.values(C.questions).map((q,i)=>{const line=q.kind==='order'?q.tokens.join(' '):fill(q.choices[q.answer]);return `<div class="vocab-row"><div><strong>${esc(line)}</strong><small>${esc(q.why)}</small>${th(q.whyTh,'small')}</div><button data-say="${esc(line)}" aria-label="Listen to sentence ${i+1}">♫</button></div>`;});
+  :Object.values(C.questions).map((q,i)=>{const line=q.kind==='order'?q.tokens.join(' '):q.kind==='speak'?fill(q.target.en):fill(q.choices[q.answer]);return `<div class="vocab-row"><div><strong>${esc(line)}</strong><small>${esc(q.why)}</small>${th(q.whyTh,'small')}</div><button data-say="${esc(line)}" aria-label="Listen to sentence ${i+1}">♫</button></div>`;});
  $('bookTitle').textContent=C.vocabulary&&!review?'Words for my visit':'Sentences in this mission';$('vocabList').innerHTML=list.join('');
  $('vocabList').querySelectorAll('button').forEach(b=>b.onclick=()=>speak(b.dataset.say));}
 // ---------- mission picker ----------
-function picker(){const total=ORDER.filter(id=>!missionById(id).fallback),pos=total.indexOf(current)+1,doneN=total.filter(isDone).length;
+function picker(){const total=ORDER.filter(id=>!missionById(id).fallback),main=total.filter(id=>!isBonus(id)),pos=total.indexOf(current)+1,doneN=main.filter(isDone).length;
  $('missionPicker').innerHTML=total.map((id,i)=>{const m=missionById(id),done=isDone(id),open=unlocked(id),story=m.type==='story';
   const state=done?'<span class="mo-check done" aria-hidden="true">✓</span><span class="sr">Done</span>':!open?'<span class="mo-check" aria-hidden="true">🔒</span><span class="sr">Locked</span>':story?'<span class="mo-check" aria-hidden="true"></span><span class="sr">Not done yet</span>':'<span class="mo-check" aria-hidden="true">↗</span><span class="sr">Opens a new page</span>';
-  return `<button type="button" class="mission-option${id===current?' selected':''}${done?' done':''}" data-mission="${id}" ${open?'':'disabled'} aria-pressed="${id===current}"><span class="mo-icon" aria-hidden="true">${m.art?`<img src="../${esc(m.art)}" alt="">`:m.icon||String(i+1).padStart(2,'0')}<small>${i+1}</small></span><span class="mo-text"><b>${esc(m.title.en)}</b>${th(m.title.th,'small')}<small>${esc(m.summary.en)}</small></span><span class="mo-state">${state}</span></button>`;}).join('');
+  const bonus=isBonus(id);
+  return `<button type="button" class="mission-option${id===current?' selected':''}${done?' done':''}${bonus?' bonus':''}" data-mission="${id}" ${open?'':'disabled'} aria-pressed="${id===current}"><span class="mo-icon" aria-hidden="true">${m.art?`<img src="../${esc(m.art)}" alt="">`:m.icon||String(i+1).padStart(2,'0')}<small>${bonus?'★':i+1}</small></span><span class="mo-text">${bonus?'<span class="mo-bonus">Bonus · ไม่บังคับ</span>':''}<b>${esc(m.title.en)}</b>${th(m.title.th,'small')}<small>${esc(m.summary.en)}</small></span><span class="mo-state">${state}</span></button>`;}).join('');
  $('missionPicker').querySelectorAll('[data-mission]').forEach(b=>b.onclick=()=>{const id=b.dataset.mission,m=missionById(id);if(m.type!=='story'){location.href=m.play+'?story=1';return;}switchMission(id,false);});
- if($('missionCount')){$('missionCount').textContent=doneN+' of '+total.length+' completed';$('missionBar').style.width=(100*doneN/total.length)+'%';}
- const s=lesson.state;$('startBtn').textContent=root.SanorClass&&root.SanorClass.pretestDue()?'📝 Take the pre-test first · ทำแบบทดสอบก่อนเรียนก่อน':(s.done?'Play mission '+pos+' again':(s.completed.length?'Continue mission ':'Start mission ')+pos)+' →';$('introReport').hidden=!s.done;}
+ if($('missionCount')){$('missionCount').textContent=doneN+' of '+main.length+' completed';$('missionBar').style.width=(100*doneN/main.length)+'%';}
+ const s=lesson.state;$('startBtn').textContent=root.SanorClass&&root.SanorClass.pretestDue()?'📝 Take the pre-test first · ทำแบบทดสอบก่อนเรียนก่อน':(isBonus(current)?(s.done?'Play the bonus again':(s.completed.length?'Continue the bonus':'Start the bonus mission')):s.done?'Play mission '+pos+' again':(s.completed.length?'Continue mission ':'Start mission ')+pos)+' →';$('introReport').hidden=!s.done;}
 function switchMission(id,startNow){current=id;C=contents[id];lesson=lessons[id];placeCast();followTrail=[];history.replaceState(null,'','?mission='+id);picker();hud();
  if(startNow){started=false;show('intro');}}
 function placeCast(){const p=cfg.start(current);[player.x,player.z,player.angle]=p.player;[alex.x,alex.z,alex.angle]=p.alex;}

@@ -9,6 +9,20 @@ test('Map 01 mission 3: An Afternoon in the Garden',async({page})=>{test.setTime
   await expect(page.locator('#reportContent')).toContainText('260 XP');               // 8 questions × 20 + 100
   expect(await page.evaluate(()=>[SanorProfile.activity('01','garden').done,SanorProfile.stamps('01').some(s=>s.id==='home-garden-done')])).toEqual([true,true]);
   expect(errors).toEqual([]);});
+test('Map 01 bonus: Video Call Home Tour (locked until the 3 main missions, speaking, call frame)',async({page})=>{test.setTimeout(MISSION_TIMEOUT);const errors=watch(page);
+  await page.goto('/');await page.evaluate(()=>{localStorage.clear();SanorProfile.record('01','welcome',{xp:300,done:true});});await page.reload();
+  await expect(page.locator('#missionList li.bonus')).toHaveClass(/locked/);await expect(page.locator('#missionName')).toHaveText('1 of 3 completed');
+  await page.evaluate(()=>{for(const m of ['table','garden'])SanorProfile.record('01',m,{xp:300,done:true});});await page.reload();
+  await expect(page.locator('#missionList li.bonus')).not.toHaveClass(/locked/);await expect(page.locator('#missionName')).toHaveText('3 of 3 completed');
+  await page.goto('/home/?quality=low&speed=4&mission=videocall');
+  await expect(page.locator('#missionTitle')).toHaveText('Video Call Home Tour');await expect(page.locator('#missionNumber')).toHaveText('BONUS MISSION');
+  await expect(page.locator('#callFrame')).toBeHidden();
+  await page.click('#startBtn');await expect(page.locator('#callFrame')).toBeVisible();
+  await playMission(page,{card:{favourite:'My favourite room is the garden.',there:'We water the plants there.'}});
+  await expect(page.locator('#reportContent')).toContainText('340 XP');               // 12 questions × 20 + 100
+  await expect(page.locator('#nextMission')).toBeHidden();
+  expect(await page.evaluate(()=>SanorProfile.activity('01','videocall').done)).toBe(true);
+  expect(errors).toEqual([]);});
 for(const [id,card,next] of [
   ['timetable',{time:'English is at half past nine.',favourite:'My favourite lesson is music.'},'Show Your Friend Around'],
   ['tour',{place:'This is our library.',like:'I like the music club.',invite:"Let's go to the canteen."},'Join the Music Club'],

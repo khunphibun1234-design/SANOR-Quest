@@ -16,6 +16,7 @@ exports.playMission=async(page,{card})=>{
         const tokens=await page.evaluate(b=>{const W=Object.values(SQContent.worlds);for(const w of W)for(const m of w.missions)for(const q of Object.values(m.questions||{}))if(q.tokens&&[...q.tokens].sort().join('|')===[...b].sort().join('|'))return q.tokens;},bank);
         for(const t of tokens)await area.locator('.token-bank').getByRole('button',{name:t,exact:true}).first().click();
         await area.locator('.sq-check').click();}
+      else if(await area.locator('.sq-skip').count())await area.getByRole('button',{name:/I said it/}).click();   // speak: self-check
       else for(const b of await area.locator('.choice').all()){if(await page.locator('#nextQuestion').isVisible())break;if(await b.isEnabled())await b.click();}
       await expect(page.locator('#nextQuestion')).toBeVisible();await page.click('#nextQuestion');continue;}
     await page.click('#guideBtn');

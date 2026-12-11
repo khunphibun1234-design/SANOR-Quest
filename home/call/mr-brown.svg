@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Mr. Brown">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe9ee"/><stop offset="1" stop-color="#c7d8e0"/></linearGradient></defs>
+<rect width="120" height="120" fill="url(#bg)"/>
+<rect x="80" y="12" width="30" height="44" rx="2" fill="#9b6a43"/><rect x="83" y="16" width="24" height="7" fill="#c8483f"/><rect x="83" y="25" width="24" height="7" fill="#3f6fa8"/><rect x="83" y="34" width="24" height="7" fill="#e3b34a"/><rect x="83" y="43" width="24" height="9" fill="#5b8f62"/>
+<path d="M20 120c2-21 17-31 40-31s38 10 40 31z" fill="#35577d"/><path d="M48 91l12 12 12-12" fill="#f2f2ee"/><path d="M57 97l3 23 3-23z" fill="#a33a3a"/>
+<rect x="53" y="78" width="14" height="15" rx="5" fill="#efc3a0"/>
+<ellipse cx="60" cy="60" rx="22" ry="25" fill="#f4cfae"/>
+<ellipse cx="38" cy="63" rx="4" ry="6" fill="#efc3a0"/><ellipse cx="82" cy="63" rx="4" ry="6" fill="#efc3a0"/>
+<path d="M37 56c-2-20 10-29 24-29 15 0 25 9 22 29-3-9-8-14-12-15-10 3-24 4-34 15z" fill="#6b4a32"/>
+<path d="M41 72c3 14 10 18 19 18s16-4 19-18c-4 5-9 5-12 4-3 2-11 2-14 0-3 1-8 1-12-4z" fill="#7a573d"/>
+<path d="M53 78q7 4 14 0" stroke="#5e3f2b" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M54 80.5q6 3 12 0" fill="#fff"/>
+<g fill="none" stroke="#2f3b44" stroke-width="2"><circle cx="51" cy="61" r="6.5"/><circle cx="69" cy="61" r="6.5"/><path d="M57.5 61h5M44.5 60l-5-2M75.5 60l5-2"/></g>
+<path d="M46 52q5-3 9 0M65 52q5-3 9 0" stroke="#5b3d29" stroke-width="2" fill="none" stroke-linecap="round"/>
+<ellipse cx="51" cy="61.5" rx="2.2" ry="2.6" fill="#2b2622"/><ellipse cx="69" cy="61.5" rx="2.2" ry="2.6" fill="#2b2622"/>
+<circle cx="51.8" cy="60.6" r=".8" fill="#fff"/><circle cx="69.8" cy="60.6" r=".8" fill="#fff"/>
+<path d="M59 64q3 5-1 7" stroke="#d39675" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+</svg>

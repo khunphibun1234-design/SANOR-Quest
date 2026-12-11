@@ -1,4 +1,4 @@
-# บทอัดเสียง · Map 06 · Future Makers City
+# บทอัดเสียง · Map 06 · Future World
 
 สร้างอัตโนมัติด้วย `npm run audio` · อย่าแก้ไฟล์นี้เอง
 

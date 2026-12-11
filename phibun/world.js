@@ -1,5 +1,5 @@
 'use strict';
-/* Map 04 · Phibun Hometown: the Mun River with Kaeng Saphue rapids, a boat pier, a temple, Grandma's house,
+/* Map 04 · My Hometown: the Mun River with Kaeng Saphue rapids, a boat pier, a temple, Grandma's house,
  * the town square with a clock tower and a noodle stall. Places: content/worlds/03-phibun.json */
 window.buildPhibunWorld=function(e){
 const K=SQProps(e),{B,C,S,M,D,model,tri}=K;

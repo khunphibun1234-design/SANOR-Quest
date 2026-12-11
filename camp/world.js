@@ -1,5 +1,5 @@
 'use strict';
-/* Map 08 · Weather & Nature Camp: a riverside nature camp with a weather board at the gate, a campsite with tents,
+/* Map 08 · Weather: a riverside nature camp with a weather board at the gate, a campsite with tents,
  * a ranger station, a forest nature trail, a waterfall and pool, a camp hall (sala) and a campfire.
  * Places: content/worlds/09-camp.json */
 window.buildCampWorld=function(e){

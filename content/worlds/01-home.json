@@ -4,8 +4,8 @@
  "slug": "home",
  "cefr": "A1",
  "title": {
-  "en": "My Home, My Story",
-  "th": "บ้านของฉัน เรื่องของฉัน"
+  "en": "My Home",
+  "th": "บ้านของฉัน"
  },
  "goal": {
   "en": "Welcome Alex to your home and garden.",
@@ -1347,6 +1347,553 @@
      "th": "เจอกันพรุ่งนี้นะ"
     }
    ]
+  },
+  {
+   "id": "videocall",
+   "type": "story",
+   "bonus": true,
+   "title": {
+    "en": "Video Call Home Tour",
+    "th": "ทัวร์บ้านผ่านวิดีโอคอล"
+   },
+   "icon": "🎥",
+   "summary": {
+    "en": "Bonus: Alex's parents call from England. Show them your home and say each room aloud.",
+    "th": "โบนัส: พ่อแม่ของ Alex โทรวิดีโอคอลมาจากอังกฤษ พาชมบ้านและพูดแนะนำทีละห้อง"
+   },
+   "stages": [
+    {
+     "id": "hello",
+     "title": "Say hello",
+     "subtitle": "A video call from England",
+     "th": "ทักทายบนวิดีโอคอล",
+     "target": "gate",
+     "go": "Answer the video call at the front door.",
+     "questions": [
+      "hello",
+      "welcome"
+     ]
+    },
+    {
+     "id": "living",
+     "title": "The living room",
+     "subtitle": "Show the first room",
+     "th": "ห้องนั่งเล่น",
+     "target": "living",
+     "go": "Walk to the living room with the phone.",
+     "questions": [
+      "room",
+      "games"
+     ]
+    },
+    {
+     "id": "kitchen",
+     "title": "The kitchen",
+     "subtitle": "Where we cook",
+     "th": "ห้องครัว",
+     "target": "kitchen",
+     "go": "Show Mrs. Brown the kitchen.",
+     "questions": [
+      "stove",
+      "cook"
+     ]
+    },
+    {
+     "id": "bedroom",
+     "title": "The bedroom",
+     "subtitle": "Where Alex sleeps",
+     "th": "ห้องนอน",
+     "target": "bedroom",
+     "go": "Show Mr. Brown the bedroom.",
+     "questions": [
+      "sleep",
+      "comfy"
+     ]
+    },
+    {
+     "id": "garden",
+     "title": "The garden",
+     "subtitle": "The best part of the tour",
+     "th": "สวน",
+     "target": "garden",
+     "go": "Finish the tour in the garden.",
+     "questions": [
+      "water",
+      "grow",
+      "together"
+     ]
+    },
+    {
+     "id": "goodbye",
+     "title": "Say goodbye",
+     "subtitle": "End the call",
+     "th": "กล่าวลาและวางสาย",
+     "target": "gate",
+     "go": "Walk back to the front door to say goodbye.",
+     "questions": [
+      "calling"
+     ]
+    },
+    {
+     "id": "reflect",
+     "title": "My favourite room",
+     "subtitle": "A note for the Browns",
+     "th": "ห้องที่ฉันชอบที่สุด",
+     "target": "living",
+     "go": "Go to the living room to write about your favourite room.",
+     "questions": []
+    }
+   ],
+   "questions": {
+    "hello": {
+     "kind": "choice",
+     "speaker": "Mrs. Brown",
+     "line": {
+      "en": "Hello! I'm Alex's mum. Nice to meet you.",
+      "th": "สวัสดีจ้ะ ฉันเป็นแม่ของ Alex ยินดีที่ได้รู้จักนะ"
+     },
+     "prompt": {
+      "en": "Alex's mum is on the phone. Say hello.",
+      "th": "แม่ของ Alex อยู่ในสาย ทักทายเธอ"
+     },
+     "hint": {
+      "en": "She said Nice to meet you. Answer with … too.",
+      "th": "เธอพูดว่า Nice to meet you ให้ตอบด้วย … too"
+     },
+     "why": {
+      "en": "Hello, Mrs. Brown! Nice to meet you, too. answers a first hello politely",
+      "th": "Hello, Mrs. Brown! Nice to meet you, too. คือการทักทายตอบอย่างสุภาพเมื่อเจอกันครั้งแรก"
+     },
+     "reply": {
+      "en": "What a lovely house! Can you show us around?"
+     },
+     "choices": [
+      {
+       "en": "Goodbye! See you."
+      },
+      {
+       "en": "Hello, Mrs. Brown! Nice to meet you, too."
+      },
+      {
+       "en": "I'm fine, thank you."
+      }
+     ],
+     "answer": 1
+    },
+    "welcome": {
+     "kind": "speak",
+     "speaker": "Mr. Brown",
+     "line": {
+      "en": "Hi there! Please show us your home.",
+      "th": "สวัสดี ช่วยพาเราชมบ้านหน่อยนะ"
+     },
+     "prompt": {
+      "en": "Say it aloud to the phone.",
+      "th": "พูดออกเสียงใส่โทรศัพท์"
+     },
+     "hint": {
+      "en": "Start with Welcome to …",
+      "th": "ขึ้นต้นด้วย Welcome to …"
+     },
+     "why": {
+      "en": "Welcome to my home! is how you welcome a guest",
+      "th": "Welcome to my home! ใช้ต้อนรับแขกสู่บ้าน"
+     },
+     "reply": {
+      "en": "Thank you! We can see the front door."
+     },
+     "target": {
+      "en": "Welcome to my home!",
+      "th": "ยินดีต้อนรับสู่บ้านของฉัน"
+     }
+    },
+    "room": {
+     "kind": "order",
+     "speaker": "Mr. Brown",
+     "line": {
+      "en": "What room is this?",
+      "th": "ห้องนี้คือห้องอะไร"
+     },
+     "prompt": {
+      "en": "Put the words in order to name the room.",
+      "th": "เรียงคำเพื่อบอกชื่อห้อง"
+     },
+     "hint": {
+      "en": "Start with This is …",
+      "th": "ขึ้นต้นด้วย This is …"
+     },
+     "why": {
+      "en": "This is our living room. names the room for the family",
+      "th": "This is our living room. แปลว่า นี่คือห้องนั่งเล่นของเรา"
+     },
+     "reply": {
+      "en": "It's very nice and bright!"
+     },
+     "tokens": [
+      "This",
+      "is",
+      "our",
+      "living",
+      "room."
+     ],
+     "answerText": {
+      "en": "This is our living room."
+     }
+    },
+    "games": {
+     "kind": "speak",
+     "speaker": "Mrs. Brown",
+     "line": {
+      "en": "What do you do in the living room?",
+      "th": "ในห้องนั่งเล่นทำอะไรกันบ้าง"
+     },
+     "prompt": {
+      "en": "Tell her what you do here. Say it aloud.",
+      "th": "บอกเธอว่าทำอะไรในห้องนี้ พูดออกเสียง"
+     },
+     "hint": {
+      "en": "You played a game with Alex here.",
+      "th": "คุณเคยเล่นเกมกับ Alex ในห้องนี้"
+     },
+     "why": {
+      "en": "We play games here. tells what you do in this room",
+      "th": "We play games here. แปลว่า เราเล่นเกมกันที่นี่"
+     },
+     "reply": {
+      "en": "Alex loves games! That's fun."
+     },
+     "target": {
+      "en": "We play games here.",
+      "th": "เราเล่นเกมกันที่นี่"
+     }
+    },
+    "stove": {
+     "kind": "listen",
+     "speaker": "Mrs. Brown",
+     "line": {
+      "en": "Oh, I love cooking! Is that a stove? Do you cook here?",
+      "th": "โอ้ ฉันชอบทำอาหาร นั่นเตาใช่ไหม ทำอาหารที่นี่เหรอ"
+     },
+     "prompt": {
+      "en": "Listen to Mrs. Brown and choose your answer.",
+      "th": "ฟังคุณนายบราวน์แล้วเลือกคำตอบ"
+     },
+     "hint": {
+      "en": "She asks about cooking. Which answer is about cooking?",
+      "th": "เธอถามเรื่องทำอาหาร คำตอบไหนพูดถึงการทำอาหาร"
+     },
+     "why": {
+      "en": "Yes, we cook here. answers a yes/no question about cooking",
+      "th": "Yes, we cook here. แปลว่า ใช่ เราทำอาหารที่นี่"
+     },
+     "reply": {
+      "en": "Lovely! What a nice kitchen."
+     },
+     "choices": [
+      {
+       "en": "Yes, we sleep here."
+      },
+      {
+       "en": "No, it's a bed."
+      },
+      {
+       "en": "Yes, we cook here."
+      }
+     ],
+     "answer": 2
+    },
+    "cook": {
+     "kind": "speak",
+     "speaker": "Mr. Brown",
+     "line": {
+      "en": "So this is the kitchen?",
+      "th": "นี่คือห้องครัวสินะ"
+     },
+     "prompt": {
+      "en": "Tell Mr. Brown about the kitchen. Say it aloud.",
+      "th": "บอกคุณบราวน์เรื่องห้องครัว พูดออกเสียง"
+     },
+     "hint": {
+      "en": "You said this sentence to Alex on his first visit.",
+      "th": "คุณเคยพูดประโยคนี้กับ Alex ตอนมาบ้านครั้งแรก"
+     },
+     "why": {
+      "en": "We cook in the kitchen. connects cooking with the kitchen",
+      "th": "We cook in the kitchen. แปลว่า เราทำอาหารในห้องครัว"
+     },
+     "reply": {
+      "en": "I can smell the food from here!"
+     },
+     "target": {
+      "en": "We cook in the kitchen.",
+      "th": "เราทำอาหารในห้องครัว"
+     }
+    },
+    "sleep": {
+     "kind": "choice",
+     "speaker": "Mr. Brown",
+     "line": {
+      "en": "Where does Alex sleep?",
+      "th": "Alex นอนที่ไหน"
+     },
+     "prompt": {
+      "en": "Answer Mr. Brown.",
+      "th": "ตอบคุณบราวน์"
+     },
+     "hint": {
+      "en": "Look at the room you are in. There is a bed.",
+      "th": "ดูห้องที่คุณอยู่ มีเตียงอยู่"
+     },
+     "why": {
+      "en": "Alex sleeps in this bedroom. uses sleeps because Alex is one person",
+      "th": "Alex sleeps in this bedroom. ใช้ sleeps เพราะ Alex เป็นคนคนเดียว"
+     },
+     "reply": {
+      "en": "Good. He needs a good sleep!"
+     },
+     "choices": [
+      {
+       "en": "Alex cooks in the bedroom."
+      },
+      {
+       "en": "Alex sleeps in this bedroom."
+      },
+      {
+       "en": "Alex plays in the kitchen."
+      }
+     ],
+     "answer": 1
+    },
+    "comfy": {
+     "kind": "speak",
+     "speaker": "Mrs. Brown",
+     "line": {
+      "en": "Is the bed comfortable?",
+      "th": "เตียงนอนสบายไหม"
+     },
+     "prompt": {
+      "en": "Show her the bedroom. Say it aloud.",
+      "th": "พาเธอดูห้องนอน พูดออกเสียง"
+     },
+     "hint": {
+      "en": "Name the room, then say it's very comfortable.",
+      "th": "บอกชื่อห้อง แล้วบอกว่านอนสบายมาก"
+     },
+     "why": {
+      "en": "This is the bedroom. It's very comfortable. names the room and describes it",
+      "th": "This is the bedroom. It's very comfortable. แปลว่า นี่คือห้องนอน นอนสบายมาก"
+     },
+     "reply": {
+      "en": "Thank you for taking care of Alex."
+     },
+     "target": {
+      "en": "This is the bedroom. It's very comfortable.",
+      "th": "นี่คือห้องนอน นอนสบายมาก"
+     }
+    },
+    "water": {
+     "kind": "choice",
+     "speaker": "Mrs. Brown",
+     "line": {
+      "en": "What a beautiful garden! What do you do here?",
+      "th": "สวนสวยมาก ทำอะไรกันที่นี่บ้าง"
+     },
+     "prompt": {
+      "en": "Choose what you do in the garden.",
+      "th": "เลือกสิ่งที่ทำในสวน"
+     },
+     "hint": {
+      "en": "Look at the plants and the watering can.",
+      "th": "ดูต้นไม้และบัวรดน้ำ"
+     },
+     "why": {
+      "en": "We water the plants. means we give the plants water",
+      "th": "We water the plants. แปลว่า เรารดน้ำต้นไม้"
+     },
+     "reply": {
+      "en": "The plants look so green!"
+     },
+     "choices": [
+      {
+       "en": "We sleep in the garden."
+      },
+      {
+       "en": "We water the plants."
+      },
+      {
+       "en": "We cook on the stove."
+      }
+     ],
+     "answer": 1
+    },
+    "grow": {
+     "kind": "listen",
+     "speaker": "Mr. Brown",
+     "line": {
+      "en": "What do you grow in your garden?",
+      "th": "ในสวนปลูกอะไรบ้าง"
+     },
+     "prompt": {
+      "en": "Listen to Mr. Brown and choose your answer.",
+      "th": "ฟังคุณบราวน์แล้วเลือกคำตอบ"
+     },
+     "hint": {
+      "en": "You grow food in a garden: fruit and vegetables.",
+      "th": "ในสวนเราปลูกพืชผักผลไม้"
+     },
+     "why": {
+      "en": "We grow tomatoes. tells what plants are in your garden",
+      "th": "We grow tomatoes. แปลว่า เราปลูกมะเขือเทศ"
+     },
+     "reply": {
+      "en": "Tomatoes! I love them in a salad."
+     },
+     "choices": [
+      {
+       "en": "We grow tomatoes."
+      },
+      {
+       "en": "We grow beds."
+      },
+      {
+       "en": "We grow plates."
+      }
+     ],
+     "answer": 0
+    },
+    "together": {
+     "kind": "speak",
+     "speaker": "Mrs. Brown",
+     "line": {
+      "en": "Alex says he likes your garden.",
+      "th": "Alex บอกว่าชอบสวนของเธอ"
+     },
+     "prompt": {
+      "en": "Ask Alex to help you. Say it aloud.",
+      "th": "ชวน Alex มาช่วยกัน พูดออกเสียง"
+     },
+     "hint": {
+      "en": "Use Let's … to ask Alex to do it with you.",
+      "th": "ใช้ Let's … เพื่อชวน Alex ทำด้วยกัน"
+     },
+     "why": {
+      "en": "Let's water the plants together! asks a friend to help you",
+      "th": "Let's water the plants together! แปลว่า มารดน้ำต้นไม้ด้วยกันเถอะ"
+     },
+     "reply": {
+      "en": "That's a great idea. Have fun, you two!"
+     },
+     "target": {
+      "en": "Let's water the plants together!",
+      "th": "มารดน้ำต้นไม้ด้วยกันเถอะ"
+     }
+    },
+    "calling": {
+     "kind": "order",
+     "speaker": "Mrs. Brown",
+     "line": {
+      "en": "Thank you for the tour! Take care of Alex. Goodbye!",
+      "th": "ขอบคุณที่พาชมนะ ฝากดูแล Alex ด้วย ลาก่อนจ้ะ"
+     },
+     "prompt": {
+      "en": "Put the words in order to thank them.",
+      "th": "เรียงคำเพื่อขอบคุณพวกเขา"
+     },
+     "hint": {
+      "en": "Start with Thank you for …",
+      "th": "ขึ้นต้นด้วย Thank you for …"
+     },
+     "why": {
+      "en": "Thank you for calling. thanks someone for a phone call",
+      "th": "Thank you for calling. แปลว่า ขอบคุณที่โทรมานะ"
+     },
+     "reply": {
+      "en": "Bye-bye! See you soon!"
+     },
+     "tokens": [
+      "Thank",
+      "you",
+      "for",
+      "calling."
+     ],
+     "answerText": {
+      "en": "Thank you for calling."
+     }
+    }
+   },
+   "card": {
+    "intro": {
+     "en": "Write about your favourite room for the Browns: 2 short sentences.",
+     "th": "เขียนเล่าเรื่องห้องที่ชอบที่สุดให้ครอบครัวบราวน์ 2 ประโยคสั้น ๆ"
+    },
+    "fields": [
+     {
+      "id": "favourite",
+      "label": {
+       "en": "1. Name your favourite room.",
+       "th": "1. บอกห้องที่ชอบที่สุด"
+      },
+      "example": {
+       "en": "My favourite room is the garden."
+      },
+      "help": {
+       "en": "Use My favourite room is … At least 4 words.",
+       "th": "ใช้ My favourite room is … อย่างน้อย 4 คำ"
+      },
+      "rules": {
+       "minWords": 4,
+       "all": [
+        "\\bfavou?rite\\b"
+       ],
+       "any": [
+        "\\b(garden|kitchen|bedroom|living room|bathroom|room)\\b"
+       ]
+      }
+     },
+     {
+      "id": "there",
+      "label": {
+       "en": "2. Say what you do there.",
+       "th": "2. บอกว่าทำอะไรที่นั่น"
+      },
+      "example": {
+       "en": "We water the plants there."
+      },
+      "help": {
+       "en": "Use a verb like water, cook, sleep, play or read. At least 4 words.",
+       "th": "ใช้คำกริยาเช่น water, cook, sleep, play หรือ read อย่างน้อย 4 คำ"
+      },
+      "rules": {
+       "minWords": 4,
+       "any": [
+        "\\b(water|cook|sleep|play|read|eat|watch|grow|relax|sit)s?\\b"
+       ]
+      }
+     }
+    ]
+   },
+   "speakPrompt": {
+    "en": "Listen, then say each sentence aloud like a tour guide.",
+    "th": "ฟังแล้วพูดออกเสียงทีละประโยคเหมือนไกด์นำเที่ยว"
+   },
+   "speaking": [
+    {
+     "en": "Welcome to my home!",
+     "th": "ยินดีต้อนรับสู่บ้านของฉัน"
+    },
+    {
+     "en": "This is our living room.",
+     "th": "นี่คือห้องนั่งเล่นของเรา"
+    },
+    {
+     "en": "We cook in the kitchen.",
+     "th": "เราทำอาหารในห้องครัว"
+    },
+    {
+     "en": "Thank you for calling.",
+     "th": "ขอบคุณที่โทรมานะ"
+    }
+   ]
   }
  ],
  "places": {
@@ -1430,5 +1977,8 @@
   "welcome",
   "table",
   "garden"
+ ],
+ "bonus": [
+  "videocall"
  ]
 }
