@@ -67,6 +67,17 @@ test('Map 05 bonus: Rocket Festival (Uncle Kham, rocket built part by part)',asy
   await expect(page.locator('#rocketPad')).toBeHidden();
   expect(await page.evaluate(()=>SanorProfile.activity('10','rocket').done)).toBe(true);
   expect(errors).toEqual([]);});
+test("Map 06 bonus: Grandma's Market Stall (customers, cash box)",async({page})=>{test.setTimeout(MISSION_TIMEOUT);const errors=watch(page);
+  await page.goto('/market/?quality=low&speed=4');await page.evaluate(()=>{localStorage.clear();for(const m of ['shopping','meal','party'])SanorProfile.record('04',m,{xp:300,done:true});});
+  await page.goto('/market/?quality=low&speed=4&mission=stall');
+  await expect(page.locator('#missionTitle')).toHaveText("Grandma's Market Stall");await expect(page.locator('#missionNumber')).toHaveText('BONUS MISSION');
+  await page.fill('#playerName','Ploy');await page.click('#startBtn');
+  await expect(page.locator('#cashBox')).toContainText('Sales: 0 baht');
+  await playMission(page,{card:{sold:'We sold grilled chicken and sticky rice.',price:'Moo ping is 10 baht a stick.'}});
+  await expect(page.locator('#reportContent')).toContainText('360 XP');               // 13 questions × 20 + 100
+  await expect(page.locator('#cashBox')).toBeHidden();
+  expect(await page.evaluate(()=>SanorProfile.activity('04','stall').done)).toBe(true);
+  expect(errors).toEqual([]);});
 for(const [id,card,next] of [
   ['timetable',{time:'English is at half past nine.',favourite:'My favourite lesson is music.'},'Show Your Friend Around'],
   ['tour',{place:'This is our library.',like:'I like the music club.',invite:"Let's go to the canteen."},'Join the Music Club'],

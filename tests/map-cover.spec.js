@@ -11,7 +11,7 @@ for(const [slug,no,title] of MAPS)test(`Map ${no} cover shows the world, its goa
   expect(await card.locator('.map-hero img').evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
   await expect(card.locator('.map-goal')).not.toBeEmpty();
   await expect(card.locator('.mission-option:not(.bonus)')).toHaveCount(3);
-  if(['home','school','sports','phibun','festivals'].includes(slug))await expect(card.locator('.mission-option.bonus')).toBeDisabled();   // bonus: shown, locked until the 3 main missions
+  if(['home','school','sports','phibun','festivals','market'].includes(slug))await expect(card.locator('.mission-option.bonus')).toBeDisabled();   // bonus: shown, locked until the 3 main missions
   await expect(card.locator('.mission-option .mo-icon').first()).not.toBeEmpty();
   await expect(card.locator('#missionCount')).toHaveText('0 of 3 completed');
   await expect(card.locator('#startBtn')).toHaveText('Start mission 1 →');
@@ -28,7 +28,8 @@ test('the town cards and the cover arrows follow the play order (A1 → A2) and 
 test('the covers link the maps in play order, through Map 05 and Map 08',async({page})=>{test.slow();   // opens two or more 3D pages: ~55 s on a hosted runner, over the 60 s limit on a slow one
   
   await page.goto('/phibun/?quality=low');await page.locator('.map-nav a[aria-label^="Next"]').click();await expect(page).toHaveURL(/\/festivals\/$/);
-  await expect(page.locator('.map-no')).toHaveText('Map 05 / 10');await page.locator('.map-nav a[aria-label^="Next"]').click();await expect(page).toHaveURL(/\/market\/$/);
+  await page.waitForLoadState('domcontentloaded');await expect(page.locator('.map-no')).toHaveText('Map 05 / 10',{timeout:15_000});   // the 3D festival page can be slow to open on a hosted runner
+  await page.locator('.map-nav a[aria-label^="Next"]').click();await expect(page).toHaveURL(/\/market\/$/);
   await page.goto('/jobs/?quality=low');await page.locator('.map-nav a[aria-label^="Next"]').click();await expect(page).toHaveURL(/\/camp\/$/);
   await page.locator('.map-nav a[aria-label^="Next"]').click();await expect(page).toHaveURL(/\/travel\/$/);});
 test('the arrow on the cover goes to the next map',async({page})=>{

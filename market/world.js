@@ -1,5 +1,5 @@
 'use strict';
-/* Map 06 · Market: stalls on both sides of a lantern street, a restaurant, a bakery, a drinks stall
+/* Map 06 · Market: stalls on both sides of a lantern street (Grandma's stall at Phibun morning market among them), a restaurant, a bakery, a drinks stall
  * and a gift shop. Places: content/worlds/04-market.json */
 window.buildMarketWorld=function(e){
 const K=SQProps(e),{B,C,S,M,D,model,tri}=K;
@@ -11,7 +11,15 @@ for(const x of [-1.9,1.9]){B(x,1.5,8.2,.4,3,.4,'#c8434b');K.solid(x,8.2,.5,.5);}
 K.stall({x:-7.0,z:3.2,w:2.2,d:1.4,awning:['#7aa66e','#f6f3ea'],goods:['#f2c14e','#e9b44c','#7aa66e']});      // fruit
 K.stall({x:-7.0,z:-2.4,w:2.2,d:1.4,awning:['#e9a6c0','#f6f3ea'],goods:['#f6e7c4','#e9a6c0','#c98a4b']});      // bakery
 K.stall({x:7.0,z:3.2,w:2.2,d:1.4,awning:['#5b9fbf','#f6f3ea'],goods:['#8fd0b4','#f2c14e','#c98a4b']});       // drinks
-for(const [x,z] of [[-7.0,6.6],[7.0,6.6],[-7.2,-6.4]])K.stall({x,z,w:1.6,d:1.1,awning:['#f2c14e','#f6f3ea'],goods:['#e9806e','#7aa66e','#f6e7c4']});
+for(const [x,z] of [[-7.0,6.6],[-7.2,-6.4]])K.stall({x,z,w:1.6,d:1.1,awning:['#f2c14e','#f6f3ea'],goods:['#e9806e','#7aa66e','#f6e7c4']});
+// Grandma's stall at Phibun morning market (east, front): sticky rice baskets, a little charcoal grill with moo ping and chicken,
+// fish from the Mun River, bunches of vegetables and a price board
+K.stall({x:7.0,z:6.6,w:1.8,d:1.1,awning:['#c8434b','#f6f3ea'],goods:['#f4efe6','#e9b44c','#7aa66e']});
+C(6.4,1.16,6.35,.13,.1,.18,'#c9a66b',10);C(6.4,1.27,6.35,.135,.135,.04,'#a8874e',10);   // a sticky rice basket (kratip)
+B(7.0,1.12,6.3,.5,.1,.26,'#3f3a35');B(7.0,1.18,6.3,.44,.02,.2,'#e9806e');for(let i=0;i<4;i++)B(6.84+i*.1,1.22,6.3,.03,.03,.3,'#a0522d');   // charcoal grill with skewers
+for(const dz of [-.12,.12])S(7.55,1.13,6.4+dz,.18,.05,.07,'#8a9aa6',8,4);   // two fish
+for(const dz of [-.15,.15])C(7.4,1.15,6.85+dz,.07,.05,.16,'#5a9a4e',8);   // vegetable bunches
+C(7.95,.9,6.0,.03,.03,1.8,'#8e7052',6);B(7.95,1.75,6.0,.06,.5,.6,'#f4e7c2');B(7.92,1.86,6.0,.02,.06,.46,'#c8434b');   // price board
 K.finish();
 // restaurant with outdoor tables, gift shop at the back
 K.building({x:7.6,z:-2.6,w:2.8,d:3.6,h:2.8,wall:'#f6e3c4',roof:'#b85c3c',face:-1,windows:3,door:'#8a5a3a'});B(5.9,2.5,-2.6,.05,.4,2.6,'#c8434b');
