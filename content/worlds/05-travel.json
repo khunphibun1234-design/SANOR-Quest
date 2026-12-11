@@ -108,6 +108,9 @@
   "hotel",
   "lostbag"
  ],
+ "bonus": [
+  "trip"
+ ],
  "missions": [
   {
    "id": "directions",
@@ -1278,6 +1281,596 @@
     {
      "en": "Thank you so much for your help!",
      "th": "ขอบคุณมาก ๆ ที่ช่วยนะคะ/ครับ"
+    }
+   ]
+  },
+  {
+   "id": "trip",
+   "type": "story",
+   "bonus": true,
+   "title": {
+    "en": "Ticket to Phibun",
+    "th": "ตั๋วไปพิบูลฯ"
+   },
+   "icon": "🎫",
+   "summary": {
+    "en": "Bonus: Alex wants to visit Phibun. Plan the trip from Bangkok: the night train to Ubon, a van to Phibun and a homestay by the Mun River.",
+    "th": "โบนัส: Alex อยากมาเที่ยวพิบูลฯ ช่วยวางแผนเดินทางจากกรุงเทพฯ นั่งรถไฟกลางคืนไปอุบลฯ ต่อรถตู้ไปพิบูลฯ และจองโฮมสเตย์ริมแม่น้ำมูล"
+   },
+   "stages": [
+    {
+     "id": "arrive",
+     "title": "Alex is in Bangkok",
+     "subtitle": "At the airport",
+     "th": "Alex มาถึงกรุงเทพฯ",
+     "target": "airport",
+     "go": "Go to the airport. Alex has just landed in Bangkok!",
+     "questions": [
+      "plan",
+      "welcome"
+     ]
+    },
+    {
+     "id": "choose",
+     "title": "Train or plane?",
+     "subtitle": "At the departures board",
+     "th": "รถไฟหรือเครื่องบิน",
+     "target": "board",
+     "go": "Go to the departures board. Compare the train and the plane.",
+     "questions": [
+      "faster",
+      "cheaper",
+      "sleep"
+     ]
+    },
+    {
+     "id": "tickets",
+     "title": "Buy the tickets",
+     "subtitle": "At the train station",
+     "th": "ซื้อตั๋ว",
+     "target": "station",
+     "go": "Go to the train station and buy two sleeper tickets.",
+     "questions": [
+      "leave",
+      "ticket"
+     ]
+    },
+    {
+     "id": "van",
+     "title": "From Ubon to Phibun",
+     "subtitle": "At the information desk",
+     "th": "จากอุบลฯ ไปพิบูลฯ",
+     "target": "info",
+     "go": "Go to the information desk. How do you get from Ubon to Phibun?",
+     "questions": [
+      "howget",
+      "van",
+      "howlong"
+     ]
+    },
+    {
+     "id": "stay",
+     "title": "A homestay by the river",
+     "subtitle": "At the hotel desk",
+     "th": "โฮมสเตย์ริมแม่น้ำมูล",
+     "target": "hotel",
+     "go": "Go to the hotel desk and book a homestay in Phibun.",
+     "questions": [
+      "room",
+      "river",
+      "total"
+     ]
+    },
+    {
+     "id": "card",
+     "title": "My travel plan",
+     "subtitle": "At the hotel desk",
+     "th": "แผนการเดินทางของฉัน",
+     "target": "hotel",
+     "go": "Write your travel plan for Alex.",
+     "questions": []
+    }
+   ],
+   "questions": {
+    "plan": {
+     "kind": "listen",
+     "speaker": "Alex",
+     "line": {
+      "en": "I'm in Bangkok now! I have one week in Thailand. I want to visit your hometown, Phibun Mangsahan. It's near Ubon Ratchathani. Can you help me?",
+      "th": "ตอนนี้ฉันอยู่กรุงเทพฯ แล้ว ฉันมีเวลาหนึ่งสัปดาห์ในประเทศไทย ฉันอยากไปเที่ยวบ้านเกิดของเธอ พิบูลมังสาหาร ซึ่งอยู่ใกล้อุบลราชธานี ช่วยฉันหน่อยได้ไหม"
+     },
+     "prompt": {
+      "en": "Listen to Alex. Where does Alex want to go?",
+      "th": "ฟัง Alex แล้วตอบว่า Alex อยากไปที่ไหน"
+     },
+     "hint": {
+      "en": "Listen for I want to visit …",
+      "th": "ฟังช่วงที่พูดว่า I want to visit …"
+     },
+     "why": {
+      "en": "Alex wants to visit Phibun Mangsahan, near Ubon Ratchathani. visit means go and see",
+      "th": "Alex อยากไปเที่ยวพิบูลมังสาหาร ใกล้อุบลราชธานี visit แปลว่า ไปเยี่ยม ไปเที่ยว"
+     },
+     "reply": {
+      "en": "Let's plan the trip together!"
+     },
+     "choices": [
+      {
+       "en": "Chiang Mai, in the north."
+      },
+      {
+       "en": "Pattaya, by the sea."
+      },
+      {
+       "en": "Phibun Mangsahan, near Ubon."
+      }
+     ],
+     "answer": 2
+    },
+    "welcome": {
+     "kind": "speak",
+     "speaker": "Alex",
+     "line": {
+      "en": "Say hello to Alex and offer to help.",
+      "th": "ทักทาย Alex และบอกว่าจะช่วย"
+     },
+     "prompt": {
+      "en": "Say it aloud.",
+      "th": "พูดออกเสียง"
+     },
+     "hint": {
+      "en": "Welcome to … I can …",
+      "th": "Welcome to … I can …"
+     },
+     "why": {
+      "en": "Welcome to Thailand! is a friendly way to greet a visitor",
+      "th": "Welcome to Thailand! เป็นคำทักทายผู้มาเยือนอย่างเป็นมิตร"
+     },
+     "reply": {
+      "en": "Alex smiles: Thank you! You are a great guide."
+     },
+     "target": {
+      "en": "Welcome to Thailand! I can help you.",
+      "th": "ยินดีต้อนรับสู่ประเทศไทย ฉันช่วยเธอได้"
+     }
+    },
+    "faster": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "Look at the board. The plane to Ubon takes about one hour. The night train takes about ten hours. Which is faster?",
+      "th": "ดูป้ายสิ เครื่องบินไปอุบลฯ ใช้เวลาประมาณหนึ่งชั่วโมง รถไฟกลางคืนใช้เวลาประมาณสิบชั่วโมง อะไรเร็วกว่ากัน"
+     },
+     "prompt": {
+      "en": "Answer Alex.",
+      "th": "ตอบ Alex"
+     },
+     "hint": {
+      "en": "One hour is less than ten hours.",
+      "th": "หนึ่งชั่วโมงน้อยกว่าสิบชั่วโมง"
+     },
+     "why": {
+      "en": "The plane is faster. fast becomes faster when we compare two things",
+      "th": "The plane is faster. แปลว่า เครื่องบินเร็วกว่า fast เติม er เป็น faster เมื่อเปรียบเทียบสองสิ่ง"
+     },
+     "reply": {
+      "en": "Fast, yes. But what about the price?"
+     },
+     "choices": [
+      {
+       "en": "The train is faster."
+      },
+      {
+       "en": "The plane is faster."
+      },
+      {
+       "en": "The plane is slower."
+      }
+     ],
+     "answer": 1
+    },
+    "cheaper": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "A sleeper ticket on the night train is about 700 baht. The plane ticket costs more. Which is cheaper?",
+      "th": "ตั๋วตู้นอนรถไฟกลางคืนประมาณ 700 บาท ตั๋วเครื่องบินแพงกว่า อะไรถูกกว่ากัน"
+     },
+     "prompt": {
+      "en": "Answer Alex.",
+      "th": "ตอบ Alex"
+     },
+     "hint": {
+      "en": "costs more means more expensive.",
+      "th": "costs more แปลว่า แพงกว่า"
+     },
+     "why": {
+      "en": "The train is cheaper. cheap becomes cheaper when we compare two things",
+      "th": "The train is cheaper. แปลว่า รถไฟถูกกว่า cheap เติม er เป็น cheaper"
+     },
+     "reply": {
+      "en": "Cheaper is good. I want to save money!"
+     },
+     "choices": [
+      {
+       "en": "The train is cheaper."
+      },
+      {
+       "en": "The plane is cheaper."
+      },
+      {
+       "en": "The train is more expensive."
+      }
+     ],
+     "answer": 0
+    },
+    "sleep": {
+     "kind": "order",
+     "speaker": "Alex",
+     "line": {
+      "en": "Ten hours on a train? Hmm… Why is the night train a good idea?",
+      "th": "สิบชั่วโมงบนรถไฟเลยเหรอ อืม ทำไมรถไฟกลางคืนถึงเป็นความคิดที่ดีล่ะ"
+     },
+     "prompt": {
+      "en": "Put the words in order.",
+      "th": "เรียงคำให้ถูกต้อง"
+     },
+     "hint": {
+      "en": "Start with We can …",
+      "th": "ขึ้นต้นด้วย We can …"
+     },
+     "why": {
+      "en": "We can sleep on the night train. can + verb tells what is possible",
+      "th": "We can sleep on the night train. แปลว่า เรานอนบนรถไฟกลางคืนได้ can + กริยา บอกว่าทำได้"
+     },
+     "reply": {
+      "en": "Great idea! Let's take the night train."
+     },
+     "tokens": [
+      "We",
+      "can",
+      "sleep",
+      "on",
+      "the",
+      "night",
+      "train."
+     ],
+     "answerText": {
+      "en": "We can sleep on the night train."
+     }
+    },
+    "leave": {
+     "kind": "listen",
+     "speaker": "Clerk",
+     "line": {
+      "en": "Train number 23 leaves Krung Thep Aphiwat at 9:05 in the evening. It arrives in Ubon at 6:40 in the morning.",
+      "th": "รถไฟขบวน 23 ออกจากสถานีกลางกรุงเทพอภิวัฒน์เวลา 21.05 น. ถึงอุบลฯ เวลา 06.40 น."
+     },
+     "prompt": {
+      "en": "Listen to the clerk. What time does the train leave?",
+      "th": "ฟังพนักงานขายตั๋ว รถไฟออกกี่โมง"
+     },
+     "hint": {
+      "en": "Listen for leaves … at …",
+      "th": "ฟังช่วงที่พูดว่า leaves … at …"
+     },
+     "why": {
+      "en": "The train leaves at 9:05 in the evening. leave means go away from a place",
+      "th": "รถไฟออกเวลา 21.05 น. leave แปลว่า ออกจากที่หนึ่ง ส่วน arrive แปลว่า มาถึง"
+     },
+     "reply": {
+      "en": "9:05 in the evening. Let's buy the tickets!"
+     },
+     "choices": [
+      {
+       "en": "At 6:40 in the morning."
+      },
+      {
+       "en": "At 9:05 in the evening."
+      },
+      {
+       "en": "At 9:50 at night."
+      }
+     ],
+     "answer": 1
+    },
+    "ticket": {
+     "kind": "speak",
+     "speaker": "Clerk",
+     "line": {
+      "en": "Hello! Where are you going?",
+      "th": "สวัสดีค่ะ จะเดินทางไปไหนคะ"
+     },
+     "prompt": {
+      "en": "Say it aloud.",
+      "th": "พูดออกเสียง"
+     },
+     "hint": {
+      "en": "Two … tickets to …, please.",
+      "th": "Two … tickets to …, please."
+     },
+     "why": {
+      "en": "Say the number, the kind of ticket and the place, then please",
+      "th": "บอกจำนวน ชนิดตั๋ว และปลายทาง แล้วลงท้ายด้วย please"
+     },
+     "reply": {
+      "en": "Here you are. Two sleeper tickets, 700 baht each."
+     },
+     "target": {
+      "en": "Two sleeper tickets to Ubon, please.",
+      "th": "ขอตั๋วตู้นอนไปอุบลฯ สองใบครับ/ค่ะ"
+     }
+    },
+    "howget": {
+     "kind": "order",
+     "speaker": "Alex",
+     "line": {
+      "en": "Tomorrow morning we arrive in Ubon. Then what? Ask the information desk.",
+      "th": "พรุ่งนี้เช้าเราถึงอุบลฯ แล้วจะไปต่ออย่างไร ลองถามที่จุดบริการข้อมูล"
+     },
+     "prompt": {
+      "en": "Put the words in order.",
+      "th": "เรียงคำให้ถูกต้อง"
+     },
+     "hint": {
+      "en": "Start with How do I …",
+      "th": "ขึ้นต้นด้วย How do I …"
+     },
+     "why": {
+      "en": "How do I get to Phibun? get to means arrive at a place",
+      "th": "How do I get to Phibun? แปลว่า ฉันจะไปพิบูลฯ ได้อย่างไร get to แปลว่า ไปถึง"
+     },
+     "reply": {
+      "en": "The officer smiles: Easy! Listen…"
+     },
+     "tokens": [
+      "How",
+      "do",
+      "I",
+      "get",
+      "to",
+      "Phibun?"
+     ],
+     "answerText": {
+      "en": "How do I get to Phibun?"
+     }
+    },
+    "van": {
+     "kind": "listen",
+     "speaker": "Officer",
+     "line": {
+      "en": "Take a van from the bus terminal in Ubon. The vans leave every hour. It takes about 45 minutes and it costs 60 baht.",
+      "th": "ขึ้นรถตู้ที่สถานีขนส่ง (บขส.) อุบลฯ รถตู้ออกทุกชั่วโมง ใช้เวลาประมาณ 45 นาที ค่ารถ 60 บาท"
+     },
+     "prompt": {
+      "en": "Listen to the officer. How much is the van?",
+      "th": "ฟังเจ้าหน้าที่ ค่ารถตู้เท่าไร"
+     },
+     "hint": {
+      "en": "Listen for it costs …",
+      "th": "ฟังช่วงที่พูดว่า it costs …"
+     },
+     "why": {
+      "en": "The van costs 60 baht. it costs … tells the price",
+      "th": "ค่ารถตู้ 60 บาท it costs … ใช้บอกราคา"
+     },
+     "reply": {
+      "en": "Only 60 baht? That is cheap!"
+     },
+     "choices": [
+      {
+       "en": "45 baht."
+      },
+      {
+       "en": "600 baht."
+      },
+      {
+       "en": "60 baht."
+      }
+     ],
+     "answer": 2
+    },
+    "howlong": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "And how long is the van ride to Phibun?",
+      "th": "แล้วนั่งรถตู้ไปพิบูลฯ นานแค่ไหน"
+     },
+     "prompt": {
+      "en": "Answer Alex.",
+      "th": "ตอบ Alex"
+     },
+     "hint": {
+      "en": "How long asks about time.",
+      "th": "How long ถามเรื่องระยะเวลา"
+     },
+     "why": {
+      "en": "It takes about 45 minutes. It takes + time answers How long",
+      "th": "It takes about 45 minutes. แปลว่า ใช้เวลาประมาณ 45 นาที ใช้ It takes + เวลา ตอบคำถาม How long"
+     },
+     "reply": {
+      "en": "Only 45 minutes. Phibun, here we come!"
+     },
+     "choices": [
+      {
+       "en": "It takes about 45 minutes."
+      },
+      {
+       "en": "It costs about 45 minutes."
+      },
+      {
+       "en": "It is 45 minutes old."
+      }
+     ],
+     "answer": 0
+    },
+    "room": {
+     "kind": "choice",
+     "speaker": "Clerk",
+     "line": {
+      "en": "Hello, Mun River Homestay. How can I help you?",
+      "th": "สวัสดีค่ะ โฮมสเตย์ริมมูลค่ะ มีอะไรให้ช่วยคะ"
+     },
+     "prompt": {
+      "en": "Book a room politely.",
+      "th": "จองห้องพักอย่างสุภาพ"
+     },
+     "hint": {
+      "en": "Use I'd like … , please.",
+      "th": "ใช้ I'd like … , please."
+     },
+     "why": {
+      "en": "I'd like a room for two nights, please. I'd like is a polite way to ask",
+      "th": "I'd like a room for two nights, please. แปลว่า ขอจองห้องสองคืน I'd like เป็นการขออย่างสุภาพ"
+     },
+     "reply": {
+      "en": "Of course! A room for two nights."
+     },
+     "choices": [
+      {
+       "en": "I want two nights eat."
+      },
+      {
+       "en": "I'd like a room for two nights, please."
+      },
+      {
+       "en": "Give me the river."
+      }
+     ],
+     "answer": 1
+    },
+    "river": {
+     "kind": "listen",
+     "speaker": "Clerk",
+     "line": {
+      "en": "Our homestay is next to the Mun River. In the morning you can watch the sunrise and eat breakfast by the water.",
+      "th": "โฮมสเตย์ของเราอยู่ติดแม่น้ำมูล ตอนเช้าดูพระอาทิตย์ขึ้นและกินอาหารเช้าริมน้ำได้"
+     },
+     "prompt": {
+      "en": "Listen. Where is the homestay?",
+      "th": "ฟังแล้วตอบว่าโฮมสเตย์อยู่ที่ไหน"
+     },
+     "hint": {
+      "en": "Listen for next to …",
+      "th": "ฟังช่วงที่พูดว่า next to …"
+     },
+     "why": {
+      "en": "The homestay is next to the Mun River. next to means very near",
+      "th": "โฮมสเตย์อยู่ติดแม่น้ำมูล next to แปลว่า ติดกับ ข้าง ๆ"
+     },
+     "reply": {
+      "en": "Breakfast by the river? I love it!"
+     },
+     "choices": [
+      {
+       "en": "Next to the airport."
+      },
+      {
+       "en": "In the middle of Bangkok."
+      },
+      {
+       "en": "Next to the Mun River."
+      }
+     ],
+     "answer": 2
+    },
+    "total": {
+     "kind": "speak",
+     "speaker": "Alex",
+     "line": {
+      "en": "Train 700 baht, van 60 baht. How much is the whole trip? Tell Alex.",
+      "th": "รถไฟ 700 บาท รถตู้ 60 บาท ทั้งทริปรวมเท่าไร บอก Alex"
+     },
+     "prompt": {
+      "en": "Say it aloud.",
+      "th": "พูดออกเสียง"
+     },
+     "hint": {
+      "en": "The whole trip costs …",
+      "th": "The whole trip costs …"
+     },
+     "why": {
+      "en": "700 + 60 = 760. the whole trip means all of the trip",
+      "th": "700 + 60 = 760 the whole trip แปลว่า การเดินทางทั้งหมด"
+     },
+     "reply": {
+      "en": "Alex says: Perfect! See you in Phibun!"
+     },
+     "target": {
+      "en": "The whole trip costs 760 baht.",
+      "th": "การเดินทางทั้งหมดใช้เงิน 760 บาท"
+     }
+    }
+   },
+   "card": {
+    "intro": {
+     "en": "Write a travel plan for Alex: 2 short sentences.",
+     "th": "เขียนแผนการเดินทางให้ Alex 2 ประโยคสั้น ๆ"
+    },
+    "fields": [
+     {
+      "id": "how",
+      "label": {
+       "en": "1. How will Alex travel to Phibun?",
+       "th": "1. Alex จะเดินทางไปพิบูลฯ อย่างไร"
+      },
+      "example": {
+       "en": "Alex will take the night train to Ubon and then a van."
+      },
+      "help": {
+       "en": "Use will take the … with a kind of transport. At least 5 words.",
+       "th": "ใช้ will take the … กับชื่อพาหนะ อย่างน้อย 5 คำ"
+      },
+      "rules": {
+       "minWords": 5,
+       "any": [
+        "\\b(train|plane|van|bus|car|boat|taxi|tuk-tuk)\\b"
+       ]
+      }
+     },
+     {
+      "id": "stay",
+      "label": {
+       "en": "2. Where will Alex stay? Why?",
+       "th": "2. Alex จะพักที่ไหน เพราะอะไร"
+      },
+      "example": {
+       "en": "Alex will stay at a homestay because it is next to the river."
+      },
+      "help": {
+       "en": "Use … because … At least 6 words.",
+       "th": "ใช้ … because … อย่างน้อย 6 คำ"
+      },
+      "rules": {
+       "minWords": 6,
+       "all": [
+        "\\bbecause\\b"
+       ]
+      }
+     }
+    ]
+   },
+   "speakPrompt": {
+    "en": "Listen, then say each line aloud to Alex.",
+    "th": "ฟังแล้วพูดออกเสียงทีละประโยคให้ Alex ฟัง"
+   },
+   "speaking": [
+    {
+     "en": "The plane is faster than the train.",
+     "th": "เครื่องบินเร็วกว่ารถไฟ"
+    },
+    {
+     "en": "Two sleeper tickets to Ubon, please.",
+     "th": "ขอตั๋วตู้นอนไปอุบลฯ สองใบ"
+    },
+    {
+     "en": "How do I get to Phibun?",
+     "th": "ฉันจะไปพิบูลฯ ได้อย่างไร"
+    },
+    {
+     "en": "See you in Phibun!",
+     "th": "แล้วเจอกันที่พิบูลฯ"
     }
    ]
   }
