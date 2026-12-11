@@ -6,3 +6,20 @@ body{background:#e4ebe0}
 .portrait.clerk::before{content:"💁"}.portrait.officer::before{content:"👮"}.portrait.engineer::before{content:"🧑‍🔧"}.portrait.mayor::before{content:"🧑‍💼"}.portrait.coach::before{content:"🏃"}.portrait.nurse::before{content:"🧑‍⚕️"}.portrait.ranger::before{content:"🧑‍🌾"}
 .portrait.grandma,.portrait.boatman,.portrait.vendor,.portrait.chef,.portrait.clerk,.portrait.officer,.portrait.engineer,.portrait.mayor,.portrait.coach,.portrait.nurse,.portrait.ranger{font-size:0;background:#e6def2}
 .portrait.grandma::before,.portrait.boatman::before,.portrait.vendor::before,.portrait.chef::before,.portrait.clerk::before,.portrait.officer::before,.portrait.engineer::before,.portrait.mayor::before,.portrait.coach::before,.portrait.nurse::before,.portrait.ranger::before{font-size:26px}
+/* Map 02 bonus "Morning News on School Radio": Auntie Noi, the news notepad and the ON AIR panel */
+.portrait.auntienoi{font-size:0;background:#f6e6c9}.portrait.auntienoi::before{content:"👩‍🍳";font-size:26px}
+.news-pad{position:fixed;right:18px;top:88px;z-index:6;width:206px;padding:12px 14px 10px;border-radius:14px 14px 18px 18px;background:repeating-linear-gradient(#fffdf4 0 21px,#dfe8f3 21px 22px);box-shadow:0 0 0 2px #e6c97f,0 14px 28px #0003;color:#294d43;font:600 12px/1.25 Outfit,'Noto Sans Thai',sans-serif;pointer-events:none;transform:rotate(1.2deg)}
+.news-pad>b{display:block;font-size:14px}.news-pad>small{display:block;margin:2px 0 6px;color:#6b7c72;font-weight:500}
+.news-pad ol{margin:0;padding:0;list-style:none;display:grid;gap:5px}.news-pad li{display:flex;gap:7px;align-items:center}
+.news-pad li>span{flex:none;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#e9ece4;font-size:11px}
+.news-pad li.got>span{background:#2f6b4c;color:#fff}.news-pad li em{font-style:normal;color:#8a978f;font-weight:500}
+.news-pad.onair{background:#1f2a2b;box-shadow:0 0 0 3px #c0392b,0 14px 30px #0005;color:#fff;text-align:center;transform:none}
+.np-air{display:inline-flex;align-items:center;gap:7px;padding:3px 12px;border-radius:99px;background:#c0392b;font-size:15px;letter-spacing:.12em}
+.np-air i{width:9px;height:9px;border-radius:50%;background:#fff;animation:np-blink 1s steps(2) infinite}
+.np-mic{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 6px;font-size:34px}
+.np-wave{display:flex;align-items:center;gap:3px;height:30px}.np-wave i{width:4px;height:30%;border-radius:3px;background:#f4d997;animation:np-wave .9s ease-in-out infinite}
+.np-wave i:nth-child(2){animation-delay:.15s}.np-wave i:nth-child(3){animation-delay:.3s}.np-wave i:nth-child(4){animation-delay:.45s}.np-wave i:nth-child(5){animation-delay:.6s}
+.news-pad.onair small{color:#c9d3cf;font-weight:500}
+@keyframes np-blink{50%{opacity:.2}}@keyframes np-wave{50%{height:100%}}
+@media(prefers-reduced-motion:reduce){.np-air i,.np-wave i{animation:none}.np-wave i{height:60%}}
+@media(max-width:700px){.news-pad{top:84px;right:8px;width:150px;padding:8px 9px 7px;font-size:10.5px;background:repeating-linear-gradient(#fffdf4 0 18px,#dfe8f3 18px 19px)}.news-pad>b{font-size:12px}.news-pad>small{margin-bottom:4px;font-size:10px}.news-pad ol{gap:3px}.news-pad li>span{width:16px;height:16px;font-size:9.5px}.np-mic{font-size:24px;margin:6px 0 4px}.np-air{font-size:12px}}

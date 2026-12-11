@@ -1527,6 +1527,551 @@
      "th": "โชคดีนะ Alex เธอทำได้!"
     }
    }
+  },
+  {
+   "id": "radio",
+   "type": "story",
+   "bonus": true,
+   "title": {
+    "en": "Morning News on School Radio",
+    "th": "ข่าวเช้าเสียงตามสาย"
+   },
+   "icon": "📢",
+   "summary": {
+    "en": "Bonus: collect four news stories around the school and read them on the school radio.",
+    "th": "โบนัส: เก็บข่าว 4 ข่าวรอบโรงเรียน แล้วอ่านออกอากาศทางเสียงตามสาย"
+   },
+   "stages": [
+    {
+     "id": "ask",
+     "title": "The teacher asks",
+     "subtitle": "At the school gate",
+     "th": "ครูขอให้อ่านข่าว",
+     "target": "gate",
+     "go": "Meet the teacher at the school gate.",
+     "questions": [
+      "radio",
+      "goodmorning"
+     ]
+    },
+    {
+     "id": "holiday",
+     "title": "News 1: A holiday",
+     "subtitle": "At the notice board",
+     "th": "ข่าวที่ 1: วันหยุด",
+     "target": "board",
+     "go": "Read the news on the notice board.",
+     "questions": [
+      "holiday",
+      "noschool"
+     ]
+    },
+    {
+     "id": "honest",
+     "title": "News 2: An honest student",
+     "subtitle": "At the canteen",
+     "th": "ข่าวที่ 2: นักเรียนดีเก็บเงินได้",
+     "target": "canteen",
+     "go": "Ask Auntie Noi for news at the canteen.",
+     "questions": [
+      "money",
+      "honest"
+     ]
+    },
+    {
+     "id": "sports",
+     "title": "News 3: Sports Day",
+     "subtitle": "At the gym",
+     "th": "ข่าวที่ 3: กีฬาสี",
+     "target": "gym",
+     "go": "Find Alex at the gym.",
+     "questions": [
+      "sportsday",
+      "colours"
+     ]
+    },
+    {
+     "id": "waikhru",
+     "title": "News 4: Wai Khru Day",
+     "subtitle": "In the classroom",
+     "th": "ข่าวที่ 4: วันไหว้ครู",
+     "target": "classroom",
+     "go": "Ask the teacher in the classroom.",
+     "questions": [
+      "waikhru",
+      "thanks"
+     ]
+    },
+    {
+     "id": "onair",
+     "title": "On air!",
+     "subtitle": "At the stage microphone",
+     "th": "ออกอากาศ",
+     "target": "stage",
+     "go": "Go to the microphone on the stage.",
+     "questions": [
+      "allfor",
+      "greatday"
+     ]
+    },
+    {
+     "id": "reflect",
+     "title": "One more news story",
+     "subtitle": "For tomorrow's show",
+     "th": "ข่าวสำหรับพรุ่งนี้",
+     "target": "library",
+     "go": "Go to the library to write tomorrow's news.",
+     "questions": []
+    }
+   ],
+   "questions": {
+    "radio": {
+     "kind": "choice",
+     "speaker": "Teacher",
+     "line": {
+      "en": "Good morning! Can you read the English news on the school radio today?",
+      "th": "สวัสดีตอนเช้าจ้ะ วันนี้ช่วยอ่านข่าวภาษาอังกฤษทางเสียงตามสายได้ไหม"
+     },
+     "prompt": {
+      "en": "The teacher asks you to read the news. Say yes.",
+      "th": "ครูขอให้คุณอ่านข่าว ตอบรับคำขอ"
+     },
+     "hint": {
+      "en": "She asks Can you …? A happy yes is I'd love to!",
+      "th": "ครูถามว่า Can you …? ตอบรับอย่างเต็มใจด้วย I'd love to!"
+     },
+     "why": {
+      "en": "Yes, I'd love to! is a happy way to say yes",
+      "th": "Yes, I'd love to! แปลว่า ได้เลย ยินดีมาก"
+     },
+     "reply": {
+      "en": "Wonderful! First, collect four pieces of news around the school."
+     },
+     "choices": [
+      {
+       "en": "No, I'm not hungry."
+      },
+      {
+       "en": "Yes, I'd love to!"
+      },
+      {
+       "en": "It's half past nine."
+      }
+     ],
+     "answer": 1
+    },
+    "goodmorning": {
+     "kind": "speak",
+     "speaker": "Teacher",
+     "line": {
+      "en": "Let's practise. Start the show with a big hello.",
+      "th": "มาซ้อมกัน เริ่มรายการด้วยคำทักทายเสียงดัง ๆ"
+     },
+     "prompt": {
+      "en": "Say it aloud like a radio presenter.",
+      "th": "พูดออกเสียงเหมือนผู้ประกาศวิทยุ"
+     },
+     "hint": {
+      "en": "Good morning, … everyone.",
+      "th": "Good morning, … everyone"
+     },
+     "why": {
+      "en": "Good morning, everyone! greets the whole school",
+      "th": "Good morning, everyone! ใช้ทักทายทุกคนในโรงเรียน"
+     },
+     "reply": {
+      "en": "Great voice! Now go to the notice board."
+     },
+     "target": {
+      "en": "Good morning, everyone!",
+      "th": "สวัสดีตอนเช้าทุกคน"
+     }
+    },
+    "holiday": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "Look at the notice! It says: No school next Monday. It is a holiday.",
+      "th": "ดูประกาศสิ เขียนว่า วันจันทร์หน้าไม่มีเรียน เป็นวันหยุด"
+     },
+     "prompt": {
+      "en": "Is there school next Monday?",
+      "th": "วันจันทร์หน้ามีเรียนไหม"
+     },
+     "hint": {
+      "en": "The notice says No school.",
+      "th": "ประกาศบอกว่า No school"
+     },
+     "why": {
+      "en": "No, there isn't. It's a holiday. answers a Is there …? question",
+      "th": "No, there isn't. It's a holiday. ใช้ตอบคำถาม Is there …?"
+     },
+     "reply": {
+      "en": "Yay! A long weekend!"
+     },
+     "choices": [
+      {
+       "en": "Yes, there is."
+      },
+      {
+       "en": "It's on Friday."
+      },
+      {
+       "en": "No, there isn't. It's a holiday."
+      }
+     ],
+     "answer": 2
+    },
+    "noschool": {
+     "kind": "speak",
+     "speaker": "Alex",
+     "line": {
+      "en": "How can you tell everyone on the radio?",
+      "th": "จะบอกทุกคนทางเสียงตามสายว่าอย่างไร"
+     },
+     "prompt": {
+      "en": "Say the news aloud.",
+      "th": "พูดข่าวนี้ออกเสียง"
+     },
+     "hint": {
+      "en": "There is no school …",
+      "th": "There is no school …"
+     },
+     "why": {
+      "en": "There is no school next Monday. tells everyone about the holiday",
+      "th": "There is no school next Monday. แปลว่า วันจันทร์หน้าไม่มีเรียน"
+     },
+     "reply": {
+      "en": "Perfect! That's news number one."
+     },
+     "target": {
+      "en": "There is no school next Monday.",
+      "th": "วันจันทร์หน้าไม่มีเรียน"
+     }
+    },
+    "money": {
+     "kind": "listen",
+     "speaker": "Auntie Noi",
+     "line": {
+      "en": "Fah in Grade 8 found five hundred baht here at the canteen. She gave it to the teacher!",
+      "th": "น้องฟ้า ม.2 เก็บเงินได้ห้าร้อยบาทที่โรงอาหาร แล้วนำไปส่งคืนครูด้วยนะ"
+     },
+     "prompt": {
+      "en": "Listen to Auntie Noi. How much money did Fah find?",
+      "th": "ฟังป้าน้อย ฟ้าเก็บเงินได้เท่าไร"
+     },
+     "hint": {
+      "en": "Listen for the number before baht.",
+      "th": "ฟังตัวเลขก่อนคำว่า baht"
+     },
+     "why": {
+      "en": "Five hundred baht is 500 baht",
+      "th": "Five hundred baht คือ 500 บาท"
+     },
+     "reply": {
+      "en": "Yes, five hundred baht! She's a good girl."
+     },
+     "choices": [
+      {
+       "en": "50 baht"
+      },
+      {
+       "en": "500 baht"
+      },
+      {
+       "en": "5 baht"
+      }
+     ],
+     "answer": 1
+    },
+    "honest": {
+     "kind": "order",
+     "speaker": "Auntie Noi",
+     "line": {
+      "en": "What a good girl! What can we say about her on the radio?",
+      "th": "เด็กดีจริง ๆ จะพูดถึงเธอทางเสียงตามสายว่าอย่างไรดี"
+     },
+     "prompt": {
+      "en": "Put the words in order.",
+      "th": "เรียงคำให้ถูกต้อง"
+     },
+     "hint": {
+      "en": "Start with Fah is …",
+      "th": "ขึ้นต้นด้วย Fah is …"
+     },
+     "why": {
+      "en": "Fah is an honest student. honest means she tells the truth and gives back what is not hers",
+      "th": "Fah is an honest student. honest แปลว่า ซื่อสัตย์"
+     },
+     "reply": {
+      "en": "Yes! Everyone should hear this good news."
+     },
+     "tokens": [
+      "Fah",
+      "is",
+      "an",
+      "honest",
+      "student."
+     ],
+     "answerText": {
+      "en": "Fah is an honest student."
+     }
+    },
+    "sportsday": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "Sports Day is on Friday! I'm on the blue team. We have a big parade.",
+      "th": "กีฬาสีวันศุกร์นี้ ฉันอยู่สีฟ้า มีขบวนพาเหรดใหญ่ด้วย"
+     },
+     "prompt": {
+      "en": "When is Sports Day?",
+      "th": "กีฬาสีวันไหน"
+     },
+     "hint": {
+      "en": "Alex said the day first.",
+      "th": "Alex พูดชื่อวันไว้ตอนแรก"
+     },
+     "why": {
+      "en": "On Friday. answers a When …? question with a day",
+      "th": "On Friday. ใช้ตอบคำถาม When …? ด้วยชื่อวัน"
+     },
+     "reply": {
+      "en": "Right! I can't wait."
+     },
+     "choices": [
+      {
+       "en": "On Monday."
+      },
+      {
+       "en": "On Friday."
+      },
+      {
+       "en": "At the canteen."
+      }
+     ],
+     "answer": 1
+    },
+    "colours": {
+     "kind": "speak",
+     "speaker": "Alex",
+     "line": {
+      "en": "What should everyone wear on Sports Day?",
+      "th": "วันกีฬาสีทุกคนควรใส่อะไร"
+     },
+     "prompt": {
+      "en": "Say the news aloud.",
+      "th": "พูดข่าวนี้ออกเสียง"
+     },
+     "hint": {
+      "en": "Wear your team …",
+      "th": "Wear your team …"
+     },
+     "why": {
+      "en": "Wear your team colour! tells students what to wear",
+      "th": "Wear your team colour! แปลว่า ใส่เสื้อสีของทีมตัวเองนะ"
+     },
+     "reply": {
+      "en": "Go, blue team! That's news number three."
+     },
+     "target": {
+      "en": "Sports Day is on Friday. Wear your team colour!",
+      "th": "กีฬาสีวันศุกร์ ใส่เสื้อสีของทีมตัวเองนะ"
+     }
+    },
+    "waikhru": {
+     "kind": "choice",
+     "speaker": "Teacher",
+     "line": {
+      "en": "Wai Khru Day is on Thursday. Each class makes a flower tray for the teachers.",
+      "th": "วันไหว้ครูคือวันพฤหัสบดี แต่ละห้องจะทำพานดอกไม้ไหว้ครู"
+     },
+     "prompt": {
+      "en": "What does each class make?",
+      "th": "แต่ละห้องทำอะไร"
+     },
+     "hint": {
+      "en": "Listen for makes a …",
+      "th": "ฟังคำว่า makes a …"
+     },
+     "why": {
+      "en": "A flower tray. is a phan, made with flowers for Wai Khru Day",
+      "th": "A flower tray. คือพานดอกไม้ไหว้ครู"
+     },
+     "reply": {
+      "en": "Yes. Our class will make a beautiful one."
+     },
+     "choices": [
+      {
+       "en": "A birthday cake."
+      },
+      {
+       "en": "A football team."
+      },
+      {
+       "en": "A flower tray."
+      }
+     ],
+     "answer": 2
+    },
+    "thanks": {
+     "kind": "speak",
+     "speaker": "Teacher",
+     "line": {
+      "en": "Why do we have Wai Khru Day?",
+      "th": "ทำไมเราจึงมีวันไหว้ครู"
+     },
+     "prompt": {
+      "en": "Say it aloud.",
+      "th": "พูดออกเสียง"
+     },
+     "hint": {
+      "en": "We thank our …",
+      "th": "We thank our …"
+     },
+     "why": {
+      "en": "On Wai Khru Day, we thank our teachers. explains the day",
+      "th": "On Wai Khru Day, we thank our teachers. แปลว่า ในวันไหว้ครู เราขอบคุณครูของเรา"
+     },
+     "reply": {
+      "en": "Thank you! Now go to the stage. The microphone is ready."
+     },
+     "target": {
+      "en": "On Wai Khru Day, we thank our teachers.",
+      "th": "ในวันไหว้ครู เราขอบคุณครูของเรา"
+     }
+    },
+    "allfor": {
+     "kind": "order",
+     "speaker": "Teacher",
+     "line": {
+      "en": "You're on air! You read all four news stories. Now finish the show.",
+      "th": "ออกอากาศแล้ว อ่านข่าวครบสี่ข่าวแล้ว ปิดรายการได้เลย"
+     },
+     "prompt": {
+      "en": "Put the words in order.",
+      "th": "เรียงคำให้ถูกต้อง"
+     },
+     "hint": {
+      "en": "Start with That's …",
+      "th": "ขึ้นต้นด้วย That's …"
+     },
+     "why": {
+      "en": "That's all for today. ends a show",
+      "th": "That's all for today. แปลว่า วันนี้มีเท่านี้"
+     },
+     "reply": {
+      "en": "Lovely. One more line!"
+     },
+     "tokens": [
+      "That's",
+      "all",
+      "for",
+      "today."
+     ],
+     "answerText": {
+      "en": "That's all for today."
+     }
+    },
+    "greatday": {
+     "kind": "speak",
+     "speaker": "Teacher",
+     "line": {
+      "en": "Say goodbye to the whole school!",
+      "th": "กล่าวลาทุกคนในโรงเรียน"
+     },
+     "prompt": {
+      "en": "Say it aloud into the microphone.",
+      "th": "พูดออกเสียงใส่ไมโครโฟน"
+     },
+     "hint": {
+      "en": "Have a great …",
+      "th": "Have a great …"
+     },
+     "why": {
+      "en": "Have a great day! is a friendly goodbye",
+      "th": "Have a great day! แปลว่า ขอให้เป็นวันที่ดีนะ"
+     },
+     "reply": {
+      "en": "Bravo! The whole school heard your news!"
+     },
+     "target": {
+      "en": "Have a great day!",
+      "th": "ขอให้เป็นวันที่ดีนะ"
+     }
+    }
+   },
+   "card": {
+    "intro": {
+     "en": "Write one more news story for tomorrow's show: 2 short sentences.",
+     "th": "เขียนข่าวอีก 1 ข่าวสำหรับรายการพรุ่งนี้ 2 ประโยคสั้น ๆ"
+    },
+    "fields": [
+     {
+      "id": "news",
+      "label": {
+       "en": "1. What is the news?",
+       "th": "1. ข่าวคืออะไร"
+      },
+      "example": {
+       "en": "The library has new English books."
+      },
+      "help": {
+       "en": "Use is, has, will, won or found. At least 4 words.",
+       "th": "ใช้ is, has, will, won หรือ found อย่างน้อย 4 คำ"
+      },
+      "rules": {
+       "minWords": 4,
+       "any": [
+        "\\b(is|are|has|have|will|won|found|gave|makes?|opens?|closes?|plays?)\\b"
+       ]
+      }
+     },
+     {
+      "id": "when",
+      "label": {
+       "en": "2. When is it?",
+       "th": "2. เมื่อไร"
+      },
+      "example": {
+       "en": "It is on Wednesday."
+      },
+      "help": {
+       "en": "Use a day or a time, like on Wednesday or at 4 o'clock. At least 4 words.",
+       "th": "ใช้ชื่อวันหรือเวลา เช่น on Wednesday หรือ at 4 o'clock อย่างน้อย 4 คำ"
+      },
+      "rules": {
+       "minWords": 4,
+       "any": [
+        "\\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|today|tomorrow|next|morning|afternoon|o'clock|week)\\b",
+        "\\bat \\d"
+       ]
+      }
+     }
+    ]
+   },
+   "speakPrompt": {
+    "en": "Listen, then read each line aloud like a radio presenter.",
+    "th": "ฟังแล้วอ่านออกเสียงทีละประโยคเหมือนผู้ประกาศวิทยุ"
+   },
+   "speaking": [
+    {
+     "en": "Good morning, everyone!",
+     "th": "สวัสดีตอนเช้าทุกคน"
+    },
+    {
+     "en": "There is no school next Monday.",
+     "th": "วันจันทร์หน้าไม่มีเรียน"
+    },
+    {
+     "en": "Fah is an honest student.",
+     "th": "ฟ้าเป็นนักเรียนที่ซื่อสัตย์"
+    },
+    {
+     "en": "Have a great day!",
+     "th": "ขอให้เป็นวันที่ดีนะ"
+    }
+   ]
   }
  ],
  "places": {
@@ -1655,5 +2200,8 @@
   "timetable",
   "tour",
   "club"
+ ],
+ "bonus": [
+  "radio"
  ]
 }

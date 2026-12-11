@@ -23,10 +23,21 @@ test('Map 01 bonus: Video Call Home Tour (locked until the 3 main missions, spea
   await expect(page.locator('#nextMission')).toBeHidden();
   expect(await page.evaluate(()=>SanorProfile.activity('01','videocall').done)).toBe(true);
   expect(errors).toEqual([]);});
+test('Map 02 bonus: Morning News on School Radio (news notepad, Auntie Noi, ON AIR)',async({page})=>{test.setTimeout(MISSION_TIMEOUT);const errors=watch(page);
+  await page.goto('/school/?quality=low&speed=4');await page.evaluate(()=>{localStorage.clear();for(const m of ['timetable','tour','club'])SanorProfile.record('02',m,{xp:300,done:true});});
+  await page.goto('/school/?quality=low&speed=4&mission=radio');
+  await expect(page.locator('#missionTitle')).toHaveText('Morning News on School Radio');await expect(page.locator('#missionNumber')).toHaveText('BONUS MISSION');
+  await page.fill('#playerName','Ploy');await page.click('#startBtn');
+  await expect(page.locator('#newsPad')).toContainText('0 / 4');
+  await playMission(page,{card:{news:'The library has new English books.',when:'It is on Wednesday.'}});
+  await expect(page.locator('#reportContent')).toContainText('340 XP');               // 12 questions × 20 + 100
+  await expect(page.locator('#newsPad')).toBeHidden();
+  expect(await page.evaluate(()=>SanorProfile.activity('02','radio').done)).toBe(true);
+  expect(errors).toEqual([]);});
 for(const [id,card,next] of [
   ['timetable',{time:'English is at half past nine.',favourite:'My favourite lesson is music.'},'Show Your Friend Around'],
   ['tour',{place:'This is our library.',like:'I like the music club.',invite:"Let's go to the canteen."},'Join the Music Club'],
-  ['club',{event:'The Music Club Concert',when:'It is on Friday at the stage.',invite:'Please come and listen to Alex!'},null]]){
+  ['club',{event:'The Music Club Concert',when:'It is on Friday at the stage.',invite:'Please come and listen to Alex!'},'Morning News on School Radio']]){
   test(`Map 02 3D mission: ${id}`,async({page})=>{test.setTimeout(MISSION_TIMEOUT);const errors=watch(page);
     await page.goto('/school/?quality=low&speed=4');const before={timetable:[],tour:['timetable'],club:['timetable','tour']}[id];
     await page.evaluate(([b])=>{localStorage.clear();for(const x of b)SanorProfile.record('02',x,{xp:300,done:true});},[before]);
