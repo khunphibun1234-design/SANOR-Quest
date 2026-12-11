@@ -31,7 +31,17 @@ K.solid(0,-6.7,5,2.4);K.bench(-2.8,-3.6,0);K.bench(2.8,-3.6,0);
 for(const x of [-1.0,1.0])C(x,.9,6.6,.06,.06,1.8,'#8e7052',8);B(0,1.5,6.6,2.4,1.0,.1,'#356f53');
 for(const z of [6.54,6.66])for(const [i,c] of ['#d9534f','#8fd3c7','#e0a64b','#b98bd1','#f2c14e'].entries())B(-.88+i*.44,1.5,z,.32,.32,.02,c);K.solid(0,6.6,2.6,.4);
 for(const x of [-2.3,2.3]){C(x,1.6,7.9,.12,.12,3.2,'#b98bd1',10);K.solid(x,7.9,.4,.4);}B(0,3.3,7.9,5,.5,.2,'#f2c14e');B(0,3.3,7.79,4.2,.3,.02,'#d9534f');
-K.lamp(-3.2,1.0);K.lamp(3.2,1.0);K.planter(-3.4,6.4,'#e9a6c0');K.planter(3.4,6.4,'#7aa66e');K.tree(-8.4,-.4,.75);K.tree(8.4,-.4,.75,'#6fa66a');
+// hometown heroes (bonus): Uncle Boon's fishing boat with a net (west, middle), Auntie Bua's silk loom with pha kab bua cloth
+// (east, middle) and Yai Taeng's som tam stall with a big mortar (back, west of the stage)
+B(-6.8,.22,.6,2.6,.3,.7,'#7a4a2a');B(-6.8,.38,.6,2.6,.04,.76,'#e0a64b');B(-5.4,.5,.6,.3,.16,.5,'#e8bd4a');   // long boat on the bank
+C(-7.4,.62,.6,.05,.32,.5,'#9a8a6a',10);S(-6.4,.5,.6,.2,.12,.2,'#b9a27a',8,4);for(const dz of [-.12,.12])S(-6.1,.48,.6+dz,.16,.05,.07,'#8a9aa6',8,4);   // net, fish basket and fish
+K.solid(-6.8,.6,2.8,1.0);
+for(const x of [6.1,7.5])for(const z of [.1,1.1])C(x,.8,z,.05,.05,1.6,'#8e6a4c',6);B(6.8,1.6,.1,1.5,.08,.08,'#8e6a4c');B(6.8,1.6,1.1,1.5,.08,.08,'#8e6a4c');   // loom frame
+for(const [i,c] of ['#7a2f5c','#e0a64b','#3f78b5','#7a2f5c','#e0a64b','#3f78b5'].entries())B(6.3+i*.2,.95,.6,.16,.02,.95,c);   // pha kab bua stripes on the loom
+B(6.8,.72,.6,1.4,.06,1.0,'#a0703f');B(8.0,.9,.6,.04,.9,.7,'#7a2f5c');B(7.98,.9,.6,.02,.7,.5,'#e0a64b');K.solid(6.8,.6,1.8,1.4);   // a finished cloth hanging up
+K.stall({x:-4.0,z:-7.4,w:1.6,d:1.0,awning:['#7aa66e','#f6f3ea'],goods:['#9fd07a','#e9806e','#f2c14e']});
+C(-4.5,1.2,-7.2,.2,.14,.26,'#8a6a4c',10);C(-4.5,1.36,-7.2,.03,.03,.36,'#c9a66b',6);   // som tam mortar and pestle
+K.lamp(-3.2,1.0);K.lamp(3.2,1.0);K.planter(-3.4,6.4,'#e9a6c0');K.planter(3.4,6.4,'#7aa66e');K.tree(-8.6,-1.6,.7);K.tree(8.6,-1.6,.7,'#6fa66a');
 K.finish();
 const bunting=K.bunting(-2.3,2.3,2.9,7.95);
 // ---- words change the world: visitors arrive, a star appears over the map, a finished painting, the stage lights up ----

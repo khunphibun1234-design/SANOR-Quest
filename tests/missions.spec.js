@@ -78,6 +78,17 @@ test("Map 06 bonus: Grandma's Market Stall (customers, cash box)",async({page})=
   await expect(page.locator('#cashBox')).toBeHidden();
   expect(await page.evaluate(()=>SanorProfile.activity('04','stall').done)).toBe(true);
   expect(errors).toEqual([]);});
+test('Map 07 bonus: Hometown Heroes (podcast, hero cards)',async({page})=>{test.setTimeout(MISSION_TIMEOUT);const errors=watch(page);
+  await page.goto('/jobs/?quality=low&speed=4');await page.evaluate(()=>{localStorage.clear();for(const m of ['jobs','skills','dream'])SanorProfile.record('08',m,{xp:300,done:true});});
+  await page.goto('/jobs/?quality=low&speed=4&mission=heroes');
+  await expect(page.locator('#missionTitle')).toHaveText('Hometown Heroes');await expect(page.locator('#missionNumber')).toHaveText('BONUS MISSION');
+  await page.fill('#playerName','Ploy');await page.click('#startBtn');
+  await expect(page.locator('#heroCards')).toContainText('Heroes met: 0 / 3');
+  await playMission(page,{card:{hero:'Uncle Boon catches fish every day.',dream:"I'd like to be a nurse because I like helping people."}});
+  await expect(page.locator('#reportContent')).toContainText('360 XP');               // 13 questions × 20 + 100
+  await expect(page.locator('#heroCards')).toBeHidden();
+  expect(await page.evaluate(()=>SanorProfile.activity('08','heroes').done)).toBe(true);
+  expect(errors).toEqual([]);});
 for(const [id,card,next] of [
   ['timetable',{time:'English is at half past nine.',favourite:'My favourite lesson is music.'},'Show Your Friend Around'],
   ['tour',{place:'This is our library.',like:'I like the music club.',invite:"Let's go to the canteen."},'Join the Music Club'],

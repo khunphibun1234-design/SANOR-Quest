@@ -11,7 +11,7 @@ for(const [slug,no,title] of MAPS)test(`Map ${no} cover shows the world, its goa
   expect(await card.locator('.map-hero img').evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
   await expect(card.locator('.map-goal')).not.toBeEmpty();
   await expect(card.locator('.mission-option:not(.bonus)')).toHaveCount(3);
-  if(['home','school','sports','phibun','festivals','market'].includes(slug))await expect(card.locator('.mission-option.bonus')).toBeDisabled();   // bonus: shown, locked until the 3 main missions
+  if(['home','school','sports','phibun','festivals','market','jobs'].includes(slug))await expect(card.locator('.mission-option.bonus')).toBeDisabled();   // bonus: shown, locked until the 3 main missions
   await expect(card.locator('.mission-option .mo-icon').first()).not.toBeEmpty();
   await expect(card.locator('#missionCount')).toHaveText('0 of 3 completed');
   await expect(card.locator('#startBtn')).toHaveText('Start mission 1 →');

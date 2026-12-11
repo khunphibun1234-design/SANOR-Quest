@@ -101,12 +101,60 @@
     0,
     -3.6
    ]
+  },
+  "boat": {
+   "name": "Uncle Boon's boat",
+   "en": "Fisherman",
+   "th": "เรือของลุงบุญ",
+   "icon": "🎣",
+   "pos": [
+    -6.8,
+    2.6,
+    0.6
+   ],
+   "approach": [
+    -4.8,
+    0.4
+   ]
+  },
+  "loom": {
+   "name": "Auntie Bua's loom",
+   "en": "Weaver",
+   "th": "กี่ทอผ้าของป้าบัว",
+   "icon": "🧵",
+   "pos": [
+    6.8,
+    2.8,
+    0.6
+   ],
+   "approach": [
+    4.8,
+    0.4
+   ]
+  },
+  "somtam": {
+   "name": "Yai Taeng's som tam",
+   "en": "Som tam",
+   "th": "ร้านส้มตำยายแตง",
+   "icon": "🥗",
+   "pos": [
+    -4.0,
+    1.4,
+    -7.4
+   ],
+   "approach": [
+    -4.0,
+    -5.4
+   ]
   }
  },
  "missionOrder": [
   "jobs",
   "skills",
   "dream"
+ ],
+ "bonus": [
+  "heroes"
  ],
  "missions": [
   {
@@ -1209,6 +1257,581 @@
     {
      "en": "Thank you for listening.",
      "th": "ขอบคุณที่ตั้งใจฟัง"
+    }
+   ]
+  },
+  {
+   "id": "heroes",
+   "type": "story",
+   "bonus": true,
+   "title": {
+    "en": "Hometown Heroes",
+    "th": "ฮีโร่บ้านเรา"
+   },
+   "icon": "🎙️",
+   "summary": {
+    "en": "Bonus: make a school podcast. Interview three people who work in Phibun: a fisherman, a silk weaver and a som tam seller.",
+    "th": "โบนัส: ทำพอดแคสต์ของโรงเรียน สัมภาษณ์คนทำงานในพิบูลฯ 3 คน ชาวประมง ช่างทอผ้าไหม และแม่ค้าส้มตำ"
+   },
+   "stages": [
+    {
+     "id": "onair",
+     "title": "On air!",
+     "subtitle": "On the talk stage",
+     "th": "เริ่มรายการ",
+     "target": "stage",
+     "go": "Go to the talk stage. The podcast starts!",
+     "questions": [
+      "questions",
+      "welcome"
+     ]
+    },
+    {
+     "id": "boon",
+     "title": "The fisherman",
+     "subtitle": "At the fishing boat",
+     "th": "ชาวประมงแม่น้ำมูล",
+     "target": "boat",
+     "go": "Go to Uncle Boon's boat.",
+     "questions": [
+      "ask1",
+      "early",
+      "strong"
+     ]
+    },
+    {
+     "id": "bua",
+     "title": "The silk weaver",
+     "subtitle": "At the silk loom",
+     "th": "ช่างทอผ้าไหม",
+     "target": "loom",
+     "go": "Go to Auntie Bua's loom.",
+     "questions": [
+      "like",
+      "because",
+      "takes"
+     ]
+    },
+    {
+     "id": "taeng",
+     "title": "The som tam seller",
+     "subtitle": "At the som tam stall",
+     "th": "แม่ค้าส้มตำ",
+     "target": "somtam",
+     "go": "Go to Yai Taeng's som tam stall.",
+     "questions": [
+      "hello",
+      "plates",
+      "she"
+     ]
+    },
+    {
+     "id": "outro",
+     "title": "End of the show",
+     "subtitle": "On the talk stage",
+     "th": "ปิดรายการ",
+     "target": "stage",
+     "go": "Go back to the talk stage.",
+     "questions": [
+      "thanks",
+      "dream"
+     ]
+    },
+    {
+     "id": "card",
+     "title": "My hero card",
+     "subtitle": "On the talk stage",
+     "th": "การ์ดฮีโร่ของฉัน",
+     "target": "stage",
+     "go": "Write your hero card.",
+     "questions": []
+    }
+   ],
+   "questions": {
+    "questions": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "Our school podcast is called Hometown Heroes. We will interview people who work in Phibun. Which is a good interview question?",
+      "th": "พอดแคสต์ของโรงเรียนเราชื่อ Hometown Heroes เราจะสัมภาษณ์คนที่ทำงานในพิบูลฯ คำถามข้อไหนใช้สัมภาษณ์ได้ถูกต้อง"
+     },
+     "prompt": {
+      "en": "Choose the correct question.",
+      "th": "เลือกคำถามที่ถูกต้อง"
+     },
+     "hint": {
+      "en": "What time + do you + verb …?",
+      "th": "What time + do you + กริยา …?"
+     },
+     "why": {
+      "en": "What time do you start work? A question with you needs do",
+      "th": "What time do you start work? คำถามกับ you ต้องใช้ do"
+     },
+     "reply": {
+      "en": "Great question! Write it down."
+     },
+     "choices": [
+      {
+       "en": "What time do you start work?"
+      },
+      {
+       "en": "What time you start work?"
+      },
+      {
+       "en": "What time does you start work?"
+      }
+     ],
+     "answer": 0
+    },
+    "welcome": {
+     "kind": "speak",
+     "speaker": "Alex",
+     "line": {
+      "en": "The red light is on. We're on air! Start the show.",
+      "th": "ไฟแดงติดแล้ว ออกอากาศแล้ว เริ่มรายการเลย"
+     },
+     "prompt": {
+      "en": "Say it into the microphone.",
+      "th": "พูดใส่ไมโครโฟน"
+     },
+     "hint": {
+      "en": "Welcome to Hometown Heroes! Today we …",
+      "th": "Welcome to Hometown Heroes! Today we …"
+     },
+     "why": {
+      "en": "Welcome to … starts a show",
+      "th": "Welcome to … ใช้เปิดรายการ"
+     },
+     "reply": {
+      "en": "Great start! Our first hero is by the river."
+     },
+     "target": {
+      "en": "Welcome to Hometown Heroes! Today we meet people who work in Phibun.",
+      "th": "ยินดีต้อนรับสู่รายการ Hometown Heroes วันนี้เราจะไปพบคนที่ทำงานในพิบูลฯ"
+     }
+    },
+    "ask1": {
+     "kind": "speak",
+     "speaker": "Alex",
+     "line": {
+      "en": "This is Uncle Boon. He is a fisherman on the Mun River. Ask him your first question!",
+      "th": "นี่คือลุงบุญ เป็นชาวประมงแม่น้ำมูล ถามคำถามแรกเลย"
+     },
+     "prompt": {
+      "en": "Say it into the microphone.",
+      "th": "พูดใส่ไมโครโฟน"
+     },
+     "hint": {
+      "en": "Uncle Boon, what time do you …?",
+      "th": "Uncle Boon, what time do you …?"
+     },
+     "why": {
+      "en": "What time do you get up? asks about a daily routine",
+      "th": "What time do you get up? ใช้ถามกิจวัตรประจำวัน"
+     },
+     "reply": {
+      "en": "Uncle Boon laughs: Very early!"
+     },
+     "target": {
+      "en": "Uncle Boon, what time do you get up?",
+      "th": "ลุงบุญครับ/คะ ลุงตื่นกี่โมง"
+     }
+    },
+    "early": {
+     "kind": "listen",
+     "speaker": "Uncle Boon",
+     "line": {
+      "en": "I get up at four o'clock every morning. Then I go out on the Mun River in my boat and I catch fish with a big net. I sell the fish at the morning market.",
+      "th": "ลุงตื่นตีสี่ทุกเช้า แล้วก็ออกเรือไปแม่น้ำมูล จับปลาด้วยแหผืนใหญ่ แล้วเอาปลาไปขายที่ตลาดเช้า"
+     },
+     "prompt": {
+      "en": "Listen. What time does Uncle Boon get up?",
+      "th": "ฟังแล้วตอบว่าลุงบุญตื่นกี่โมง"
+     },
+     "hint": {
+      "en": "Listen for I get up at …",
+      "th": "ฟังช่วงที่พูดว่า I get up at …"
+     },
+     "why": {
+      "en": "He gets up at four o'clock every morning",
+      "th": "ลุงบุญตื่นตีสี่ทุกเช้า"
+     },
+     "reply": {
+      "en": "Four o'clock! That is so early!"
+     },
+     "choices": [
+      {
+       "en": "At four o'clock."
+      },
+      {
+       "en": "At seven o'clock."
+      },
+      {
+       "en": "At ten o'clock."
+      }
+     ],
+     "answer": 0
+    },
+    "strong": {
+     "kind": "order",
+     "speaker": "Uncle Boon",
+     "line": {
+      "en": "Fishing is hard work. The boat is heavy and the water is fast. What do you need to be a fisherman?",
+      "th": "การหาปลาเป็นงานหนัก เรือหนักและน้ำไหลแรง เป็นชาวประมงต้องเป็นคนแบบไหน"
+     },
+     "prompt": {
+      "en": "Put the words in order.",
+      "th": "เรียงคำให้ถูกต้อง"
+     },
+     "hint": {
+      "en": "Start with You need to be …",
+      "th": "ขึ้นต้นด้วย You need to be …"
+     },
+     "why": {
+      "en": "You need to be strong and careful. need to be + adjective tells the skills for a job",
+      "th": "You need to be strong and careful. แปลว่า ต้องแข็งแรงและระมัดระวัง need to be + คำคุณศัพท์ บอกคุณสมบัติของอาชีพ"
+     },
+     "reply": {
+      "en": "That's right. Strong and careful!"
+     },
+     "tokens": [
+      "You",
+      "need",
+      "to",
+      "be",
+      "strong",
+      "and",
+      "careful."
+     ],
+     "answerText": {
+      "en": "You need to be strong and careful."
+     }
+    },
+    "like": {
+     "kind": "speak",
+     "speaker": "Alex",
+     "line": {
+      "en": "Our next hero is Auntie Bua. She is a silk weaver. Ask her if she likes her job!",
+      "th": "ฮีโร่คนต่อไปคือป้าบัว เป็นช่างทอผ้าไหม ถามป้าว่าชอบงานของตัวเองไหม"
+     },
+     "prompt": {
+      "en": "Say it into the microphone.",
+      "th": "พูดใส่ไมโครโฟน"
+     },
+     "hint": {
+      "en": "Do you like your job, …?",
+      "th": "Do you like your job, …?"
+     },
+     "why": {
+      "en": "Do you like …? asks about feelings",
+      "th": "Do you like …? ใช้ถามความรู้สึก"
+     },
+     "reply": {
+      "en": "Auntie Bua smiles: Oh yes, I love it!"
+     },
+     "target": {
+      "en": "Do you like your job, Auntie Bua?",
+      "th": "ป้าบัวชอบงานของป้าไหมคะ/ครับ"
+     }
+    },
+    "because": {
+     "kind": "listen",
+     "speaker": "Auntie Bua",
+     "line": {
+      "en": "Yes, I love it! I weave pha kab bua, the famous silk of Ubon. I like my job because every cloth has beautiful colours and patterns. It takes two weeks to make one cloth.",
+      "th": "ชอบมากจ้ะ ป้าทอผ้ากาบบัว ผ้าไหมขึ้นชื่อของอุบลฯ ป้าชอบงานนี้เพราะผ้าทุกผืนมีสีและลวดลายสวยงาม ทอผืนหนึ่งใช้เวลาสองสัปดาห์"
+     },
+     "prompt": {
+      "en": "Listen. Why does Auntie Bua like her job?",
+      "th": "ฟังแล้วตอบว่าทำไมป้าบัวชอบงานของตัวเอง"
+     },
+     "hint": {
+      "en": "Listen for because …",
+      "th": "ฟังช่วงที่พูดว่า because …"
+     },
+     "why": {
+      "en": "Because every cloth has beautiful colours and patterns. because gives a reason",
+      "th": "เพราะผ้าทุกผืนมีสีและลวดลายสวยงาม because ใช้บอกเหตุผล"
+     },
+     "reply": {
+      "en": "The colours are so beautiful!"
+     },
+     "choices": [
+      {
+       "en": "Because it is easy."
+      },
+      {
+       "en": "Because every cloth has beautiful colours and patterns."
+      },
+      {
+       "en": "Because she gets up late."
+      }
+     ],
+     "answer": 1
+    },
+    "takes": {
+     "kind": "speak",
+     "speaker": "Alex",
+     "line": {
+      "en": "Two weeks for one cloth! Tell our listeners.",
+      "th": "ผืนเดียวใช้สองสัปดาห์ บอกผู้ฟังหน่อย"
+     },
+     "prompt": {
+      "en": "Say it into the microphone.",
+      "th": "พูดใส่ไมโครโฟน"
+     },
+     "hint": {
+      "en": "It takes … to make …",
+      "th": "It takes … to make …"
+     },
+     "why": {
+      "en": "It takes + time + to + verb tells how long something needs",
+      "th": "It takes + เวลา + to + กริยา ใช้บอกว่าต้องใช้เวลานานเท่าไร"
+     },
+     "reply": {
+      "en": "Wow! Weaving needs a lot of patience."
+     },
+     "target": {
+      "en": "It takes two weeks to make one silk cloth!",
+      "th": "ทอผ้าไหมหนึ่งผืนใช้เวลาสองสัปดาห์"
+     }
+    },
+    "hello": {
+     "kind": "choice",
+     "speaker": "Yai Taeng",
+     "line": {
+      "en": "Hello, children! I'm Yai Taeng. I make som tam at the morning market. Ask me a question!",
+      "th": "สวัสดีจ้ะหลาน ๆ ยายชื่อยายแตง ขายส้มตำที่ตลาดเช้า ถามยายมาได้เลย"
+     },
+     "prompt": {
+      "en": "Choose the correct question.",
+      "th": "เลือกคำถามที่ถูกต้อง"
+     },
+     "hint": {
+      "en": "How many + plural noun + do you …?",
+      "th": "How many + คำนามพหูพจน์ + do you …?"
+     },
+     "why": {
+      "en": "How many plates do you sell every day? How many goes with things you can count",
+      "th": "How many plates do you sell every day? ใช้ How many กับสิ่งที่นับได้"
+     },
+     "reply": {
+      "en": "Yai Taeng says: Oh, a lot!"
+     },
+     "choices": [
+      {
+       "en": "How much plates do you sell every day?"
+      },
+      {
+       "en": "How many plate you sell every day?"
+      },
+      {
+       "en": "How many plates do you sell every day?"
+      }
+     ],
+     "answer": 2
+    },
+    "plates": {
+     "kind": "listen",
+     "speaker": "Yai Taeng",
+     "line": {
+      "en": "I sell about one hundred plates every day! I start at six o'clock in the morning and I finish at two o'clock. My secret? Fresh papaya and a lot of love!",
+      "th": "ยายขายได้วันละประมาณร้อยจาน เริ่มหกโมงเช้า เลิกบ่ายสองโมง เคล็ดลับเหรอ มะละกอสด ๆ กับความรักเยอะ ๆ จ้ะ"
+     },
+     "prompt": {
+      "en": "Listen. What time does Yai Taeng finish work?",
+      "th": "ฟังแล้วตอบว่ายายแตงเลิกงานกี่โมง"
+     },
+     "hint": {
+      "en": "Listen for I finish at …",
+      "th": "ฟังช่วงที่พูดว่า I finish at …"
+     },
+     "why": {
+      "en": "She finishes at two o'clock",
+      "th": "ยายแตงเลิกงานบ่ายสองโมง"
+     },
+     "reply": {
+      "en": "Two o'clock. Then she has a rest!"
+     },
+     "choices": [
+      {
+       "en": "At six o'clock."
+      },
+      {
+       "en": "At two o'clock."
+      },
+      {
+       "en": "At ten o'clock."
+      }
+     ],
+     "answer": 1
+    },
+    "she": {
+     "kind": "order",
+     "speaker": "Alex",
+     "line": {
+      "en": "Tell the listeners about Yai Taeng. Remember: she + verb with s!",
+      "th": "เล่าเรื่องยายแตงให้ผู้ฟังฟัง อย่าลืม she + กริยาเติม s"
+     },
+     "prompt": {
+      "en": "Put the words in order.",
+      "th": "เรียงคำให้ถูกต้อง"
+     },
+     "hint": {
+      "en": "Start with She sells …",
+      "th": "ขึ้นต้นด้วย She sells …"
+     },
+     "why": {
+      "en": "She sells one hundred plates every day. he / she + verb-s for a routine",
+      "th": "She sells one hundred plates every day. ใช้ he / she + กริยาเติม s กับกิจวัตร"
+     },
+     "reply": {
+      "en": "Our listeners are hungry now!"
+     },
+     "tokens": [
+      "She",
+      "sells",
+      "one",
+      "hundred",
+      "plates",
+      "every",
+      "day."
+     ],
+     "answerText": {
+      "en": "She sells one hundred plates every day."
+     }
+    },
+    "thanks": {
+     "kind": "speak",
+     "speaker": "Alex",
+     "line": {
+      "en": "The show is nearly over. Say thank you to our three guests!",
+      "th": "รายการใกล้จบแล้ว ขอบคุณแขกรับเชิญทั้งสามคน"
+     },
+     "prompt": {
+      "en": "Say it into the microphone.",
+      "th": "พูดใส่ไมโครโฟน"
+     },
+     "hint": {
+      "en": "Thank you, … You are our …",
+      "th": "Thank you, … You are our …"
+     },
+     "why": {
+      "en": "Thank you, … thanks the guests at the end of a show",
+      "th": "Thank you, … ใช้ขอบคุณแขกรับเชิญตอนจบรายการ"
+     },
+     "reply": {
+      "en": "Everyone claps!"
+     },
+     "target": {
+      "en": "Thank you, Uncle Boon, Auntie Bua and Yai Taeng! You are our hometown heroes!",
+      "th": "ขอบคุณลุงบุญ ป้าบัว และยายแตง ทุกคนคือฮีโร่บ้านเราของพวกเรา"
+     }
+    },
+    "dream": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "Last question for you, host! Which job would you like to do? Why?",
+      "th": "คำถามสุดท้ายสำหรับพิธีกร อยากทำอาชีพไหน เพราะอะไร"
+     },
+     "prompt": {
+      "en": "Choose the correct answer.",
+      "th": "เลือกคำตอบที่ถูกต้อง"
+     },
+     "hint": {
+      "en": "I'd like to be a … because …",
+      "th": "I'd like to be a … because …"
+     },
+     "why": {
+      "en": "I'd like to be a weaver because I love colours. I'd like to be + a job",
+      "th": "I'd like to be a weaver because I love colours. ใช้ I'd like to be + อาชีพ"
+     },
+     "reply": {
+      "en": "What a great dream!"
+     },
+     "choices": [
+      {
+       "en": "I like to being a weaver because I love colours."
+      },
+      {
+       "en": "I'd like be a weaver because I love colours."
+      },
+      {
+       "en": "I'd like to be a weaver because I love colours."
+      }
+     ],
+     "answer": 2
+    }
+   },
+   "card": {
+    "intro": {
+     "en": "Write a hero card for the podcast page: 2 short sentences.",
+     "th": "เขียนการ์ดฮีโร่สำหรับหน้าเพจพอดแคสต์ 2 ประโยคสั้น ๆ"
+    },
+    "fields": [
+     {
+      "id": "hero",
+      "label": {
+       "en": "1. Who is your hometown hero? What does he or she do every day?",
+       "th": "1. ฮีโร่บ้านเราของคุณคือใคร ทำอะไรทุกวัน"
+      },
+      "example": {
+       "en": "Uncle Boon catches fish every day."
+      },
+      "help": {
+       "en": "Use … every day. At least 4 words.",
+       "th": "ใช้ … every day อย่างน้อย 4 คำ"
+      },
+      "rules": {
+       "minWords": 4,
+       "all": [
+        "\\bevery\\b"
+       ]
+      }
+     },
+     {
+      "id": "dream",
+      "label": {
+       "en": "2. Which job would you like to do? Why?",
+       "th": "2. คุณอยากทำอาชีพไหน เพราะอะไร"
+      },
+      "example": {
+       "en": "I'd like to be a nurse because I like helping people."
+      },
+      "help": {
+       "en": "Use I'd like to be … because … At least 6 words.",
+       "th": "ใช้ I'd like to be … because … อย่างน้อย 6 คำ"
+      },
+      "rules": {
+       "minWords": 6,
+       "all": [
+        "\\bbecause\\b"
+       ]
+      }
+     }
+    ]
+   },
+   "speakPrompt": {
+    "en": "Listen, then say each line aloud like a podcast host.",
+    "th": "ฟังแล้วพูดออกเสียงทีละประโยคเหมือนพิธีกรพอดแคสต์"
+   },
+   "speaking": [
+    {
+     "en": "Welcome to Hometown Heroes!",
+     "th": "ยินดีต้อนรับสู่รายการ Hometown Heroes"
+    },
+    {
+     "en": "What time do you get up?",
+     "th": "คุณตื่นกี่โมง"
+    },
+    {
+     "en": "Do you like your job?",
+     "th": "คุณชอบงานของคุณไหม"
+    },
+    {
+     "en": "You are our hometown heroes!",
+     "th": "พวกคุณคือฮีโร่บ้านเรา"
     }
    ]
   }
