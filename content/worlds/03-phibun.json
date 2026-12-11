@@ -101,12 +101,30 @@
     -4.6,
     6.6
    ]
+  },
+  "buns": {
+   "name": "Salapao shops",
+   "en": "Buns",
+   "th": "ร้านซาลาเปาริมทาง",
+   "icon": "🥟",
+   "pos": [
+    6.0,
+    2.6,
+    7.7
+   ],
+   "approach": [
+    6.0,
+    6.3
+   ]
   }
  },
  "missionOrder": [
   "guide",
   "songkran",
   "plans"
+ ],
+ "bonus": [
+  "vlog"
  ],
  "missions": [
   {
@@ -1188,6 +1206,593 @@
     {
      "en": "We ate noodles and visited the temple.",
      "th": "เรากินก๋วยเตี๋ยวและไปวัด"
+    }
+   ]
+  },
+  {
+   "id": "vlog",
+   "type": "story",
+   "bonus": true,
+   "title": {
+    "en": "Hometown Live",
+    "th": "ไลฟ์พาเที่ยวบ้านเกิด"
+   },
+   "icon": "📱",
+   "summary": {
+    "en": "Bonus: go live for Alex's friends in England. Show them Kaeng Saphue, local snacks and the Mun River.",
+    "th": "โบนัส: ไลฟ์สดให้เพื่อนของ Alex ที่อังกฤษดู พาชมแก่งสะพือ ของกินขึ้นชื่อ และแม่น้ำมูล"
+   },
+   "stages": [
+    {
+     "id": "start",
+     "title": "Go live!",
+     "subtitle": "At the town square",
+     "th": "เริ่มไลฟ์",
+     "target": "square",
+     "go": "Meet Alex at the town square.",
+     "questions": [
+      "live",
+      "hello"
+     ]
+    },
+    {
+     "id": "rapids",
+     "title": "Kaeng Saphue",
+     "subtitle": "The shops by the rapids",
+     "th": "แก่งสะพือ",
+     "target": "rapids",
+     "go": "Go to Kaeng Saphue and its shops.",
+     "questions": [
+      "swim",
+      "snack",
+      "crispy"
+     ]
+    },
+    {
+     "id": "kuayjap",
+     "title": "Phibun kuay jap",
+     "subtitle": "At the noodle stall",
+     "th": "ก๋วยจั๊บพิบูล",
+     "target": "stall",
+     "go": "Show them the noodle stall.",
+     "questions": [
+      "lily",
+      "best"
+     ]
+    },
+    {
+     "id": "buns",
+     "title": "Salapao road",
+     "subtitle": "The shops on the road",
+     "th": "ร้านซาลาเปาริมทาง",
+     "target": "buns",
+     "go": "Walk to the salapao shops on the road.",
+     "questions": [
+      "buns",
+      "many"
+     ]
+    },
+    {
+     "id": "sunset",
+     "title": "Sunset on the Mun",
+     "subtitle": "At the river pier",
+     "th": "พระอาทิตย์ตกริมมูล",
+     "target": "river",
+     "go": "Go to the Mun River for the sunset.",
+     "questions": [
+      "when",
+      "beautiful"
+     ]
+    },
+    {
+     "id": "bye",
+     "title": "End the live",
+     "subtitle": "At the town square",
+     "th": "ปิดไลฟ์",
+     "target": "square",
+     "go": "Go back to the town square to end the live.",
+     "questions": [
+      "come",
+      "thanks"
+     ]
+    },
+    {
+     "id": "reflect",
+     "title": "My caption",
+     "subtitle": "A post for the video",
+     "th": "แคปชันโพสต์คลิป",
+     "target": "temple",
+     "go": "Go to the temple to write a caption.",
+     "questions": []
+    }
+   ],
+   "questions": {
+    "live": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "My friends Tom and Lily in England want to see Phibun. Let's go live on my phone!",
+      "th": "เพื่อนฉัน Tom กับ Lily ที่อังกฤษอยากเห็นพิบูล มาไลฟ์สดด้วยโทรศัพท์ฉันกันเถอะ"
+     },
+     "prompt": {
+      "en": "Alex wants to do a live video. Say yes.",
+      "th": "Alex อยากไลฟ์สด ตอบตกลง"
+     },
+     "hint": {
+      "en": "Choose the answer that agrees and starts.",
+      "th": "เลือกคำตอบที่ตกลงและเริ่มเลย"
+     },
+     "why": {
+      "en": "Great idea! Let's start. agrees with a plan",
+      "th": "Great idea! Let's start. แปลว่า ความคิดดีมาก เริ่มกันเลย"
+     },
+     "reply": {
+      "en": "We're live! Say hello to everyone."
+     },
+     "choices": [
+      {
+       "en": "No, thank you. I'm tired."
+      },
+      {
+       "en": "Great idea! Let's start."
+      },
+      {
+       "en": "It's twelve o'clock."
+      }
+     ],
+     "answer": 1
+    },
+    "hello": {
+     "kind": "speak",
+     "speaker": "Alex",
+     "line": {
+      "en": "We're live! Tom and Lily are watching. Say hello!",
+      "th": "ไลฟ์แล้ว Tom กับ Lily กำลังดูอยู่ ทักทายเลย"
+     },
+     "prompt": {
+      "en": "Say it aloud to the camera.",
+      "th": "พูดออกเสียงใส่กล้อง"
+     },
+     "hint": {
+      "en": "Hi everyone! Welcome to …",
+      "th": "Hi everyone! Welcome to …"
+     },
+     "why": {
+      "en": "Welcome to my hometown is how you start a tour",
+      "th": "Welcome to my hometown ใช้เริ่มพาเที่ยว"
+     },
+     "reply": {
+      "en": "Hearts everywhere! Let's go to Kaeng Saphue."
+     },
+     "target": {
+      "en": "Hi everyone! Welcome to my hometown, Phibun Mangsahan.",
+      "th": "สวัสดีทุกคน ยินดีต้อนรับสู่บ้านเกิดของฉัน พิบูลมังสาหาร"
+     }
+    },
+    "swim": {
+     "kind": "choice",
+     "speaker": "Tom",
+     "line": {
+      "en": "Wow, look at the big rocks and the water! Can we swim there?",
+      "th": "ว้าว ดูหินก้อนใหญ่กับน้ำสิ ว่ายน้ำตรงนั้นได้ไหม"
+     },
+     "prompt": {
+      "en": "Tom wrote a comment. Answer him.",
+      "th": "Tom คอมเมนต์มา ตอบเขา"
+     },
+     "hint": {
+      "en": "Answer a Can … ? question with Yes, you can or No, you can't.",
+      "th": "ตอบคำถาม Can … ? ด้วย Yes, you can หรือ No, you can't"
+     },
+     "why": {
+      "en": "Yes, you can, but be careful. gives a safety tip",
+      "th": "Yes, you can, but be careful. แปลว่า ได้ แต่ต้องระวังนะ"
+     },
+     "reply": {
+      "en": "Thanks! I'll be careful."
+     },
+     "choices": [
+      {
+       "en": "Yes, I am."
+      },
+      {
+       "en": "Yes, you can, but be careful. The water is fast."
+      },
+      {
+       "en": "No, it's a noodle shop."
+      }
+     ],
+     "answer": 1
+    },
+    "snack": {
+     "kind": "listen",
+     "speaker": "Shopkeeper",
+     "line": {
+      "en": "Hello! Try our crispy banana snack, kluay break taek! We also sell dried fish and dried frog skin.",
+      "th": "สวัสดีจ้ะ ลองชิมกล้วยเบรคแตกกรอบ ๆ ไหม ที่ร้านยังมีปลาแห้งกับหนังกบแห้งด้วยนะ"
+     },
+     "prompt": {
+      "en": "Listen to the shopkeeper. What does the shop sell?",
+      "th": "ฟังแม่ค้า ร้านนี้ขายอะไรบ้าง"
+     },
+     "hint": {
+      "en": "Listen for three things.",
+      "th": "ฟังของสามอย่าง"
+     },
+     "why": {
+      "en": "The shop sells banana snacks, dried fish and dried frog skin",
+      "th": "ร้านขายกล้วยเบรคแตก ปลาแห้ง และหนังกบแห้ง"
+     },
+     "reply": {
+      "en": "Right! Everyone buys kluay break taek here."
+     },
+     "choices": [
+      {
+       "en": "Pizza, burgers and chips."
+      },
+      {
+       "en": "Banana snacks, dried fish and dried frog skin."
+      },
+      {
+       "en": "T-shirts, hats and bags."
+      }
+     ],
+     "answer": 1
+    },
+    "crispy": {
+     "kind": "speak",
+     "speaker": "Alex",
+     "line": {
+      "en": "Tom and Lily don't know kluay break taek. Tell them about it!",
+      "th": "Tom กับ Lily ไม่รู้จักกล้วยเบรคแตก เล่าให้ฟังหน่อย"
+     },
+     "prompt": {
+      "en": "Say it aloud to the camera.",
+      "th": "พูดออกเสียงใส่กล้อง"
+     },
+     "hint": {
+      "en": "You should try … It's sweet and …",
+      "th": "You should try … It's sweet and …"
+     },
+     "why": {
+      "en": "You should try … gives a recommendation",
+      "th": "You should try … ใช้แนะนำให้ลอง"
+     },
+     "reply": {
+      "en": "Crunch! Lily says it looks yummy."
+     },
+     "target": {
+      "en": "You should try kluay break taek. It's sweet and crispy!",
+      "th": "คุณควรลองกล้วยเบรคแตก หวานและกรอบมาก"
+     }
+    },
+    "lily": {
+     "kind": "choice",
+     "speaker": "Lily",
+     "line": {
+      "en": "Yum! What's in that bowl?",
+      "th": "น่ากิน ในชามนั้นคืออะไร"
+     },
+     "prompt": {
+      "en": "Lily wrote a comment. Answer her.",
+      "th": "Lily คอมเมนต์มา ตอบเธอ"
+     },
+     "hint": {
+      "en": "It's a famous noodle soup from Phibun.",
+      "th": "เป็นก๋วยเตี๋ยวน้ำขึ้นชื่อของพิบูล"
+     },
+     "why": {
+      "en": "It's kuay jap, a noodle soup from Phibun. names and explains the food",
+      "th": "It's kuay jap, a noodle soup from Phibun. บอกชื่อและอธิบายอาหาร"
+     },
+     "reply": {
+      "en": "Noodle soup! I love noodles!"
+     },
+     "choices": [
+      {
+       "en": "It's a bicycle."
+      },
+      {
+       "en": "It's kuay jap, a noodle soup from Phibun."
+      },
+      {
+       "en": "It's my grandma."
+      }
+     ],
+     "answer": 1
+    },
+    "best": {
+     "kind": "speak",
+     "speaker": "Vendor",
+     "line": {
+      "en": "This is Phibun kuay jap: soft rice noodles, pork and peppery soup. Is it good?",
+      "th": "นี่คือก๋วยจั๊บพิบูล เส้นนุ่ม หมู น้ำซุปพริกไทย อร่อยไหมจ๊ะ"
+     },
+     "prompt": {
+      "en": "Tell the camera how good it is. Say it aloud.",
+      "th": "บอกกล้องว่าอร่อยแค่ไหน พูดออกเสียง"
+     },
+     "hint": {
+      "en": "It's the best … in town!",
+      "th": "It's the best … in town!"
+     },
+     "why": {
+      "en": "the best is the superlative of good",
+      "th": "the best เป็นขั้นสุดของ good แปลว่า ดีที่สุด"
+     },
+     "reply": {
+      "en": "Thank you! Come again!"
+     },
+     "target": {
+      "en": "It's the best kuay jap in town!",
+      "th": "นี่คือก๋วยจั๊บที่อร่อยที่สุดในเมือง"
+     }
+    },
+    "buns": {
+     "kind": "listen",
+     "speaker": "Salapao seller",
+     "line": {
+      "en": "There are many salapao shops on this road. Our buns have pork, custard and black bean inside.",
+      "th": "ถนนเส้นนี้มีร้านซาลาเปาเยอะมาก ซาลาเปาร้านเรามีไส้หมู ไส้ครีม และไส้ถั่วดำ"
+     },
+     "prompt": {
+      "en": "Listen. What is inside the buns?",
+      "th": "ฟังแล้วตอบ ข้างในซาลาเปามีไส้อะไร"
+     },
+     "hint": {
+      "en": "Listen after the word have.",
+      "th": "ฟังหลังคำว่า have"
+     },
+     "why": {
+      "en": "pork, custard and black bean are the fillings",
+      "th": "ไส้หมู ไส้ครีม และไส้ถั่วดำ"
+     },
+     "reply": {
+      "en": "Here, have a hot one!"
+     },
+     "choices": [
+      {
+       "en": "Pork, custard and black bean."
+      },
+      {
+       "en": "Rice, fish and eggs."
+      },
+      {
+       "en": "Ice cream and chocolate."
+      }
+     ],
+     "answer": 0
+    },
+    "many": {
+     "kind": "speak",
+     "speaker": "Alex",
+     "line": {
+      "en": "Look at all the shops! Tell Tom and Lily.",
+      "th": "ดูร้านพวกนี้สิ บอก Tom กับ Lily หน่อย"
+     },
+     "prompt": {
+      "en": "Say it aloud to the camera.",
+      "th": "พูดออกเสียงใส่กล้อง"
+     },
+     "hint": {
+      "en": "There are many … on this road.",
+      "th": "There are many … on this road."
+     },
+     "why": {
+      "en": "There are many … tells how many things there are",
+      "th": "There are many … ใช้บอกว่ามีหลายอย่าง"
+     },
+     "reply": {
+      "en": "Tom says: I want ten!"
+     },
+     "target": {
+      "en": "There are many salapao shops on this road.",
+      "th": "ถนนเส้นนี้มีร้านซาลาเปาเยอะมาก"
+     }
+    },
+    "when": {
+     "kind": "choice",
+     "speaker": "Tom",
+     "line": {
+      "en": "When is the best time to see the Mun River?",
+      "th": "ช่วงไหนเหมาะที่สุดที่จะมาดูแม่น้ำมูล"
+     },
+     "prompt": {
+      "en": "Tom wrote a comment. Answer him.",
+      "th": "Tom คอมเมนต์มา ตอบเขา"
+     },
+     "hint": {
+      "en": "Look at the sky over the river.",
+      "th": "ดูท้องฟ้าเหนือแม่น้ำ"
+     },
+     "why": {
+      "en": "At sunset. answers When … ? with a time",
+      "th": "At sunset. ตอบคำถาม When … ? ด้วยช่วงเวลา"
+     },
+     "reply": {
+      "en": "Sunset! I want to see it one day."
+     },
+     "choices": [
+      {
+       "en": "At sunset. The sky is orange."
+      },
+      {
+       "en": "In my bag."
+      },
+      {
+       "en": "With my mum."
+      }
+     ],
+     "answer": 0
+    },
+    "beautiful": {
+     "kind": "order",
+     "speaker": "Alex",
+     "line": {
+      "en": "Show them the sunset. What can you say?",
+      "th": "ให้ดูพระอาทิตย์ตกสิ พูดว่าอะไรดี"
+     },
+     "prompt": {
+      "en": "Put the words in order.",
+      "th": "เรียงคำให้ถูกต้อง"
+     },
+     "hint": {
+      "en": "Start with The Mun River is …",
+      "th": "ขึ้นต้นด้วย The Mun River is …"
+     },
+     "why": {
+      "en": "the most beautiful is the superlative of beautiful",
+      "th": "the most beautiful เป็นขั้นสุดของ beautiful แปลว่า สวยที่สุด"
+     },
+     "reply": {
+      "en": "So many hearts!"
+     },
+     "tokens": [
+      "The",
+      "Mun",
+      "River",
+      "is",
+      "the",
+      "most",
+      "beautiful",
+      "at",
+      "sunset."
+     ],
+     "answerText": {
+      "en": "The Mun River is the most beautiful at sunset."
+     }
+    },
+    "come": {
+     "kind": "choice",
+     "speaker": "Lily",
+     "line": {
+      "en": "I love your hometown! Can I visit one day?",
+      "th": "ฉันชอบบ้านเกิดของเธอมาก วันหนึ่งไปเที่ยวได้ไหม"
+     },
+     "prompt": {
+      "en": "Lily wrote a comment. Answer her.",
+      "th": "Lily คอมเมนต์มา ตอบเธอ"
+     },
+     "hint": {
+      "en": "Say yes and invite her.",
+      "th": "ตอบตกลงและชวนเธอ"
+     },
+     "why": {
+      "en": "Of course! You can stay with my family. is a warm invitation",
+      "th": "Of course! You can stay with my family. เป็นการชวนอย่างอบอุ่น"
+     },
+     "reply": {
+      "en": "Yay! See you in Phibun!"
+     },
+     "choices": [
+      {
+       "en": "No, you can't."
+      },
+      {
+       "en": "Of course! You can stay with my family."
+      },
+      {
+       "en": "I'm thirteen."
+      }
+     ],
+     "answer": 1
+    },
+    "thanks": {
+     "kind": "speak",
+     "speaker": "Alex",
+     "line": {
+      "en": "Time to end the live. Say goodbye!",
+      "th": "ได้เวลาปิดไลฟ์แล้ว กล่าวลาเลย"
+     },
+     "prompt": {
+      "en": "Say it aloud to the camera.",
+      "th": "พูดออกเสียงใส่กล้อง"
+     },
+     "hint": {
+      "en": "Thank you for watching! Please come …",
+      "th": "Thank you for watching! Please come …"
+     },
+     "why": {
+      "en": "Thank you for watching! ends a video",
+      "th": "Thank you for watching! ใช้ปิดท้ายคลิป"
+     },
+     "reply": {
+      "en": "What a great live! Look at all the likes!"
+     },
+     "target": {
+      "en": "Thank you for watching! Please come to Phibun!",
+      "th": "ขอบคุณที่รับชม มาเที่ยวพิบูลนะ"
+     }
+    }
+   },
+   "card": {
+    "intro": {
+     "en": "Write a caption for your live video: 2 short sentences.",
+     "th": "เขียนแคปชันโพสต์คลิปไลฟ์ 2 ประโยคสั้น ๆ"
+    },
+    "fields": [
+     {
+      "id": "visit",
+      "label": {
+       "en": "1. What can visitors do in Phibun?",
+       "th": "1. นักท่องเที่ยวทำอะไรได้บ้างในพิบูล"
+      },
+      "example": {
+       "en": "You can see Kaeng Saphue in Phibun."
+      },
+      "help": {
+       "en": "Use You can … At least 4 words.",
+       "th": "ใช้ You can … อย่างน้อย 4 คำ"
+      },
+      "rules": {
+       "minWords": 4,
+       "all": [
+        "\\bcan\\b"
+       ]
+      }
+     },
+     {
+      "id": "try",
+      "label": {
+       "en": "2. What food should they try?",
+       "th": "2. ควรลองกินอะไร"
+      },
+      "example": {
+       "en": "You should try Phibun kuay jap."
+      },
+      "help": {
+       "en": "Use You should try … At least 4 words.",
+       "th": "ใช้ You should try … อย่างน้อย 4 คำ"
+      },
+      "rules": {
+       "minWords": 4,
+       "all": [
+        "\\bshould\\b"
+       ]
+      }
+     }
+    ]
+   },
+   "speakPrompt": {
+    "en": "Listen, then say each line aloud like a vlogger.",
+    "th": "ฟังแล้วพูดออกเสียงทีละประโยคเหมือนคนทำคลิป"
+   },
+   "speaking": [
+    {
+     "en": "Welcome to my hometown!",
+     "th": "ยินดีต้อนรับสู่บ้านเกิดของฉัน"
+    },
+    {
+     "en": "You should try kluay break taek.",
+     "th": "คุณควรลองกล้วยเบรคแตก"
+    },
+    {
+     "en": "There are many salapao shops on this road.",
+     "th": "ถนนเส้นนี้มีร้านซาลาเปาเยอะมาก"
+    },
+    {
+     "en": "Thank you for watching!",
+     "th": "ขอบคุณที่รับชม"
     }
    ]
   }

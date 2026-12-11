@@ -1,5 +1,6 @@
 'use strict';
-/* Map 04 · My Hometown: the Mun River with Kaeng Saphue rapids, a boat pier, a temple, Grandma's house,
+/* Map 04 · My Hometown: the Mun River with Kaeng Saphue rapids and a snack shop, a boat pier, a temple, Grandma's house,
+ * salapao shops on the road out of town,
  * the town square with a clock tower and a noodle stall. Places: content/worlds/03-phibun.json */
 window.buildPhibunWorld=function(e){
 const K=SQProps(e),{B,C,S,M,D,model,tri}=K;
@@ -26,6 +27,10 @@ B(0,1.6,3.0,1.0,3.2,1.0,'#e8d8b8');B(0,3.35,3.0,1.3,.3,1.3,'#c86a3a');C(0,3.4,3.
 K.bench(-1.9,4.6);K.bench(1.9,4.6);K.lamp(-2.8,2.6);K.lamp(2.8,2.6);K.finish();
 // noodle stall and tables
 K.stall({x:7.3,z:2.0,w:2.0,d:1.3,awning:['#c8434b','#f6f3ea'],goods:['#f2c14e','#f6f3ea','#7aa66e']});K.table(5.0,4.4);K.finish();
+// snack shop by Kaeng Saphue (crispy banana kluay break taek, dried fish, dried frog skin) and the salapao shops on the road out of town
+K.stall({x:-6.7,z:-2.6,w:1.6,d:1.0,awning:['#e2b04a','#f6f3ea'],goods:['#d9a441','#b98f66','#c9b48a']});
+for(const x of [5.0,6.9])K.stall({x,z:7.8,w:1.5,d:.9,awning:['#f2c14e','#c8434b'],goods:['#fbf7ee','#f3ead6','#fbf7ee']});
+for(const x of [4.55,5.45,6.45,7.35]){C(x,.95,7.25,.26,.26,.14,'#c9a06a',12);C(x,1.1,7.25,.26,.26,.14,'#c9a06a',12);C(x,1.2,7.25,.2,.22,.06,'#b98f66',12);}K.finish();
 K.tree(-3.0,7.2,.9);K.tree(3.2,7.0,.8);K.palm(8.4,6.4,.9);K.palm(-2.8,-2.4,.8);K.tree(8.4,-2.6,.7);K.flag(3.0,5.6);K.sign(-2.6,-2.9,'#2d6f8f');K.finish();
 // ---- words change the world ----
 const lantern=(()=>{C(0,1.15,0,.04,.04,2.3,'#6d6a60',6);S(0,2.35,0,.2,.26,.2,'#f2a33b',8,5);return M();})();
