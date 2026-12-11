@@ -25,7 +25,8 @@ test('the town cards and the cover arrows follow the play order (A1 → A2) and 
   await page.goto('/school/?quality=low');await page.locator('.map-nav a[aria-label^="Next"]').click();
   await expect(page).toHaveURL(/\/sports\/$/);await expect(page.locator('.map-no')).toHaveText('Map 03 / 10');
   await page.locator('.map-nav a[aria-label^="Next"]').click();await expect(page).toHaveURL(/\/phibun\/$/);});
-test('the covers link the maps in play order, through Map 05 and Map 08',async({page})=>{
+test('the covers link the maps in play order, through Map 05 and Map 08',async({page})=>{test.slow();   // opens two or more 3D pages: ~55 s on a hosted runner, over the 60 s limit on a slow one
+  
   await page.goto('/phibun/?quality=low');await page.locator('.map-nav a[aria-label^="Next"]').click();await expect(page).toHaveURL(/\/festivals\/$/);
   await expect(page.locator('.map-no')).toHaveText('Map 05 / 10');await page.locator('.map-nav a[aria-label^="Next"]').click();await expect(page).toHaveURL(/\/market\/$/);
   await page.goto('/jobs/?quality=low');await page.locator('.map-nav a[aria-label^="Next"]').click();await expect(page).toHaveURL(/\/camp\/$/);
@@ -65,7 +66,8 @@ test('Map 05 has a day / night button that switches the festival to night and ba
   const nb=page.locator('#nightBtn');await expect(nb).toHaveAttribute('aria-pressed','false');
   await nb.click();await expect(nb).toHaveAttribute('aria-pressed','true');await expect(nb).toHaveAttribute('aria-label','Switch to day');
   await page.waitForTimeout(600);await nb.click();await expect(nb).toHaveAttribute('aria-pressed','false');expect(errors).toEqual([]);});
-test('Map 05 warps to the Thung Si Mueang Candle Festival tour, and each place shows an English sentence',async({page})=>{
+test('Map 05 warps to the Thung Si Mueang Candle Festival tour, and each place shows an English sentence',async({page})=>{test.slow();   // opens two or more 3D pages: ~55 s on a hosted runner, over the 60 s limit on a slow one
+  
   const errors=watch(page);await page.goto('/festivals/?quality=low');
   await page.click('.warp-link[href="tour.html"]');await expect(page).toHaveURL(/\/festivals\/tour\.html/);
   await page.goto('/festivals/tour.html?quality=low');   // automated tests use the lightest 3D setting
@@ -78,7 +80,8 @@ test('Map 05 warps to the Thung Si Mueang Candle Festival tour, and each place s
   await page.click('#nightBtn');await expect(page.locator('#nightBtn')).toHaveAttribute('aria-pressed','true');
   await page.click('#homeBtn');await expect(page.locator('#homeBtn')).toBeHidden();
   await expect(page.locator('.back')).toHaveAttribute('href','./');expect(errors).toEqual([]);});
-test('Map 05 warps to the long-boat race: two boats race under the bridge and each place shows an English sentence',async({page})=>{
+test('Map 05 warps to the long-boat race: two boats race under the bridge and each place shows an English sentence',async({page})=>{test.slow();   // opens two or more 3D pages: ~55 s on a hosted runner, over the 60 s limit on a slow one
+  
   const errors=watch(page);await page.goto('/festivals/?quality=low');
   await page.click('.warp-link[href="boat-tour.html"]');await expect(page).toHaveURL(/\/festivals\/boat-tour\.html/);
   await page.goto('/festivals/boat-tour.html?quality=low');
