@@ -56,6 +56,17 @@ test('Map 04 bonus: Hometown Live (live frame, Tom and Lily, salapao shops)',asy
   await expect(page.locator('#liveFrame')).toBeHidden();
   expect(await page.evaluate(()=>SanorProfile.activity('03','vlog').done)).toBe(true);
   expect(errors).toEqual([]);});
+test('Map 05 bonus: Rocket Festival (Uncle Kham, rocket built part by part)',async({page})=>{test.setTimeout(MISSION_TIMEOUT);const errors=watch(page);
+  await page.goto('/festivals/?quality=low&speed=4');await page.evaluate(()=>{localStorage.clear();for(const m of ['calendar','krathong','reporter'])SanorProfile.record('10',m,{xp:300,done:true});});
+  await page.goto('/festivals/?quality=low&speed=4&mission=rocket');
+  await expect(page.locator('#missionTitle')).toHaveText('Rocket Festival');await expect(page.locator('#missionNumber')).toHaveText('BONUS MISSION');
+  await page.fill('#playerName','Ploy');await page.click('#startBtn');
+  await expect(page.locator('#rocketPad')).toContainText('Parts: 0 / 4');
+  await playMission(page,{card:{when:'The Rocket Festival is in May.',why:'People send rockets up to ask for rain.'}});
+  await expect(page.locator('#reportContent')).toContainText('360 XP');               // 13 questions × 20 + 100
+  await expect(page.locator('#rocketPad')).toBeHidden();
+  expect(await page.evaluate(()=>SanorProfile.activity('10','rocket').done)).toBe(true);
+  expect(errors).toEqual([]);});
 for(const [id,card,next] of [
   ['timetable',{time:'English is at half past nine.',favourite:'My favourite lesson is music.'},'Show Your Friend Around'],
   ['tour',{place:'This is our library.',like:'I like the music club.',invite:"Let's go to the canteen."},'Join the Music Club'],

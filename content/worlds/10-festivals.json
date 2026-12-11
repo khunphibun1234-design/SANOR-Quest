@@ -101,12 +101,30 @@
     4.8,
     -3.6
    ]
+  },
+  "launch": {
+   "name": "Rocket launch tower",
+   "en": "Launch",
+   "th": "ฐานจุดบั้งไฟ",
+   "icon": "🚀",
+   "pos": [
+    7.6,
+    2.0,
+    -1.4
+   ],
+   "approach": [
+    5.6,
+    -1.2
+   ]
   }
  },
  "missionOrder": [
   "calendar",
   "krathong",
   "reporter"
+ ],
+ "bonus": [
+  "rocket"
  ],
  "missions": [
   {
@@ -1215,6 +1233,594 @@
     {
      "en": "Hello from the boat race! People are rowing the boats.",
      "th": "สวัสดีจากงานแข่งเรือ ผู้คนกำลังพายเรือ"
+    }
+   ]
+  },
+  {
+   "id": "rocket",
+   "type": "story",
+   "bonus": true,
+   "title": {
+    "en": "Rocket Festival",
+    "th": "บุญบั้งไฟ"
+   },
+   "icon": "🚀",
+   "summary": {
+    "en": "Bonus: join Uncle Kham's village rocket team in Phibun. Decorate the rocket, dance in the parade and watch it fly!",
+    "th": "โบนัส: เข้าร่วมทีมบั้งไฟของลุงคำในพิบูลฯ แต่งบั้งไฟ ร่วมขบวนแห่ และลุ้นบั้งไฟพุ่งขึ้นฟ้า"
+   },
+   "stages": [
+    {
+     "id": "welcome",
+     "title": "The Rocket Festival",
+     "subtitle": "At the festival calendar",
+     "th": "งานบุญบั้งไฟ",
+     "target": "board",
+     "go": "Meet Uncle Kham at the festival calendar.",
+     "questions": [
+      "may",
+      "join"
+     ]
+    },
+    {
+     "id": "build",
+     "title": "Our rocket",
+     "subtitle": "At the workshop",
+     "th": "แต่งบั้งไฟ",
+     "target": "carving",
+     "go": "Go to the workshop to see the rocket.",
+     "questions": [
+      "parts",
+      "colourful"
+     ]
+    },
+    {
+     "id": "parade",
+     "title": "The rocket parade",
+     "subtitle": "At the parade",
+     "th": "ขบวนแห่บั้งไฟ",
+     "target": "candle",
+     "go": "Join the parade with the long drums.",
+     "questions": [
+      "dancing",
+      "carrying"
+     ]
+    },
+    {
+     "id": "food",
+     "title": "Festival food",
+     "subtitle": "At the food stall",
+     "th": "อาหารในงาน",
+     "target": "sweets",
+     "go": "Go to the food stall. You are hungry!",
+     "questions": [
+      "hungry",
+      "offer"
+     ]
+    },
+    {
+     "id": "launch",
+     "title": "Launch time!",
+     "subtitle": "At the launch tower",
+     "th": "จุดบั้งไฟ",
+     "target": "launch",
+     "go": "Go to the launch tower.",
+     "questions": [
+      "back",
+      "countdown",
+      "higher"
+     ]
+    },
+    {
+     "id": "home",
+     "title": "Tell your family",
+     "subtitle": "At the festival calendar",
+     "th": "เล่าให้ที่บ้านฟัง",
+     "target": "board",
+     "go": "Go back to the festival calendar.",
+     "questions": [
+      "went",
+      "thanks"
+     ]
+    },
+    {
+     "id": "card",
+     "title": "My festival card",
+     "subtitle": "The Rocket Festival",
+     "th": "การ์ดบุญบั้งไฟ",
+     "target": "board",
+     "go": "Write your festival card.",
+     "questions": []
+    }
+   ],
+   "questions": {
+    "may": {
+     "kind": "listen",
+     "speaker": "Uncle Kham",
+     "line": {
+      "en": "Welcome to our village in Phibun! Our Rocket Festival is in May, before the rainy season. We send big rockets up to the sky to ask for rain for the rice fields.",
+      "th": "ยินดีต้อนรับสู่หมู่บ้านของเราในพิบูลฯ งานบุญบั้งไฟของเราจัดในเดือนพฤษภาคม ก่อนหน้าฝน เราจุดบั้งไฟขึ้นฟ้าเพื่อขอฝนให้ทุ่งนา"
+     },
+     "prompt": {
+      "en": "Listen. Why do people send rockets up to the sky?",
+      "th": "ฟังแล้วตอบว่าทำไมผู้คนจึงจุดบั้งไฟขึ้นฟ้า"
+     },
+     "hint": {
+      "en": "Listen for to ask for …",
+      "th": "ฟังช่วงที่พูดว่า to ask for …"
+     },
+     "why": {
+      "en": "They send rockets up to ask for rain for the rice fields.",
+      "th": "จุดบั้งไฟเพื่อขอฝนให้ทุ่งนา ก่อนเริ่มทำนา"
+     },
+     "reply": {
+      "en": "Yes! The rice needs rain."
+     },
+     "choices": [
+      {
+       "en": "To catch fish in the river."
+      },
+      {
+       "en": "To ask for rain for the rice fields."
+      },
+      {
+       "en": "To light the candles."
+      }
+     ],
+     "answer": 1
+    },
+    "join": {
+     "kind": "speak",
+     "speaker": "Alex",
+     "line": {
+      "en": "Uncle Kham is the leader of the village rocket team. Say hello and ask to join!",
+      "th": "ลุงคำเป็นหัวหน้าทีมบั้งไฟของหมู่บ้าน ทักทายแล้วขอเข้าร่วมทีมเลย"
+     },
+     "prompt": {
+      "en": "Say it aloud.",
+      "th": "พูดออกเสียง"
+     },
+     "hint": {
+      "en": "Hello, Uncle Kham! Can I …?",
+      "th": "Hello, Uncle Kham! Can I …?"
+     },
+     "why": {
+      "en": "Can I join …? asks politely to be part of a group",
+      "th": "Can I join …? ใช้ขออนุญาตเข้าร่วมกลุ่มอย่างสุภาพ"
+     },
+     "reply": {
+      "en": "Of course! Welcome to the team!"
+     },
+     "target": {
+      "en": "Hello, Uncle Kham! Can I join your rocket team?",
+      "th": "สวัสดีครับ/ค่ะ ลุงคำ ขอเข้าร่วมทีมบั้งไฟของลุงได้ไหม"
+     }
+    },
+    "parts": {
+     "kind": "listen",
+     "speaker": "Uncle Kham",
+     "line": {
+      "en": "This is our rocket. It has three parts: a long body, a naga head at the front and a long bamboo tail.",
+      "th": "นี่คือบั้งไฟของเรา มีสามส่วน คือ ตัวบั้งยาว ๆ หัวพญานาคอยู่ด้านหน้า และหางไม้ไผ่ยาว ๆ"
+     },
+     "prompt": {
+      "en": "Listen. What is at the front of the rocket?",
+      "th": "ฟังแล้วตอบว่าด้านหน้าของบั้งไฟมีอะไร"
+     },
+     "hint": {
+      "en": "Listen for at the front.",
+      "th": "ฟังช่วงที่พูดว่า at the front"
+     },
+     "why": {
+      "en": "It has a naga head at the front. It has … names the parts",
+      "th": "ด้านหน้ามีหัวพญานาค ใช้ It has … บอกส่วนประกอบ"
+     },
+     "reply": {
+      "en": "Right! The naga head looks strong."
+     },
+     "choices": [
+      {
+       "en": "A naga head."
+      },
+      {
+       "en": "A bamboo tail."
+      },
+      {
+       "en": "A big candle."
+      }
+     ],
+     "answer": 0
+    },
+    "colourful": {
+     "kind": "speak",
+     "speaker": "Alex",
+     "line": {
+      "en": "We finished the decorations! Tell everyone about our rocket.",
+      "th": "แต่งบั้งไฟเสร็จแล้ว บอกทุกคนหน่อยว่าบั้งไฟของเราเป็นอย่างไร"
+     },
+     "prompt": {
+      "en": "Say it aloud.",
+      "th": "พูดออกเสียง"
+     },
+     "hint": {
+      "en": "Our rocket is … and …",
+      "th": "Our rocket is … and …"
+     },
+     "why": {
+      "en": "is + two adjectives with and describes a thing",
+      "th": "is + คำคุณศัพท์สองคำเชื่อมด้วย and ใช้บรรยายลักษณะ"
+     },
+     "reply": {
+      "en": "Everyone is taking photos of it!"
+     },
+     "target": {
+      "en": "Our rocket is long and colourful.",
+      "th": "บั้งไฟของเรายาวและมีสีสันสวยงาม"
+     }
+    },
+    "dancing": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "Listen to the long drums! What are the people in the parade doing?",
+      "th": "ฟังเสียงกลองยาวสิ คนในขบวนแห่กำลังทำอะไรกันอยู่"
+     },
+     "prompt": {
+      "en": "Describe what you see now.",
+      "th": "บรรยายสิ่งที่เห็นตอนนี้"
+     },
+     "hint": {
+      "en": "They are + verb-ing.",
+      "th": "They are + กริยาเติม -ing"
+     },
+     "why": {
+      "en": "They are dancing to the drum music. are + -ing for something happening now",
+      "th": "They are dancing to the drum music. แปลว่า พวกเขากำลังเต้นรำตามจังหวะกลอง"
+     },
+     "reply": {
+      "en": "Let's dance too!"
+     },
+     "choices": [
+      {
+       "en": "They dancing to the drum music."
+      },
+      {
+       "en": "They are dance to the drum music."
+      },
+      {
+       "en": "They are dancing to the drum music."
+      }
+     ],
+     "answer": 2
+    },
+    "carrying": {
+     "kind": "order",
+     "speaker": "Uncle Kham",
+     "line": {
+      "en": "Look, the young men are lifting our rocket! What are they doing?",
+      "th": "ดูสิ หนุ่ม ๆ กำลังยกบั้งไฟของเรา พวกเขากำลังทำอะไรอยู่"
+     },
+     "prompt": {
+      "en": "Put the words in order.",
+      "th": "เรียงคำให้ถูกต้อง"
+     },
+     "hint": {
+      "en": "Start with They are …",
+      "th": "ขึ้นต้นด้วย They are …"
+     },
+     "why": {
+      "en": "They are carrying our rocket in the parade. are + carrying for something happening now",
+      "th": "They are carrying our rocket in the parade. แปลว่า พวกเขากำลังแห่บั้งไฟของเราไปในขบวน"
+     },
+     "reply": {
+      "en": "Our rocket is in the parade!"
+     },
+     "tokens": [
+      "They",
+      "are",
+      "carrying",
+      "our",
+      "rocket",
+      "in",
+      "the",
+      "parade."
+     ],
+     "answerText": {
+      "en": "They are carrying our rocket in the parade."
+     }
+    },
+    "hungry": {
+     "kind": "choice",
+     "speaker": "Grandma",
+     "line": {
+      "en": "You look hungry, dear! Would you like some sticky rice and grilled chicken?",
+      "th": "ดูหิวนะลูก กินข้าวเหนียวกับไก่ย่างไหมจ๊ะ"
+     },
+     "prompt": {
+      "en": "Answer Grandma politely.",
+      "th": "ตอบยายอย่างสุภาพ"
+     },
+     "hint": {
+      "en": "Answer Would you like …? with Yes, please.",
+      "th": "ตอบ Would you like …? ด้วย Yes, please."
+     },
+     "why": {
+      "en": "Yes, please. I'd love some. is a polite yes",
+      "th": "Yes, please. I'd love some. แปลว่า ได้เลย อยากกินมาก ตอบรับอย่างสุภาพ"
+     },
+     "reply": {
+      "en": "Here you are. Enjoy!"
+     },
+     "choices": [
+      {
+       "en": "Yes, please. I'd love some."
+      },
+      {
+       "en": "Yes, I would like."
+      },
+      {
+       "en": "No, I am chicken."
+      }
+     ],
+     "answer": 0
+    },
+    "offer": {
+     "kind": "speak",
+     "speaker": "Alex",
+     "line": {
+      "en": "Uncle Kham's team is hungry too. Offer them some food!",
+      "th": "ทีมของลุงคำก็หิวเหมือนกัน ชวนพวกเขากินอาหารหน่อย"
+     },
+     "prompt": {
+      "en": "Say it aloud.",
+      "th": "พูดออกเสียง"
+     },
+     "hint": {
+      "en": "Would you like some …?",
+      "th": "Would you like some …?"
+     },
+     "why": {
+      "en": "Would you like some …? offers food politely",
+      "th": "Would you like some …? ใช้ชวนหรือเสนออาหารอย่างสุภาพ"
+     },
+     "reply": {
+      "en": "Thank you! Som tam is my favourite."
+     },
+     "target": {
+      "en": "Would you like some sticky rice and som tam?",
+      "th": "รับข้าวเหนียวกับส้มตำไหม"
+     }
+    },
+    "back": {
+     "kind": "choice",
+     "speaker": "Uncle Kham",
+     "line": {
+      "en": "The rocket is ready on the launch tower. Tell the children what to do!",
+      "th": "บั้งไฟพร้อมอยู่บนฐานจุดแล้ว บอกเด็ก ๆ หน่อยว่าต้องทำอย่างไร"
+     },
+     "prompt": {
+      "en": "Give a safety instruction.",
+      "th": "บอกคำเตือนเพื่อความปลอดภัย"
+     },
+     "hint": {
+      "en": "Start with the verb. Use Don't for things not to do.",
+      "th": "ขึ้นต้นด้วยคำกริยา ใช้ Don't กับสิ่งที่ห้ามทำ"
+     },
+     "why": {
+      "en": "Stand back! Don't go near the tower. An instruction starts with the verb",
+      "th": "Stand back! Don't go near the tower. แปลว่า ถอยออกไป อย่าเข้าใกล้ฐาน ประโยคคำสั่งขึ้นต้นด้วยกริยา"
+     },
+     "reply": {
+      "en": "Good! Safety first."
+     },
+     "choices": [
+      {
+       "en": "Go near the tower, please!"
+      },
+      {
+       "en": "Stands back! Not go near the tower."
+      },
+      {
+       "en": "Stand back! Don't go near the tower."
+      }
+     ],
+     "answer": 2
+    },
+    "countdown": {
+     "kind": "speak",
+     "speaker": "Uncle Kham",
+     "line": {
+      "en": "Everyone is ready. Start the countdown!",
+      "th": "ทุกคนพร้อมแล้ว เริ่มนับถอยหลังเลย"
+     },
+     "prompt": {
+      "en": "Say it aloud.",
+      "th": "พูดออกเสียง"
+     },
+     "hint": {
+      "en": "Three, two, one …",
+      "th": "Three, two, one …"
+     },
+     "why": {
+      "en": "Count down from three, then cheer.",
+      "th": "นับถอยหลังจากสาม แล้วส่งเสียงเชียร์"
+     },
+     "reply": {
+      "en": "Whoosh! Look at it go!"
+     },
+     "target": {
+      "en": "Three, two, one … Go, rocket, go!",
+      "th": "สาม สอง หนึ่ง ไปเลยบั้งไฟ"
+     }
+    },
+    "higher": {
+     "kind": "listen",
+     "speaker": "Uncle Kham",
+     "line": {
+      "en": "Our rocket went up very high! But the rocket from the next village went higher than ours. That's OK. Next year our rocket will be bigger!",
+      "th": "บั้งไฟของเราขึ้นสูงมากเลย แต่บั้งไฟของหมู่บ้านข้าง ๆ ขึ้นสูงกว่าของเรา ไม่เป็นไร ปีหน้าบั้งไฟของเราจะใหญ่กว่านี้"
+     },
+     "prompt": {
+      "en": "Listen. Which rocket went higher?",
+      "th": "ฟังแล้วตอบว่าบั้งไฟลูกไหนขึ้นสูงกว่า"
+     },
+     "hint": {
+      "en": "Listen for higher than ours.",
+      "th": "ฟังช่วงที่พูดว่า higher than ours"
+     },
+     "why": {
+      "en": "The rocket from the next village went higher than ours. higher than compares two things",
+      "th": "บั้งไฟของหมู่บ้านข้าง ๆ ขึ้นสูงกว่าของเรา higher than ใช้เปรียบเทียบสองสิ่ง"
+     },
+     "reply": {
+      "en": "Next year we will win!"
+     },
+     "choices": [
+      {
+       "en": "Our rocket."
+      },
+      {
+       "en": "The rocket from the next village."
+      },
+      {
+       "en": "Nobody's rocket."
+      }
+     ],
+     "answer": 1
+    },
+    "went": {
+     "kind": "order",
+     "speaker": "Alex",
+     "line": {
+      "en": "My mum is on the phone. What can you tell her about today?",
+      "th": "แม่ของฉันโทรมา เล่าให้แม่ฟังหน่อยว่าวันนี้เป็นอย่างไร"
+     },
+     "prompt": {
+      "en": "Put the words in order.",
+      "th": "เรียงคำให้ถูกต้อง"
+     },
+     "hint": {
+      "en": "Start with Our rocket went …",
+      "th": "ขึ้นต้นด้วย Our rocket went …"
+     },
+     "why": {
+      "en": "went is the past of go. Use it for things that happened today",
+      "th": "went เป็นรูปอดีตของ go ใช้เล่าเรื่องที่เกิดขึ้นแล้ว"
+     },
+     "reply": {
+      "en": "Your mum says: Wow, well done!"
+     },
+     "tokens": [
+      "Our",
+      "rocket",
+      "went",
+      "up",
+      "very",
+      "high",
+      "into",
+      "the",
+      "sky."
+     ],
+     "answerText": {
+      "en": "Our rocket went up very high into the sky."
+     }
+    },
+    "thanks": {
+     "kind": "speak",
+     "speaker": "Alex",
+     "line": {
+      "en": "The festival is over. Say thank you to Uncle Kham!",
+      "th": "งานจบแล้ว ขอบคุณลุงคำหน่อย"
+     },
+     "prompt": {
+      "en": "Say it aloud.",
+      "th": "พูดออกเสียง"
+     },
+     "hint": {
+      "en": "Thank you, Uncle Kham! I had a …",
+      "th": "Thank you, Uncle Kham! I had a …"
+     },
+     "why": {
+      "en": "I had a great day. uses had, the past of have",
+      "th": "I had a great day. ใช้ had ซึ่งเป็นรูปอดีตของ have"
+     },
+     "reply": {
+      "en": "Come back next May!"
+     },
+     "target": {
+      "en": "Thank you, Uncle Kham! I had a great day at the Rocket Festival.",
+      "th": "ขอบคุณครับ/ค่ะ ลุงคำ วันนี้สนุกมากที่งานบุญบั้งไฟ"
+     }
+    }
+   },
+   "card": {
+    "intro": {
+     "en": "Write a card about the Rocket Festival: 2 short sentences.",
+     "th": "เขียนการ์ดเกี่ยวกับงานบุญบั้งไฟ 2 ประโยคสั้น ๆ"
+    },
+    "fields": [
+     {
+      "id": "when",
+      "label": {
+       "en": "1. When is the Rocket Festival?",
+       "th": "1. งานบุญบั้งไฟจัดเมื่อไร"
+      },
+      "example": {
+       "en": "The Rocket Festival is in May."
+      },
+      "help": {
+       "en": "Use in + month. At least 4 words.",
+       "th": "ใช้ in + ชื่อเดือน อย่างน้อย 4 คำ"
+      },
+      "rules": {
+       "minWords": 4,
+       "all": [
+        "\\bin\\b"
+       ]
+      }
+     },
+     {
+      "id": "why",
+      "label": {
+       "en": "2. Why do people send rockets up?",
+       "th": "2. ทำไมผู้คนจึงจุดบั้งไฟ"
+      },
+      "example": {
+       "en": "People send rockets up to ask for rain."
+      },
+      "help": {
+       "en": "Use to + verb. At least 4 words.",
+       "th": "ใช้ to + กริยา อย่างน้อย 4 คำ"
+      },
+      "rules": {
+       "minWords": 4,
+       "all": [
+        "\\bto\\b"
+       ]
+      }
+     }
+    ]
+   },
+   "speakPrompt": {
+    "en": "Listen, then say each line aloud like a member of the rocket team.",
+    "th": "ฟังแล้วพูดออกเสียงทีละประโยคเหมือนเป็นสมาชิกทีมบั้งไฟ"
+   },
+   "speaking": [
+    {
+     "en": "Can I join your rocket team?",
+     "th": "ขอเข้าร่วมทีมบั้งไฟได้ไหม"
+    },
+    {
+     "en": "Our rocket is long and colourful.",
+     "th": "บั้งไฟของเรายาวและมีสีสันสวยงาม"
+    },
+    {
+     "en": "Stand back!",
+     "th": "ถอยออกไป"
+    },
+    {
+     "en": "Our rocket went up very high.",
+     "th": "บั้งไฟของเราขึ้นสูงมาก"
     }
    ]
   }
