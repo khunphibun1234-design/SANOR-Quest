@@ -45,6 +45,17 @@ test('Map 03 bonus: Sports Day Photo Diary (Mind, polaroid strip)',async({page})
   await expect(page.locator('#photoStrip')).toBeHidden();
   expect(await page.evaluate(()=>SanorProfile.activity('07','photos').done)).toBe(true);
   expect(errors).toEqual([]);});
+test('Map 04 bonus: Hometown Live (live frame, Tom and Lily, salapao shops)',async({page})=>{test.setTimeout(MISSION_TIMEOUT);const errors=watch(page);
+  await page.goto('/phibun/?quality=low&speed=4');await page.evaluate(()=>{localStorage.clear();for(const m of ['guide','songkran','plans'])SanorProfile.record('03',m,{xp:300,done:true});});
+  await page.goto('/phibun/?quality=low&speed=4&mission=vlog');
+  await expect(page.locator('#missionTitle')).toHaveText('Hometown Live');await expect(page.locator('#missionNumber')).toHaveText('BONUS MISSION');
+  await page.fill('#playerName','Ploy');await page.click('#startBtn');
+  await expect(page.locator('#liveFrame')).toContainText('LIVE');
+  await playMission(page,{card:{visit:'You can see Kaeng Saphue in Phibun.',try:'You should try Phibun kuay jap.'}});
+  await expect(page.locator('#reportContent')).toContainText('360 XP');               // 13 questions × 20 + 100
+  await expect(page.locator('#liveFrame')).toBeHidden();
+  expect(await page.evaluate(()=>SanorProfile.activity('03','vlog').done)).toBe(true);
+  expect(errors).toEqual([]);});
 for(const [id,card,next] of [
   ['timetable',{time:'English is at half past nine.',favourite:'My favourite lesson is music.'},'Show Your Friend Around'],
   ['tour',{place:'This is our library.',like:'I like the music club.',invite:"Let's go to the canteen."},'Join the Music Club'],

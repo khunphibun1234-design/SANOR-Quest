@@ -36,3 +36,18 @@ body{background:#e4ebe0}
 @keyframes ps-flash{from{opacity:.75}to{opacity:0}}
 @media(prefers-reduced-motion:reduce){.ps-rec{animation:none}.photo-strip.flash::after{display:none}}
 @media(max-width:700px){.photo-strip{top:84px;right:8px;width:152px;padding:7px}.ps-cam{padding:2px 4px 6px;margin-bottom:6px}.ps-cam b{font-size:11.5px}.ps-cam small{font-size:10px}.photo-strip ol{gap:5px}.photo-strip li{font-size:9px;padding:3px}.ps-pic{height:28px;font-size:17px}}
+/* Map 04 bonus "Hometown Live": the snack-shop keeper, the salapao seller, Tom and Lily, and the live-video frame */
+.portrait.shopkeeper,.portrait.salapaoseller,.portrait.tom,.portrait.lily{font-size:0;background:#f6e6c9}
+.portrait.shopkeeper::before{content:"🍌";font-size:26px}.portrait.salapaoseller::before{content:"🥟";font-size:26px}
+.portrait.tom,.portrait.lily{background:#dbe8fa}.portrait.tom::before{content:"🧑🏼";font-size:26px}.portrait.lily::before{content:"👧🏼";font-size:26px}
+.live-frame{position:fixed;right:18px;top:88px;z-index:6;width:178px;height:300px;padding:9px;border-radius:24px;background:#111a1c;box-shadow:0 0 0 3px #3b4a49,0 14px 30px #0005;color:#fff;font:600 11px/1.3 Outfit,'Noto Sans Thai',sans-serif;pointer-events:none;overflow:hidden;display:flex;flex-direction:column}
+.live-frame[hidden]{display:none}
+.lf-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.lf-live{padding:2px 8px;border-radius:5px;background:#e0245e;letter-spacing:.08em;font-size:10.5px}.lf-views{padding:2px 7px;border-radius:5px;background:#ffffff26;font-size:10.5px}
+.lf-scene{flex:1;display:grid;place-items:center;margin:-22px -9px 0;font-size:68px;background:linear-gradient(#f7c58a,#7cc6d8 70%,#4b8a6a)}
+.lf-chat{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px}.lf-chat li{padding:4px 7px;border-radius:9px;background:#ffffff1f;font-weight:500;font-size:10.5px;animation:lf-in .35s ease-out}
+.lf-chat b{color:#9fd3e6;font-weight:700}
+.lf-hearts{position:absolute;right:0;bottom:0;width:60%;height:70%}.lf-hearts i{position:absolute;bottom:6px;font-style:normal;font-size:22px;color:#ff4d6d;text-shadow:0 1px 3px #0006;animation:lf-heart 1.6s ease-out forwards}
+@keyframes lf-heart{from{transform:translateY(0) scale(.6);opacity:1}to{transform:translateY(-170px) scale(1.15);opacity:0}}@keyframes lf-in{from{transform:translateY(8px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.lf-hearts{display:none}.lf-chat li{animation:none}}
+@media(max-width:700px){.live-frame{top:84px;right:8px;width:132px;height:224px;padding:7px;border-radius:18px}.lf-scene{font-size:46px;margin:-20px -7px 0}.lf-chat li{font-size:9.5px;padding:3px 5px}.lf-chat li:nth-child(-n+1){display:none}}
