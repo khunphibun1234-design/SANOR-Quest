@@ -1,6 +1,7 @@
 'use strict';
 /* Map 09 · Travel: a travel square with a departures board, an information desk, a train station,
- * a hotel, an airport terminal and a lost-and-found office. Places: content/worlds/05-travel.json */
+ * a hotel, an airport terminal and a lost-and-found office. Places: content/worlds/05-travel.json
+ * The bonus mission parks a van to Phibun by the square. */
 window.buildTravelWorld=function(e){
 const K=SQProps(e),{B,C,S,M,D,model,tri}=K;
 K.ground('#b4c6a0');K.paving(0,1,8,15,'#e3e1d8');for(let x=-3.6;x<4;x+=1.2)B(x,.075,1,.04,.012,15,'#cfccc0');K.paving(-5.6,-3.4,3,2.2);K.paving(5.6,-3.4,3,2.2);K.paving(5.6,4.2,3,2.2);K.paving(-5.6,4.2,3,2.2);K.finish();
@@ -27,6 +28,9 @@ const spots=[[-1.6,4.0],[1.6,3.4],[-2.4,1.6],[2.6,1.0],[-1.4,-2.2],[1.4,-2.8],[-
 const board=(()=>{for(let i=0;i<3;i++)for(const z of [5.5,5.7])B(-2.4,2.85-i*.32,z,2.3,.16,.02,'#fff1b8');return M();})();
 const bag=(()=>{B(6.6,.35,3.0,.55,.6,.32,'#3f6fb5');B(6.6,.7,3.0,.2,.08,.06,'#2f3438');B(6.88,.45,3.0,.04,.16,.12,'#c8434b');return M();})();
 const suitcases=(()=>{for(const [x,z,c] of [[-1.2,4.4,'#c45b5b'],[1.9,3.8,'#e0a64b'],[-2.0,-1.8,'#5e9a85']])B(x+.3,.3,z,.3,.45,.18,c);return M();})();
+// the van from Ubon to Phibun (bonus mission): white body, blue stripe, route board on the roof
+const van=(()=>{const x=-5.4,z=.8;B(x,.62,z,.95,.8,2.0,'#f4f5f2');B(x,1.15,z,.93,.26,1.92,'#2f3438');B(x,1.15,z+.97,.84,.24,.02,'#a9d3d6');B(x,1.33,z,.95,.1,2.0,'#f4f5f2');B(x,.5,z,.97,.1,2.02,'#3f6fb5');
+ B(x,1.47,z+.6,.7,.18,.06,'#3f6fb5');B(x,1.47,z+.635,.6,.09,.02,'#fff1b8');for(const [dx,dz] of [[-.47,-.6],[.47,-.6],[-.47,.62],[.47,.62]])B(x+dx,.2,z+dz,.1,.36,.36,'#2b2b2b');return M();})();
 return{colliders:K.colliders,render(t,yaw,fx={}){K.render(t);
  const n=Math.min(fx.travellers||0,spots.length);for(let i=0;i<n;i++){const [x,z]=spots[i],b=K.calm()?0:Math.sin(t*2+i)*.02;D(people[i%people.length],model(x,b,z,i*1.3));}
- if(n>2)D(suitcases);if(fx.board)D(board);if(fx.bag)D(bag);}};};
+ if(n>2)D(suitcases);if(fx.board)D(board);if(fx.bag)D(bag);if(fx.van)D(van);}};};

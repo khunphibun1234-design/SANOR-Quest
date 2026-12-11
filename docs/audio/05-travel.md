@@ -1,8 +1,8 @@
-# บทอัดเสียง · Map 05 · Travel
+# บทอัดเสียง · Map 09 · Travel
 
 สร้างอัตโนมัติด้วย `npm run audio` · อย่าแก้ไฟล์นี้เอง
 
-- ต้องอัดเพิ่ม **38** ไฟล์ จากทั้งหมด 38 ประโยค
+- ต้องอัดเพิ่ม **66** ไฟล์ จากทั้งหมด 66 ประโยค
 - อัดเป็น .mp3 (mono, 44.1 kHz) ตั้งชื่อไฟล์ตามคอลัมน์ "ชื่อไฟล์" แล้วส่งมาทั้งชุด
 - `{name}` คือชื่อเล่นของผู้เล่น: ให้พูดว่า "Mook" แทน
 
@@ -46,3 +46,31 @@
 | 36 | ⬜ | I'm so happy! Let's say thank you. | ดีใจมาก ไปขอบคุณกันเถอะ | `05-lostbag-grateful-line.mp3` | lostbag · grateful · line |
 | 37 | ⬜ | Thank you so much for your help! |  | `05-lostbag-grateful-answer.mp3` | lostbag · grateful · answer |
 | 38 | ⬜ | Excuse me, can you help us? | ขอโทษค่ะ/ครับ ช่วยเราหน่อยได้ไหม | `05-lostbag-speak-1.mp3` | lostbag · speaking 1 |
+| 39 | ⬜ | I'm in Bangkok now! I have one week in Thailand. I want to visit your hometown, Phibun Mangsahan. It's near Ubon Ratchathani. Can you help me? | ตอนนี้ฉันอยู่กรุงเทพฯ แล้ว ฉันมีเวลาหนึ่งสัปดาห์ในประเทศไทย ฉันอยากไปเที่ยวบ้านเกิดของเธอ พิบูลมังสาหาร ซึ่งอยู่ใกล้อุบลราชธานี ช่วยฉันหน่อยได้ไหม | `05-trip-plan-line.mp3` | trip · plan · line |
+| 40 | ⬜ | Phibun Mangsahan, near Ubon. |  | `05-trip-plan-answer.mp3` | trip · plan · answer |
+| 41 | ⬜ | Say hello to Alex and offer to help. | ทักทาย Alex และบอกว่าจะช่วย | `05-trip-welcome-line.mp3` | trip · welcome · line |
+| 42 | ⬜ | Welcome to Thailand! I can help you. | ยินดีต้อนรับสู่ประเทศไทย ฉันช่วยเธอได้ | `05-trip-welcome-say.mp3` | trip · welcome · say aloud |
+| 43 | ⬜ | Look at the board. The plane to Ubon takes about one hour. The night train takes about ten hours. Which is faster? | ดูป้ายสิ เครื่องบินไปอุบลฯ ใช้เวลาประมาณหนึ่งชั่วโมง รถไฟกลางคืนใช้เวลาประมาณสิบชั่วโมง อะไรเร็วกว่ากัน | `05-trip-faster-line.mp3` | trip · faster · line |
+| 44 | ⬜ | The plane is faster. |  | `05-trip-faster-answer.mp3` | trip · faster · answer |
+| 45 | ⬜ | A sleeper ticket on the night train is about 700 baht. The plane ticket costs more. Which is cheaper? | ตั๋วตู้นอนรถไฟกลางคืนประมาณ 700 บาท ตั๋วเครื่องบินแพงกว่า อะไรถูกกว่ากัน | `05-trip-cheaper-line.mp3` | trip · cheaper · line |
+| 46 | ⬜ | The train is cheaper. |  | `05-trip-cheaper-answer.mp3` | trip · cheaper · answer |
+| 47 | ⬜ | Ten hours on a train? Hmm… Why is the night train a good idea? | สิบชั่วโมงบนรถไฟเลยเหรอ อืม ทำไมรถไฟกลางคืนถึงเป็นความคิดที่ดีล่ะ | `05-trip-sleep-line.mp3` | trip · sleep · line |
+| 48 | ⬜ | We can sleep on the night train. |  | `05-trip-sleep-answer.mp3` | trip · sleep · answer |
+| 49 | ⬜ | Train number 23 leaves Krung Thep Aphiwat at 9:05 in the evening. It arrives in Ubon at 6:40 in the morning. | รถไฟขบวน 23 ออกจากสถานีกลางกรุงเทพอภิวัฒน์เวลา 21.05 น. ถึงอุบลฯ เวลา 06.40 น. | `05-trip-leave-line.mp3` | trip · leave · line |
+| 50 | ⬜ | At 9:05 in the evening. |  | `05-trip-leave-answer.mp3` | trip · leave · answer |
+| 51 | ⬜ | Hello! Where are you going? | สวัสดีค่ะ จะเดินทางไปไหนคะ | `05-trip-ticket-line.mp3` | trip · ticket · line |
+| 52 | ⬜ | Two sleeper tickets to Ubon, please. | ขอตั๋วตู้นอนไปอุบลฯ สองใบครับ/ค่ะ | `05-trip-ticket-say.mp3` | trip · ticket · say aloud |
+| 53 | ⬜ | Tomorrow morning we arrive in Ubon. Then what? Ask the information desk. | พรุ่งนี้เช้าเราถึงอุบลฯ แล้วจะไปต่ออย่างไร ลองถามที่จุดบริการข้อมูล | `05-trip-howget-line.mp3` | trip · howget · line |
+| 54 | ⬜ | How do I get to Phibun? |  | `05-trip-howget-answer.mp3` | trip · howget · answer |
+| 55 | ⬜ | Take a van from the bus terminal in Ubon. The vans leave every hour. It takes about 45 minutes and it costs 60 baht. | ขึ้นรถตู้ที่สถานีขนส่ง (บขส.) อุบลฯ รถตู้ออกทุกชั่วโมง ใช้เวลาประมาณ 45 นาที ค่ารถ 60 บาท | `05-trip-van-line.mp3` | trip · van · line |
+| 56 | ⬜ | 60 baht. |  | `05-trip-van-answer.mp3` | trip · van · answer |
+| 57 | ⬜ | And how long is the van ride to Phibun? | แล้วนั่งรถตู้ไปพิบูลฯ นานแค่ไหน | `05-trip-howlong-line.mp3` | trip · howlong · line |
+| 58 | ⬜ | It takes about 45 minutes. |  | `05-trip-howlong-answer.mp3` | trip · howlong · answer |
+| 59 | ⬜ | Hello, Mun River Homestay. How can I help you? | สวัสดีค่ะ โฮมสเตย์ริมมูลค่ะ มีอะไรให้ช่วยคะ | `05-trip-room-line.mp3` | trip · room · line |
+| 60 | ⬜ | I'd like a room for two nights, please. |  | `05-trip-room-answer.mp3` | trip · room · answer |
+| 61 | ⬜ | Our homestay is next to the Mun River. In the morning you can watch the sunrise and eat breakfast by the water. | โฮมสเตย์ของเราอยู่ติดแม่น้ำมูล ตอนเช้าดูพระอาทิตย์ขึ้นและกินอาหารเช้าริมน้ำได้ | `05-trip-river-line.mp3` | trip · river · line |
+| 62 | ⬜ | Next to the Mun River. |  | `05-trip-river-answer.mp3` | trip · river · answer |
+| 63 | ⬜ | Train 700 baht, van 60 baht. How much is the whole trip? Tell Alex. | รถไฟ 700 บาท รถตู้ 60 บาท ทั้งทริปรวมเท่าไร บอก Alex | `05-trip-total-line.mp3` | trip · total · line |
+| 64 | ⬜ | The whole trip costs 760 baht. | การเดินทางทั้งหมดใช้เงิน 760 บาท | `05-trip-total-say.mp3` | trip · total · say aloud |
+| 65 | ⬜ | The plane is faster than the train. | เครื่องบินเร็วกว่ารถไฟ | `05-trip-speak-1.mp3` | trip · speaking 1 |
+| 66 | ⬜ | See you in Phibun! | แล้วเจอกันที่พิบูลฯ | `05-trip-speak-4.mp3` | trip · speaking 4 |
