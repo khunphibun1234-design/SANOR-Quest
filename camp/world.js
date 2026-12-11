@@ -1,6 +1,7 @@
 'use strict';
 /* Map 08 · Weather: a riverside nature camp with a weather board at the gate, a campsite with tents,
  * a ranger station, a forest nature trail, a waterfall and pool, a camp hall (sala) and a campfire.
+ * The bonus mission adds a hot sun, rain or morning mist, season by season.
  * Places: content/worlds/09-camp.json */
 window.buildCampWorld=function(e){
 const K=SQProps(e),{B,C,S,M,D,model,tri}=K;
@@ -60,6 +61,10 @@ const flame=(()=>{S(0,.35,0,.32,.42,.32,'#f2a14e',10,6);S(0,.5,0,.2,.34,.2,'#f2c
 const hornbill=(()=>{S(0,0,0,.26,.2,.36,'#2b2522',10,6);S(0,.06,.32,.14,.14,.14,'#2b2522',8,5);C(0,.06,.52,.05,.02,.26,'#f2c14e',8);B(0,-.06,-.36,.18,.04,.3,'#f4efe6');return M();})();
 const drop=(()=>{B(0,0,0,.025,.28,.025,'#8fc4dc');return M();})();
 const rainbow=(()=>{['#e9806e','#f2a14e','#f2c14e','#7aa66e','#6fb0d6','#8a6fb0'].forEach((c,i)=>{for(let k=0;k<24;k++){const a=Math.PI*k/23,R=4.6-i*.2;S(Math.cos(a)*R,Math.sin(a)*R,0,.16,.16,.05,c,6,3);}});return M();})();
+// bonus "A Year in Phibun": a big hot sun, white morning mist that drifts low over the ground and a pale rain cloud
+const sun=(()=>{S(0,0,0,.85,.85,.85,'#ffcf5a',14,8);for(let i=0;i<10;i++){const a=i*Math.PI/5;S(Math.cos(a)*1.25,Math.sin(a)*1.25,0,.16,.16,.16,'#ffe08a',8,5);}return M();})();
+const mist=(()=>{S(0,0,0,1.1,.14,.7,'#f3f5f4',10,5);S(.8,.03,.25,.8,.12,.55,'#eef1f0',8,4);S(-.85,0,-.15,.85,.12,.55,'#f6f7f6',8,4);return M();})();
+const rainCloud=(()=>{S(0,0,0,1.2,.5,.8,'#a9b3bd',10,5);S(.9,-.1,.1,.8,.4,.6,'#b7c0c9',8,4);S(-.9,-.05,0,.9,.42,.6,'#9ea8b2',8,4);return M();})();
 const cloud=(()=>{S(0,0,0,1.2,.5,.8,'#6d7682',10,5);S(.9,-.1,.1,.8,.4,.6,'#7c8591',8,4);S(-.9,-.05,0,.9,.42,.6,'#5f6874',8,4);return M();})();
 return{colliders:K.colliders,render(t,yaw,fx={}){K.render(t);const calm=K.calm();
  const n=Math.min(fx.campers||0,seats.length);for(let i=0;i<n;i++){const [x,z]=seats[i],b=calm?0:Math.abs(Math.sin(t*1.8+i))*.03;D(campers[i%campers.length],model(x,b,z,Math.atan2(-x,.4-z)));}
@@ -67,4 +72,9 @@ return{colliders:K.colliders,render(t,yaw,fx={}){K.render(t);const calm=K.calm()
  if(fx.hornbill)D(hornbill,model(-6.4,4.5+(calm?0:Math.sin(t*1.3)*.05),-4.0,Math.PI/2));
  if(fx.storm){for(const [x,z] of [[-4,-2],[3,-1],[-1,3],[5,2]])D(cloud,model(x,6.2,z,0));
   if(!calm)for(let i=0;i<70;i++){const x=((i*37)%180)/10-9,z=((i*53)%160)/10-8,y=6-((t*7+i*.73)%6);D(drop,model(x,y,z,0));}}
- if(fx.rainbow)D(rainbow,model(0,1.0,-8.6,0));}};};
+ if(fx.rainbow)D(rainbow,model(0,1.0,-8.6,0));
+ // seasons of the bonus mission: hot (sun), rainy (clouds and rain) or cool (morning mist)
+ if(fx.season==='hot')D(sun,model(-1.5,5.6,-9.4,0,1+(calm?0:Math.sin(t*2)*.04)));
+ if(fx.season==='rainy'){for(const [x,z] of [[-4,-2],[3,-1],[-1,3],[5,2],[-6,-5]])D(rainCloud,model(x,6.4,z,0));
+  if(!calm)for(let i=0;i<70;i++){const x=((i*37)%180)/10-9,z=((i*53)%160)/10-8,y=6-((t*7+i*.73)%6);D(drop,model(x,y,z,0));}}
+ if(fx.season==='cool')for(const [i,[x,z]] of [[-5,-4],[4.5,-4.5],[-2,1],[3,2.5],[-6,3.5],[0,-6],[6.5,0]].entries())D(mist,model(x+(calm?0:Math.sin(t*.3+i)*.6),.25+(i%3)*.1,z,i));}};};

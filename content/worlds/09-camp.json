@@ -123,6 +123,9 @@
   "trail",
   "storm"
  ],
+ "bonus": [
+  "year"
+ ],
  "missions": [
   {
    "id": "pack",
@@ -1242,6 +1245,581 @@
     {
      "en": "The best part was the waterfall.",
      "th": "ช่วงที่ดีที่สุดคือน้ำตก"
+    }
+   ]
+  },
+  {
+   "id": "year",
+   "type": "story",
+   "bonus": true,
+   "title": {
+    "en": "A Year in Phibun",
+    "th": "หนึ่งปีในพิบูลฯ"
+   },
+   "icon": "🗓️",
+   "summary": {
+    "en": "Bonus: Tom and Lily in London ask about Thai weather. Show them Phibun's hot, rainy and cool seasons and compare them with London.",
+    "th": "โบนัส: Tom กับ Lily ที่ลอนดอนถามเรื่องอากาศเมืองไทย พาไปดูฤดูร้อน ฤดูฝน และฤดูหนาวของพิบูลฯ แล้วเปรียบเทียบกับลอนดอน"
+   },
+   "stages": [
+    {
+     "id": "letter",
+     "title": "A message from London",
+     "subtitle": "At the weather board",
+     "th": "ข้อความจากลอนดอน",
+     "target": "board",
+     "go": "Go to the weather board. You have a video message!",
+     "questions": [
+      "message",
+      "three"
+     ]
+    },
+    {
+     "id": "hot",
+     "title": "The hot season",
+     "subtitle": "At the campsite",
+     "th": "ฤดูร้อน",
+     "target": "tents",
+     "go": "Go to the campsite. It is April and very hot!",
+     "questions": [
+      "degrees",
+      "songkran",
+      "hotter"
+     ]
+    },
+    {
+     "id": "rainy",
+     "title": "The rainy season",
+     "subtitle": "On the nature trail",
+     "th": "ฤดูฝน",
+     "target": "trail",
+     "go": "Go to the nature trail. Now it is the rainy season.",
+     "questions": [
+      "rice",
+      "umbrella"
+     ]
+    },
+    {
+     "id": "cool",
+     "title": "The cool season",
+     "subtitle": "At the waterfall",
+     "th": "ฤดูหนาว",
+     "target": "river",
+     "go": "Go to the waterfall on a cool, foggy morning.",
+     "questions": [
+      "foggy",
+      "alms",
+      "jacket"
+     ]
+    },
+    {
+     "id": "reply",
+     "title": "Reply to London",
+     "subtitle": "At the campfire",
+     "th": "ตอบกลับลอนดอน",
+     "target": "fire",
+     "go": "Go to the campfire to finish your message.",
+     "questions": [
+      "best",
+      "wettest",
+      "bye"
+     ]
+    },
+    {
+     "id": "card",
+     "title": "My weather card",
+     "subtitle": "At the campfire",
+     "th": "การ์ดอากาศของฉัน",
+     "target": "fire",
+     "go": "Write your weather card.",
+     "questions": []
+    }
+   ],
+   "questions": {
+    "message": {
+     "kind": "listen",
+     "speaker": "Lily",
+     "line": {
+      "en": "Hi from London! Our class project is called Weather around the World. Here in London it's cool and it often rains. What's the weather like in Thailand?",
+      "th": "สวัสดีจากลอนดอน โครงงานของห้องเราชื่อ อากาศรอบโลก ที่ลอนดอนอากาศเย็นและฝนตกบ่อย ที่ประเทศไทยอากาศเป็นอย่างไรบ้าง"
+     },
+     "prompt": {
+      "en": "Listen to Lily's video message. What's the weather like in London?",
+      "th": "ฟังคลิปข้อความของ Lily แล้วตอบว่าอากาศที่ลอนดอนเป็นอย่างไร"
+     },
+     "hint": {
+      "en": "Listen for Here in London it's …",
+      "th": "ฟังช่วงที่พูดว่า Here in London it's …"
+     },
+     "why": {
+      "en": "In London it's cool and it often rains. often means many times",
+      "th": "ที่ลอนดอนอากาศเย็นและฝนตกบ่อย often แปลว่า บ่อย ๆ"
+     },
+     "reply": {
+      "en": "Let's answer Tom and Lily!"
+     },
+     "choices": [
+      {
+       "en": "Hot and sunny every day."
+      },
+      {
+       "en": "Cool, and it often rains."
+      },
+      {
+       "en": "Snowy all year."
+      }
+     ],
+     "answer": 1
+    },
+    "three": {
+     "kind": "speak",
+     "speaker": "Alex",
+     "line": {
+      "en": "Start your video message. Tell them about the seasons in Thailand!",
+      "th": "เริ่มอัดคลิปตอบกลับ เล่าเรื่องฤดูในประเทศไทยให้ฟัง"
+     },
+     "prompt": {
+      "en": "Say it aloud in your video message.",
+      "th": "พูดออกเสียงในคลิปข้อความ"
+     },
+     "hint": {
+      "en": "We have three seasons in Thailand: …",
+      "th": "We have three seasons in Thailand: …"
+     },
+     "why": {
+      "en": "hot, rainy and cool are the three seasons of Thailand",
+      "th": "ฤดูร้อน ฤดูฝน และฤดูหนาว คือสามฤดูของไทย"
+     },
+     "reply": {
+      "en": "Lily replies: Only three? We have four!"
+     },
+     "target": {
+      "en": "We have three seasons in Thailand: hot, rainy and cool.",
+      "th": "ประเทศไทยมีสามฤดู คือ ฤดูร้อน ฤดูฝน และฤดูหนาว"
+     }
+    },
+    "degrees": {
+     "kind": "choice",
+     "speaker": "Tom",
+     "line": {
+      "en": "The hot season is from March to May. How hot is it in April?",
+      "th": "ฤดูร้อนคือมีนาคมถึงพฤษภาคม เดือนเมษายนร้อนแค่ไหน"
+     },
+     "prompt": {
+      "en": "Answer Tom. Look at the thermometer!",
+      "th": "ตอบ Tom ดูที่เทอร์โมมิเตอร์"
+     },
+     "hint": {
+      "en": "It's about … degrees.",
+      "th": "It's about … degrees."
+     },
+     "why": {
+      "en": "It's about 39 degrees! degrees takes s after a number bigger than one",
+      "th": "It's about 39 degrees! แปลว่า ประมาณ 39 องศา degrees เติม s เมื่อมากกว่าหนึ่ง"
+     },
+     "reply": {
+      "en": "39 degrees? That's like an oven!"
+     },
+     "choices": [
+      {
+       "en": "It's 39 degree."
+      },
+      {
+       "en": "It's about 39 degrees!"
+      },
+      {
+       "en": "It is 39 hot."
+      }
+     ],
+     "answer": 1
+    },
+    "songkran": {
+     "kind": "order",
+     "speaker": "Alex",
+     "line": {
+      "en": "It's so hot! What do we do in April in Phibun? Tell Tom and Lily.",
+      "th": "ร้อนมาก เดือนเมษายนคนพิบูลฯ ทำอะไรกัน เล่าให้ Tom กับ Lily ฟัง"
+     },
+     "prompt": {
+      "en": "Put the words in order.",
+      "th": "เรียงคำให้ถูกต้อง"
+     },
+     "hint": {
+      "en": "Start with In April we …",
+      "th": "ขึ้นต้นด้วย In April we …"
+     },
+     "why": {
+      "en": "In April we play with water at Songkran. in + month tells when",
+      "th": "In April we play with water at Songkran. แปลว่า เดือนเมษายนเราเล่นน้ำสงกรานต์ ใช้ in + ชื่อเดือน บอกเวลา"
+     },
+     "reply": {
+      "en": "Tom says: A water festival? Amazing!"
+     },
+     "tokens": [
+      "In",
+      "April",
+      "we",
+      "play",
+      "with",
+      "water",
+      "at",
+      "Songkran."
+     ],
+     "answerText": {
+      "en": "In April we play with water at Songkran."
+     }
+    },
+    "hotter": {
+     "kind": "speak",
+     "speaker": "Alex",
+     "line": {
+      "en": "London is about 15 degrees in April. Compare Phibun and London!",
+      "th": "เดือนเมษายนลอนดอนประมาณ 15 องศา เปรียบเทียบพิบูลฯ กับลอนดอน"
+     },
+     "prompt": {
+      "en": "Say it aloud in your video message.",
+      "th": "พูดออกเสียงในคลิปข้อความ"
+     },
+     "hint": {
+      "en": "Phibun is much … than London …",
+      "th": "Phibun is much … than London …"
+     },
+     "why": {
+      "en": "hotter than compares two places; much makes it stronger",
+      "th": "hotter than ใช้เปรียบเทียบสองสถานที่ much ช่วยเน้นว่ามากกว่ามาก"
+     },
+     "reply": {
+      "en": "Lily says: I want to come in April!"
+     },
+     "target": {
+      "en": "Phibun is much hotter than London in April!",
+      "th": "เดือนเมษายนพิบูลฯ ร้อนกว่าลอนดอนมาก"
+     }
+    },
+    "rice": {
+     "kind": "listen",
+     "speaker": "Ranger",
+     "line": {
+      "en": "The rainy season is from June to October. It rains almost every day. Farmers plant rice in the fields, and the Mun River gets very high.",
+      "th": "ฤดูฝนคือมิถุนายนถึงตุลาคม ฝนตกเกือบทุกวัน ชาวนาดำนาในทุ่ง และน้ำในแม่น้ำมูลขึ้นสูงมาก"
+     },
+     "prompt": {
+      "en": "Listen. What do farmers do in the rainy season?",
+      "th": "ฟังแล้วตอบว่าฤดูฝนชาวนาทำอะไร"
+     },
+     "hint": {
+      "en": "Listen for Farmers …",
+      "th": "ฟังช่วงที่พูดว่า Farmers …"
+     },
+     "why": {
+      "en": "Farmers plant rice in the fields in the rainy season",
+      "th": "ฤดูฝนชาวนาดำนาในทุ่ง"
+     },
+     "reply": {
+      "en": "The rice fields are so green!"
+     },
+     "choices": [
+      {
+       "en": "They play with water."
+      },
+      {
+       "en": "They sit by a fire."
+      },
+      {
+       "en": "They plant rice in the fields."
+      }
+     ],
+     "answer": 2
+    },
+    "umbrella": {
+     "kind": "speak",
+     "speaker": "Lily",
+     "line": {
+      "en": "I want to visit in the rainy season! What should I bring?",
+      "th": "ฉันอยากไปเที่ยวช่วงฤดูฝน ควรเอาอะไรไปบ้าง"
+     },
+     "prompt": {
+      "en": "Say it aloud in your video message.",
+      "th": "พูดออกเสียงในคลิปข้อความ"
+     },
+     "hint": {
+      "en": "You should bring …",
+      "th": "You should bring …"
+     },
+     "why": {
+      "en": "You should … gives advice",
+      "th": "You should … ใช้ให้คำแนะนำ"
+     },
+     "reply": {
+      "en": "OK! I'll pack my umbrella."
+     },
+     "target": {
+      "en": "You should bring an umbrella and a raincoat.",
+      "th": "คุณควรเอาร่มกับเสื้อกันฝนไปด้วย"
+     }
+    },
+    "foggy": {
+     "kind": "choice",
+     "speaker": "Alex",
+     "line": {
+      "en": "Brr! It's December. Look at the waterfall this morning. What's the weather like?",
+      "th": "หนาวจัง ตอนนี้เดือนธันวาคม ดูน้ำตกเช้านี้สิ อากาศเป็นอย่างไร"
+     },
+     "prompt": {
+      "en": "Describe the weather now.",
+      "th": "บรรยายสภาพอากาศตอนนี้"
+     },
+     "hint": {
+      "en": "It's + weather words.",
+      "th": "It's + คำบอกสภาพอากาศ"
+     },
+     "why": {
+      "en": "It's foggy and cool. foggy comes from fog + y",
+      "th": "It's foggy and cool. แปลว่า มีหมอกและอากาศเย็น foggy มาจาก fog + y"
+     },
+     "reply": {
+      "en": "I can hardly see the trees!"
+     },
+     "choices": [
+      {
+       "en": "It's hot and sunny."
+      },
+      {
+       "en": "It is fog and cool."
+      },
+      {
+       "en": "It's foggy and cool."
+      }
+     ],
+     "answer": 2
+    },
+    "alms": {
+     "kind": "listen",
+     "speaker": "Ranger",
+     "line": {
+      "en": "The cool season is from November to February. It's about 20 degrees in the morning, so people wear jackets and sit by a fire. Early in the morning, people give food to the monks.",
+      "th": "ฤดูหนาวคือพฤศจิกายนถึงกุมภาพันธ์ ตอนเช้าประมาณ 20 องศา ผู้คนใส่เสื้อกันหนาวและผิงไฟ ตอนเช้าตรู่ผู้คนใส่บาตรพระ"
+     },
+     "prompt": {
+      "en": "Listen. What do people do early in the morning?",
+      "th": "ฟังแล้วตอบว่าผู้คนทำอะไรตอนเช้าตรู่"
+     },
+     "hint": {
+      "en": "Listen for Early in the morning …",
+      "th": "ฟังช่วงที่พูดว่า Early in the morning …"
+     },
+     "why": {
+      "en": "Early in the morning, people give food to the monks",
+      "th": "ตอนเช้าตรู่ผู้คนใส่บาตรพระ"
+     },
+     "reply": {
+      "en": "That is a beautiful thing to do."
+     },
+     "choices": [
+      {
+       "en": "They give food to the monks."
+      },
+      {
+       "en": "They plant rice."
+      },
+      {
+       "en": "They swim in the river."
+      }
+     ],
+     "answer": 0
+    },
+    "jacket": {
+     "kind": "speak",
+     "speaker": "Alex",
+     "line": {
+      "en": "Tom and Lily think Thailand is always hot. Tell them what to wear in the cool season!",
+      "th": "Tom กับ Lily คิดว่าเมืองไทยร้อนตลอด บอกพวกเขาว่าฤดูหนาวควรใส่อะไร"
+     },
+     "prompt": {
+      "en": "Say it aloud in your video message.",
+      "th": "พูดออกเสียงในคลิปข้อความ"
+     },
+     "hint": {
+      "en": "In the cool season, you should wear …",
+      "th": "In the cool season, you should wear …"
+     },
+     "why": {
+      "en": "You should wear … gives advice about clothes",
+      "th": "You should wear … ใช้แนะนำการแต่งตัว"
+     },
+     "reply": {
+      "en": "Tom says: A jacket in Thailand? Wow!"
+     },
+     "target": {
+      "en": "In the cool season, you should wear a jacket in the morning.",
+      "th": "ฤดูหนาวควรใส่เสื้อกันหนาวตอนเช้า"
+     }
+    },
+    "best": {
+     "kind": "choice",
+     "speaker": "Tom",
+     "line": {
+      "en": "Thanks for the video! Which season do you like best? Why?",
+      "th": "ขอบคุณสำหรับคลิปนะ เธอชอบฤดูไหนที่สุด เพราะอะไร"
+     },
+     "prompt": {
+      "en": "Choose the correct answer.",
+      "th": "เลือกคำตอบที่ถูกต้อง"
+     },
+     "hint": {
+      "en": "I like the … season best because …",
+      "th": "I like the … season best because …"
+     },
+     "why": {
+      "en": "I like the cool season best because it's not too hot. best goes at the end of I like …",
+      "th": "I like the cool season best because it's not too hot. แปลว่า ชอบฤดูหนาวที่สุดเพราะไม่ร้อนเกินไป"
+     },
+     "reply": {
+      "en": "Good choice! Me too."
+     },
+     "choices": [
+      {
+       "en": "I like best the cool season because it's not too hot."
+      },
+      {
+       "en": "I like the cool season most good because it's not too hot."
+      },
+      {
+       "en": "I like the cool season best because it's not too hot."
+      }
+     ],
+     "answer": 2
+    },
+    "wettest": {
+     "kind": "order",
+     "speaker": "Lily",
+     "line": {
+      "en": "Which season has the most rain in Thailand?",
+      "th": "ประเทศไทยฤดูไหนฝนตกมากที่สุด"
+     },
+     "prompt": {
+      "en": "Put the words in order.",
+      "th": "เรียงคำให้ถูกต้อง"
+     },
+     "hint": {
+      "en": "Start with The rainy season is …",
+      "th": "ขึ้นต้นด้วย The rainy season is …"
+     },
+     "why": {
+      "en": "the wettest is the superlative of wet",
+      "th": "the wettest เป็นขั้นสุดของ wet แปลว่า เปียกชื้นที่สุด"
+     },
+     "reply": {
+      "en": "Thank you! Now our project is finished."
+     },
+     "tokens": [
+      "The",
+      "rainy",
+      "season",
+      "is",
+      "the",
+      "wettest."
+     ],
+     "answerText": {
+      "en": "The rainy season is the wettest."
+     }
+    },
+    "bye": {
+     "kind": "speak",
+     "speaker": "Alex",
+     "line": {
+      "en": "End your video message. Invite Tom and Lily to Phibun!",
+      "th": "ปิดคลิปข้อความ ชวน Tom กับ Lily มาเที่ยวพิบูลฯ"
+     },
+     "prompt": {
+      "en": "Say it aloud in your video message.",
+      "th": "พูดออกเสียงในคลิปข้อความ"
+     },
+     "hint": {
+      "en": "Come to Phibun in the … See you soon!",
+      "th": "Come to Phibun in the … See you soon!"
+     },
+     "why": {
+      "en": "Come to … in the … season invites a friend",
+      "th": "Come to … in the … season ใช้ชวนเพื่อนมาเที่ยว"
+     },
+     "reply": {
+      "en": "Tom and Lily send lots of hearts!"
+     },
+     "target": {
+      "en": "Come to Phibun in the cool season. See you soon!",
+      "th": "มาเที่ยวพิบูลฯ ช่วงฤดูหนาวนะ แล้วพบกัน"
+     }
+    }
+   },
+   "card": {
+    "intro": {
+     "en": "Write a weather card for the class in London: 2 short sentences.",
+     "th": "เขียนการ์ดเรื่องอากาศให้ห้องเรียนที่ลอนดอน 2 ประโยคสั้น ๆ"
+    },
+    "fields": [
+     {
+      "id": "weather",
+      "label": {
+       "en": "1. What's the weather like in Phibun in your favourite season?",
+       "th": "1. ฤดูที่คุณชอบ อากาศที่พิบูลฯ เป็นอย่างไร"
+      },
+      "example": {
+       "en": "It's cool and foggy in the morning."
+      },
+      "help": {
+       "en": "Use It's … with a weather word. At least 4 words.",
+       "th": "ใช้ It's … กับคำบอกสภาพอากาศ อย่างน้อย 4 คำ"
+      },
+      "rules": {
+       "minWords": 4,
+       "any": [
+        "\\b(hot|rainy|cool|cold|sunny|wet|warm|foggy|cloudy|windy)\\b"
+       ]
+      }
+     },
+     {
+      "id": "season",
+      "label": {
+       "en": "2. Which season do you like best? Why?",
+       "th": "2. คุณชอบฤดูไหนที่สุด เพราะอะไร"
+      },
+      "example": {
+       "en": "I like the rainy season best because the fields are green."
+      },
+      "help": {
+       "en": "Use … because … At least 6 words.",
+       "th": "ใช้ … because … อย่างน้อย 6 คำ"
+      },
+      "rules": {
+       "minWords": 6,
+       "all": [
+        "\\bbecause\\b"
+       ]
+      }
+     }
+    ]
+   },
+   "speakPrompt": {
+    "en": "Listen, then say each line aloud for your video message.",
+    "th": "ฟังแล้วพูดออกเสียงทีละประโยคสำหรับคลิปข้อความ"
+   },
+   "speaking": [
+    {
+     "en": "We have three seasons in Thailand.",
+     "th": "ประเทศไทยมีสามฤดู"
+    },
+    {
+     "en": "Phibun is hotter than London.",
+     "th": "พิบูลฯ ร้อนกว่าลอนดอน"
+    },
+    {
+     "en": "You should bring an umbrella.",
+     "th": "คุณควรเอาร่มไปด้วย"
+    },
+    {
+     "en": "See you soon!",
+     "th": "แล้วพบกัน"
     }
    ]
   }

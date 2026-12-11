@@ -89,6 +89,17 @@ test('Map 07 bonus: Hometown Heroes (podcast, hero cards)',async({page})=>{test.
   await expect(page.locator('#heroCards')).toBeHidden();
   expect(await page.evaluate(()=>SanorProfile.activity('08','heroes').done)).toBe(true);
   expect(errors).toEqual([]);});
+test('Map 08 bonus: A Year in Phibun (season wheel, thermometers)',async({page})=>{test.setTimeout(MISSION_TIMEOUT);const errors=watch(page);
+  await page.goto('/camp/?quality=low&speed=4');await page.evaluate(()=>{localStorage.clear();for(const m of ['pack','trail','storm'])SanorProfile.record('09',m,{xp:300,done:true});});
+  await page.goto('/camp/?quality=low&speed=4&mission=year');
+  await expect(page.locator('#missionTitle')).toHaveText('A Year in Phibun');await expect(page.locator('#missionNumber')).toHaveText('BONUS MISSION');
+  await page.fill('#playerName','Ploy');await page.click('#startBtn');
+  await expect(page.locator('#seasonWheel')).toContainText('Hot · Rainy · Cool');
+  await playMission(page,{card:{weather:"It's cool and foggy in the morning.",season:'I like the rainy season best because the fields are green.'}});
+  await expect(page.locator('#reportContent')).toContainText('360 XP');               // 13 questions × 20 + 100
+  await expect(page.locator('#seasonWheel')).toBeHidden();
+  expect(await page.evaluate(()=>SanorProfile.activity('09','year').done)).toBe(true);
+  expect(errors).toEqual([]);});
 for(const [id,card,next] of [
   ['timetable',{time:'English is at half past nine.',favourite:'My favourite lesson is music.'},'Show Your Friend Around'],
   ['tour',{place:'This is our library.',like:'I like the music club.',invite:"Let's go to the canteen."},'Join the Music Club'],
