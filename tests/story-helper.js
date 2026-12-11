@@ -18,7 +18,9 @@ exports.playMission=async(page,{card})=>{
         await area.locator('.sq-check').click();}
       else if(await area.locator('.sq-skip').count())await area.getByRole('button',{name:/I said it/}).click();   // speak: self-check
       else for(const b of await area.locator('.choice').all()){if(await page.locator('#nextQuestion').isVisible())break;if(await b.isEnabled())await b.click();}
-      await expect(page.locator('#nextQuestion')).toBeVisible();await page.click('#nextQuestion');continue;}
+      await expect(page.locator('#nextQuestion')).toBeVisible();
+      if(await page.locator('.sq-coach').count())await page.locator('.sq-coach button').last().click();   // a help banner (after many wrong tries) covers Continue: close it like a student would
+      await page.click('#nextQuestion');continue;}
     await page.click('#guideBtn');
     await expect.poll(async()=>await visible('#dialogOverlay')||await visible('#reportOverlay'),{timeout:60_000}).toBe(true);}
   throw new Error('mission did not finish');};
