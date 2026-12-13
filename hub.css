@@ -91,6 +91,12 @@ body{background:#fbf6ee}
 .hero h1>span{color:#3d7b45;background:linear-gradient(90deg,#2f6b3d,#5d9150);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .hero .title-spark{-webkit-text-fill-color:#c99a3e;color:#c99a3e;font-size:.5em;vertical-align:.45em;margin-left:6px}
 .hero-rule{display:block;width:56px;height:3px;border-radius:2px;background:#c99a3e;margin:20px 0 16px}
+.hero-banner{display:block}
+.hero-banner img{display:block;width:100%;height:auto;border-radius:0 28px 28px 0}
+/* wide screens: the banner carries the slogan, so the h1 text is kept for screen readers only */
+@media(min-width:701px){.hero{padding-top:18px}.hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.hero-rule{margin-top:6px}}
+/* phones: the slogan stays as text and the picture shows the two students */
+@media(max-width:700px){.hero-banner img{border-radius:22px;margin-top:18px}}
 .hero .intro-copy{font-size:18px;line-height:1.6;color:#33453a}
 .hero .intro-copy .th{display:block;font-size:14px;color:#5f7062}
 .class-strip{flex-direction:column;align-items:stretch;gap:12px;margin:0 0 16px}
