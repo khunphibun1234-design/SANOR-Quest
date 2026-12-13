@@ -105,6 +105,10 @@ body{background:#fbf6ee}
  background:linear-gradient(180deg,var(--forest-2),var(--forest));box-shadow:0 8px 20px #1d5e3833,inset 0 1px 0 #ffffff26;font:700 clamp(22px,3.4vw,30px)/1.1 var(--display);text-align:left;transition:transform .15s,box-shadow .15s}
 .class-chip.join-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px #1d5e3840}
 .join-icon{font-size:1.15em}.join-text{flex:1;display:grid;gap:3px}.join-text small{font:500 13px var(--body);color:#d9ead6}.join-arrow{font-size:1.1em;font-weight:500}
+/* the join button is the teacher's artwork (images/brand/join-class.webp): no green box behind it */
+.class-chip.join-cta:has(.join-art){align-self:flex-start;width:min(100%,640px);padding:0;min-height:0;background:none;box-shadow:none;border-radius:999px;display:block;line-height:0;filter:drop-shadow(0 8px 14px #1d5e3826)}
+.class-chip.join-cta:has(.join-art):hover{box-shadow:none;filter:drop-shadow(0 12px 18px #1d5e3833)}
+.join-art{display:block;width:100%;height:auto}
 .daily-review{gap:16px;padding:16px 18px;margin:0 0 34px;border-radius:20px;background:#fffdf8;border:1.5px solid #e3dfd0;box-shadow:none}
 .dr-icon{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#e2ebdd;padding-right:0;position:relative}
 .dr-icon svg{width:28px;height:28px;fill:none;stroke:var(--forest);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -134,7 +138,7 @@ body{background:#fbf6ee}
 @media(max-width:800px){.site-header nav>a{display:none}.brand small{display:none}.explore-layout{gap:8px}}
 @media(max-width:480px){.hero{padding:22px 0 20px}.hero h1{font-size:40px;letter-spacing:-1px}.hero .intro-copy{font-size:16px}.hero-rule{margin:16px 0 12px}
  .brand>span{padding-left:10px}.brand img{width:64px;height:64px}
- .class-chip.join-cta{min-height:66px;padding:12px 20px;gap:14px}
+ .class-chip.join-cta:not(:has(.join-art)){min-height:66px;padding:12px 20px;gap:14px}
  .daily-review{padding:12px 14px;gap:12px;margin-bottom:26px}.dr-icon{width:44px;height:44px}.dr-icon svg{width:24px;height:24px}.dr-count{padding:7px 18px;font-size:16px}
  .section-line{flex-direction:row;align-items:center}.town-map{margin:0 -10px}}
 .town-map{flex:none}.atlas-wrap{justify-content:flex-start}
