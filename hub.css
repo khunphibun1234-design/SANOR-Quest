@@ -135,6 +135,15 @@ body{background:#fbf6ee}
 .atlas-hint>span:first-child:before,.atlas-hint>span:first-child:after{content:'';width:clamp(40px,9vw,90px);height:2px;background:#c99a3e;border-radius:1px}
 .atlas-hint .th{font-size:12px;color:#617262}
 @media(prefers-reduced-motion:reduce){.town-node.selected .town-ring{animation:none}}
+/* town map buttons: a shine that sweeps the ten name plates in turn, and running lights round the chosen world (2026-12) */
+.town-shine,.town-lights{pointer-events:none}
+.town-shine{mix-blend-mode:screen;animation:town-shine 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center;transform:translateX(0) skewX(-22deg)}
+@keyframes town-shine{0%{transform:translateX(0) skewX(-22deg)}14%,100%{transform:translateX(var(--sweep)) skewX(-22deg)}}
+.town-lights{fill:none;stroke:#fffbe6;stroke-width:9;stroke-linecap:round;stroke-dasharray:.1 2.4;opacity:0;filter:drop-shadow(0 0 5px #ffcf40) drop-shadow(0 0 2px #fff)}
+.town-node.selected .town-lights{opacity:1;animation:town-lights 2.5s linear infinite}
+@keyframes town-lights{to{stroke-dashoffset:-10}}
+@media(prefers-reduced-motion:reduce){.town-shine{display:none}.town-node.selected .town-lights{animation:none}}
+:root[data-motion=reduce] .town-shine{display:none}:root[data-motion=reduce] .town-node.selected .town-lights,:root[data-motion=reduce] .town-node.selected .town-ring{animation:none}
 @media(max-width:800px){.site-header nav>a{display:none}.brand small{display:none}.explore-layout{gap:8px}}
 @media(max-width:480px){.hero{padding:22px 0 20px}.hero h1{font-size:40px;letter-spacing:-1px}.hero .intro-copy{font-size:16px}.hero-rule{margin:16px 0 12px}
  .brand>span{padding-left:10px}.brand img{width:64px;height:64px}
