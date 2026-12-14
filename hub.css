@@ -239,6 +239,8 @@ body{background:#fbf6ee}
 @media(max-width:800px){.map-cards{grid-template-columns:repeat(2,1fr)}}
 /* town map: the stained-glass window gets a soft frame (design 2026-12) */
 .town-map .town-svg{border-radius:22px;overflow:hidden;box-shadow:0 0 0 3px #d9af60,0 14px 32px #1d3a2a38}
+/* the gold frame hugs the picture on every side: on tablets and phones the window fills the width (up to 600px) instead of being letterboxed by a height cap */
+@media(max-width:800px){.town-map{margin:0}.town-map .town-svg{max-height:none;width:100%;max-width:600px;margin:0 auto}}
 /* world cards, text only (2026-12): the town map above already shows the pictures, so the cards stay short */
 .map-cards .text-card{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto 1fr;align-items:center;gap:2px 8px;padding:10px 12px;text-align:left}
 .map-cards .text-card.selected{padding:9px 11px}
