@@ -144,6 +144,20 @@ body{background:#fbf6ee}
 @keyframes town-lights{to{stroke-dashoffset:-10}}
 @media(prefers-reduced-motion:reduce){.town-shine{display:none}.town-node.selected .town-lights{animation:none}}
 :root[data-motion=reduce] .town-shine{display:none}:root[data-motion=reduce] .town-node.selected .town-lights,:root[data-motion=reduce] .town-node.selected .town-ring{animation:none}
+/* the Ubon candle (2026-12): a flickering glow, embers rising from the flame, and a flare when a world is chosen */
+.town-candle{pointer-events:none}
+.candle-glow,.candle-core,.candle-flare{mix-blend-mode:screen;transform-box:fill-box;transform-origin:50% 85%}
+.candle-glow{animation:candle-flicker 3.2s ease-in-out infinite}
+.candle-core{animation:candle-sway 1.9s ease-in-out infinite}
+@keyframes candle-flicker{0%,100%{opacity:.75;transform:scale(1)}12%{opacity:.95;transform:scale(1.05)}27%{opacity:.68;transform:scale(.97)}41%{opacity:.9;transform:scale(1.03)}58%{opacity:.72;transform:scale(.99)}74%{opacity:1;transform:scale(1.06)}88%{opacity:.8;transform:scale(1)}}
+@keyframes candle-sway{0%,100%{opacity:.7;transform:scale(1,1) skewX(0)}30%{opacity:.9;transform:scale(.96,1.06) skewX(2deg)}60%{opacity:.65;transform:scale(1.02,.97) skewX(-2deg)}}
+.candle-flare{opacity:0}
+.town-candle.flare .candle-flare{animation:candle-flare .9s ease-out}
+@keyframes candle-flare{0%{opacity:0;transform:scale(.6)}25%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1.35)}}
+.candle-ember{transform-box:fill-box;transform-origin:center;fill:#ffe27a;stroke:#e8740c;stroke-width:2;opacity:0;filter:drop-shadow(0 0 6px #ff9a1f);animation:candle-ember 3s ease-out infinite}
+@keyframes candle-ember{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--drift),-80px) scale(.4)}}
+@media(prefers-reduced-motion:reduce){.candle-ember,.candle-flare{display:none}.candle-glow,.candle-core{animation:none}}
+:root[data-motion=reduce] .candle-ember,:root[data-motion=reduce] .candle-flare{display:none}:root[data-motion=reduce] .candle-glow,:root[data-motion=reduce] .candle-core{animation:none}
 @media(max-width:800px){.site-header nav>a{display:none}.brand small{display:none}.explore-layout{gap:8px}}
 @media(max-width:480px){.hero{padding:22px 0 20px}.hero h1{font-size:40px;letter-spacing:-1px}.hero .intro-copy{font-size:16px}.hero-rule{margin:16px 0 12px}
  .brand>span{padding-left:10px}.brand img{width:64px;height:64px}
